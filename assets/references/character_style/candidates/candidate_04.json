@@ -1,0 +1,23 @@
+{
+  "candidate_id": "candidate_04",
+  "name": "Sturdy Highland Laborer (Strong Posture & Heavy Gabi)",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "seed": 51004,
+  "cache_key": "be2e609f8dc8ee689eec24042a4421e8ae7d87c2e4699b0f2cbe68a05763e75c",
+  "parameters": {
+    "num_steps": 25,
+    "guidance": 3.5,
+    "width": 1024,
+    "height": 576
+  },
+  "difference": "Emphasizes physical labor and rural stoicism: mid-30s father with a strong squared jaw, broader hardworking shoulders, thicker textured gabi suitable for chilly highland mornings, short mustache, and grounded demeanor.",
+  "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: a sturdy rural Ethiopian highland farmer in his mid-30s with a square jaw, thick short mustache, sun-kissed highland complexion, observant dark eyes. Wearing a heavy textured off-white bulluko gabi wrapped securely around broad shoulders over an earthy brown peasant tunic. Grounded stoic posture, detailed hands, consistent lighting across turnaround angles.",
+  "latency_s": 10.665,
+  "dimensions": [
+    1024,
+    576
+  ],
+  "format": "JPEG",
+  "file_size_bytes": 380475,
+  "timestamp": 1795658526.9592118
+}

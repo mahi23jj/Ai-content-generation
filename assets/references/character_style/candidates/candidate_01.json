@@ -1,0 +1,23 @@
+{
+  "candidate_id": "candidate_01",
+  "name": "Weathered Highland Farmer (Authentic Rough Gabi)",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "seed": 51001,
+  "cache_key": "b0e6d7c5fbd23c7b01b728abbfe7f70878638921737149cb30d5927ede1d73e7",
+  "parameters": {
+    "num_steps": 25,
+    "guidance": 3.5,
+    "width": 1024,
+    "height": 576
+  },
+  "difference": "Emphasizes authentic weathered rural realism: late-30s highland farmer with deep eye creases, rugged wind-chapped skin, short textured curly black hair, slight stubble, wearing a coarsely woven off-white handspun cotton gabi wrapped around a humble henley-style collarless tunic.",
+  "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: a weathered rural peasant farmer in his late 30s with gentle dark brown eyes showing quiet parental devotion, sun-creased skin, short textured curly black hair, light coarse facial stubble. Wearing a traditional off-white handspun cotton gabi draped over his shoulder and a simple collarless earthy-gray cotton tunic. Natural proportions, clear realistic hand anatomy, calm solemn expression.",
+  "latency_s": 13.803,
+  "dimensions": [
+    1024,
+    576
+  ],
+  "format": "JPEG",
+  "file_size_bytes": 454552,
+  "timestamp": 1795658493.3394167
+}

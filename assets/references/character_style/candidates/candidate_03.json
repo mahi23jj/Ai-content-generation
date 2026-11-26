@@ -1,0 +1,23 @@
+{
+  "candidate_id": "candidate_03",
+  "name": "Vulnerable Young Peasant Father (Clean-shaven & Expressive)",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "seed": 51003,
+  "cache_key": "bc797fea4007a41a2ca6fb45cf67374a5e369b711319f5b968e25d382c26e225",
+  "parameters": {
+    "num_steps": 25,
+    "guidance": 3.5,
+    "width": 1024,
+    "height": 576
+  },
+  "difference": "Emphasizes emotional vulnerability and youth: early-30s peasant father, clean-shaven, highly expressive youthful eyes showing intense parental concern, wearing an unadorned rustic raw cotton gabi draped over a worn earthy tunic.",
+  "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: a young peasant father in his early 30s with large, expressive, emotionally vulnerable dark eyes, clean-shaven jawline, natural close-cropped curly hair. Wearing a rustic unbleached raw cotton gabi casually wrapped across his torso over a worn ochre-toned collarless cotton work shirt. Humble posture, emotionally expressive features, distinct fingers and hands.",
+  "latency_s": 11.325,
+  "dimensions": [
+    1024,
+    576
+  ],
+  "format": "JPEG",
+  "file_size_bytes": 435958,
+  "timestamp": 1795658516.2767015
+}
