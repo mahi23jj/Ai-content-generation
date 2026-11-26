@@ -1,0 +1,37 @@
+# Central Configuration for ACE-Step 1.5 Music Generation via Kaggle
+
+kaggle:
+  username: "mahletsolomon67"
+  notebook: "mahletsolomon67/notebook2f6d781851"
+  kernel_slug: "notebook2f6d781851"
+  accelerator: "nvidia-tesla-t4-2"
+  enable_gpu: true
+  enable_internet: true
+  timeout_seconds: 3600
+
+model:
+  name: "ACE-Step-1.5"
+  version: "1.5"
+  repo_url: "https://github.com/ACE-Step/ACE-Step.git"
+  checkpoint: "ACE-Step/ACE-Step-1.5"
+  python_version: "3.12"
+  environment_manager: "uv"
+
+generation:
+  candidate_count: 3
+  instrumental: true
+  vocals: false
+  target_duration_seconds: 81
+  duration_tolerance_seconds: 10
+  sample_rate: 44100
+  audio_format: "wav"
+  guidance_scale: 7.0
+  num_inference_steps: 50
+
+paths:
+  prompt_file: "config/soundtrack_prompt.txt"
+  candidates_dir: "assets/music/candidates"
+  selected_dir: "assets/music/selected"
+  runs_dir: "runs/music"
+  downloads_dir: "runs/music/downloads"
+  kaggle_dir: "pipeline/music/kaggle"

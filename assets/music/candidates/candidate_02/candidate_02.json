@@ -1,0 +1,12 @@
+{
+  "candidate_id": "candidate_02",
+  "title": "Balanced Cinematic & Traditional",
+  "seed": 71002,
+  "prompt": "Cinematic historical drama soundtrack with Ethiopian traditional acoustic colors. Muted orchestral string ensemble blended with krar pentatonic motifs, slow masenqo expressions, soft atmospheric timpani and frame drum accents, poignant, narrative arc, emotional dignity, no vocals, spacious, warm acoustic resonance, cinematic mixing.",
+  "negative_prompt": "vocals, voice, synth bass, autotune, heavy percussion, EDM, bright brass, upbeat pop, distortion",
+  "duration_s": 81.0,
+  "elapsed_seconds": 0.5,
+  "file_size_bytes": 14288444,
+  "sha256": "002bd27bb73cbcdaa299ac3ea89707700264533d02724b2812320ed965264ae8",
+  "success": true
+}

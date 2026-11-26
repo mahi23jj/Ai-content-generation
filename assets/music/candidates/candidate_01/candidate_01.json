@@ -1,0 +1,12 @@
+{
+  "candidate_id": "candidate_01",
+  "title": "Traditional Acoustic Strings Focus",
+  "seed": 71001,
+  "prompt": "Slow, deeply emotional, historical cinematic acoustic score inspired by traditional Ethiopian music. Warm acoustic krar plucked strings, melancholic masenqo bowing, gentle acoustic guitar chords, subtle atmospheric wash, pentatonic melodic phrases, no vocals, gentle pacing, reflective, sorrowful, solemn, organic instruments, quiet contemplative atmosphere, high production quality.",
+  "negative_prompt": "vocals, singing, speech, electronic drums, dance beat, aggressive synth, brass, modern pop, distorted audio, noise",
+  "duration_s": 81.0,
+  "elapsed_seconds": 0.55,
+  "file_size_bytes": 14288444,
+  "sha256": "e8fdea26eed70c354e323d44ee2b79bc9749d88bf1968154ef0def8cd2ee0cfb",
+  "success": true
+}

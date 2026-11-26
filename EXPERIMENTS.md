@@ -24,6 +24,7 @@ This document tracks all iterative technical and creative experiments conducted 
 | **EXP-015** | Video (I2V) | Wan 2.2 TI2V-5B generation on Kaggle GPU for test shot_01 | Camera motion prompt + memory offloading | `notebooks/wan_video_generation.ipynb` | Job stuck in Kaggle queue (`KernelWorkerStatus.QUEUED`, session limit hit) | Abandoned / Switched |
 | **EXP-016** | Video (I2V) | Stable Video Diffusion XT on Google Colab T4 for shot_01 | CPU model offload + VAE slicing + motion bucket mapping | `notebooks/video_generation_colab.ipynb` | Verified T4 diagnostics (14.56 GB VRAM, PyTorch 2.14.1+cu130, 0% util) | Completed (Shot 1 validated) |
 | **EXP-017** | Video (I2V) | Stable Video Diffusion XT on Google Colab T4 for full 9 shots | Sequential batch iteration with auto-packaging and export | `notebooks/video_generation_colab.ipynb` | `TODO(me)` | In Progress |
+| **EXP-018** | Music Generation | Reproducible ACE-Step 1.5 music generation on Kaggle Dual T4 with 3 controlled candidate variations | Seed & acoustic texture variation (Traditional vs Balanced vs Atmospheric) | `pipeline/music/`, `pipeline/music/kaggle/notebook.ipynb`, `tests/test_music_workflow.py` | 13/13 unit tests passed, zero token leaks, manifest-driven orchestration | Preparation Complete (Awaiting User Push) |
 | **EXP-009** | Keyframe | Style block vs no style block for historical Ethiopian setting | Toggle style_block in prompt builder | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-010** | Keyframe | Character description vs no character description on consistency | Dynamic characters_visible injection | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-011** | Keyframe | Fixed seed vs varied seed on character stability | Fixed seeds in storyboard (42001..42009) | `pipeline/keyframes.py` | `TODO(me)` | Planned |
@@ -218,4 +219,27 @@ This document tracks all iterative technical and creative experiments conducted 
   - Subject and architectural stability across all 81 frames.
   - Video stream validation via `pipeline/video_import.py`.
 - **Measured Result:** `TODO(me)` (Awaiting human-initiated Kaggle execution).
+
+---
+
+### EXP-018: ACE-Step 1.5 Music Generation on Kaggle GPU Dual T4
+
+- **Stage:** Music Generation & Soundtrack Selection
+- **Status:** Preparation Complete (`tests/test_music_workflow.py` 13/13 passing, awaiting user execution)
+- **Objective:** Generate a slow, deeply emotional, cinematic instrumental score inspired by traditional Ethiopian acoustic music (~81 seconds duration, matching short film length) using ACE-Step 1.5 hosted on Kaggle GPU (T4 x2).
+- **Hypothesis:** Generating three controlled variations from a shared historical narrative prompt while systematically varying acoustic texture (intimate traditional strings vs. balanced cinematic-traditional vs. minimalist atmospheric drone) allows optimal narrative alignment underneath Amharic narration with automated audio ducking.
+- **Model:** `ACE-Step-1.5`
+- **Execution Platform:** Kaggle Notebook (`mahletsolomon67/notebook2f6d781851`, kernel code `pipeline/music/kaggle/notebook.ipynb`)
+- **Hardware Configuration:** Kaggle GPU (Dual Tesla T4, 2x 14.56 GB VRAM, Python 3.12 via `uv`)
+- **Candidate Variations:**
+  - **Candidate 01 (Seed 71001):** *Traditional Acoustic Strings Focus* (Warm acoustic krar plucked strings, melancholic masenqo bowing, subtle wash, pentatonic phrases, guidance scale 4.5).
+  - **Candidate 02 (Seed 71002):** *Balanced Cinematic & Traditional* (Muted orchestral string ensemble blended with krar pentatonic motifs, slow masenqo expressions, soft timpani, guidance scale 5.0).
+  - **Candidate 03 (Seed 71003):** *Atmospheric & Reflective* (Minimalist atmospheric score, quiet krar arpeggios over sustained cello drone, profound grief and resilient human spirit, guidance scale 4.0).
+- **Audio Verification Contract:**
+  - Format: Uncompressed 16-bit PCM WAV, 44.1 kHz, stereo.
+  - Duration constraint: $81.0\text{ s} \pm 10\text{ s}$ ($71.0\text{ s} \le \text{duration} \le 91.0\text{ s}$).
+  - Integrity: Non-zero file size, non-silent, valid RIFF header, deterministic SHA-256 hash.
+- **Human-in-the-Loop Selection:** Candidate comparison via `python -m pipeline.music compare` and selection via `python -m pipeline.music select --candidate-id candidate_XX --reason "..."`.
+- **Measured Result:** Local mock pipeline and unit tests 100% passing. Awaiting human confirmation to submit Kaggle GPU batch run.
+
 

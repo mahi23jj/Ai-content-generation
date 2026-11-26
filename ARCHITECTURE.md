@@ -40,6 +40,7 @@ flowchart TD
 | **Stage 2** | **Script & Subtitles** | **Implemented** | `storyboard.json` (`subtitles_en`), `outputs/narration/*` | `outputs/radio_cut_v1.en.srt`, `assets/subtitles/*` | Timed English subtitle export with dynamic audio duration synchronization (max 2 lines @ $\le 42$ chars/line). |
 | **Stage 3** | **Narration Generation** | **Implemented** | `storyboard.json` (Amharic `narration` field) | `outputs/narration/*.wav`, `.cache_manifest.json` | Amharic voice synthesis via Gemini TTS API with SHA-256 caching and multi-key rotation on 429 quota. |
 | **Stage 4** | **Music Placeholder** | **Implemented** | Custom input or synthetic drone generator | `outputs/temp_synthetic_music.wav` | Ethiopian acoustic pentatonic background bed with automated ducking. |
+| **Stage 4b** | **ACE-Step 1.5 Music Generation** | **Implemented (Ready for Run)** | `config/music.yaml`, `config/soundtrack_prompt.txt` | `assets/music/candidates/*`, `assets/music/selected/soundtrack.wav` | 3-candidate soundtrack generation on Kaggle Dual T4 with Ethiopian acoustic instrumentation, validation, and human selection. |
 | **Stage 5** | **Radio Cut Assembly** | **Implemented** | `outputs/narration/*`, `outputs/radio_cut_v1.en.srt` | `outputs/radio_cut_v1_audio.wav`, `outputs/radio_cut_v1.mp4` | Master audio mix and black-screen video rendering with timed subtitles. Degrades to `ok_fallback_wav` if FFmpeg missing. |
 | **Stage 6** | **Keyframe Infrastructure** | **Implemented (Phase 1 Ready)** | `storyboard.json` (visual prompts, characters, style) | `assets/keyframes/<scene_id>/shot_XX.png`, `.cache_manifest.json` | Cloudflare Workers AI FLUX.2 klein 4B keyframe generation with SHA-256 caching and companion metadata. |
 | **Stage 7** | **Kaggle Wan 2.2 Video Generation** | **Implemented (Ready for Run)** | `assets/keyframes/*`, `storyboard.json` | `outputs/kaggle_video_outputs/*`, `assets/video/*` | Automated Kaggle API orchestration for Wan 2.2 TI2V-5B inference on Kaggle GPU instances with `GPUSampler` background telemetry, memory tracking, and local ingestion. |
@@ -129,3 +130,34 @@ flowchart LR
 All model invocations and pipeline stages route through `log_call(stage, model, params, seed, latency_s, cost_usd, status, error=None)`.
 - **Secret Protection:** `sanitize_params()` filters all keys matching `key`, `token`, `secret`, `auth`, `password`, or `credential`. No secret or API key is ever logged.
 - **Persistent Log:** Records are appended as newline-delimited JSON to `runs.jsonl` at the repository root.
+
+---
+
+## 7. Soundtrack & Music Generation Architecture (ACE-Step 1.5 on Kaggle GPU)
+
+```mermaid
+flowchart LR
+    A[config/soundtrack_prompt.txt] --> B[pipeline.music.prompt_builder]
+    B --> C1[Candidate 01: Traditional Strings]
+    B --> C2[Candidate 02: Balanced Cinematic]
+    B --> C3[Candidate 03: Atmospheric Drone]
+    C1 & C2 & C3 --> D[pipeline.music.manifest]
+    D --> E[Kaggle Notebook mahletsolomon67/notebook2f6d781851]
+    E -->|Dual T4 GPU| F[music_results.zip]
+    F --> G[pipeline.music.import_results]
+    G --> H[Audio Validation RIFF/44.1kHz/81s]
+    H --> I[Human Selection: pipeline.music.select]
+    I --> J[assets/music/selected/soundtrack.wav]
+    J --> K[FFmpeg Assembly with Speech Ducking -14dB]
+```
+
+### Module Responsibilities:
+1. **Config & Environment (`pipeline/music/config.py`):** Loads `config/music.yaml`, parses `.env` secrets safely, validates credentials without leaks.
+2. **Prompt Builder (`pipeline/music/prompt_builder.py`):** Combines the base Ethiopian historical score brief with 3 curated stylistic variations and pinned seeds (71001, 71002, 71003).
+3. **Deterministic Cache (`pipeline/music/cache.py`):** Computes canonical SHA-256 cache keys over prompt, seed, model, version, duration, and parameters.
+4. **Audio Validator (`pipeline/music/validate_audio.py`):** Verifies uncompressed WAV headers, channel count, sample rate (44.1 kHz), duration tolerance ($81\text{s} \pm 10\text{s}$), and file integrity.
+5. **Kaggle Client (`pipeline/music/kaggle_client.py`):** Wraps Kaggle CLI with automatic credential masking, pull/push/status/logs/download operations, and dependency-injected runner support.
+6. **Result Importer (`pipeline/music/import_results.py`):** Unpacks Kaggle distribution archive, validates all candidate streams, extracts companion metadata, and stages to `assets/music/candidates/`.
+7. **Candidate Selector (`pipeline/music/select_candidate.py`):** Provides CLI comparison and locks human-curated choice to `assets/music/selected/soundtrack.wav` with selection audit trails.
+8. **Final Assembly Ducking:** Selected soundtrack is attenuated under speech via existing pure-Python/FFmpeg sidechain ducking filter (`-14.4 dB` during narration speech).
+

@@ -1,0 +1,24 @@
+{
+  "selected_candidate": "candidate_02",
+  "selection_timestamp": "2026-11-26T19:38:04.440289+00:00",
+  "approved_by": "human_director",
+  "reason": "Warm balanced strings best matching Grandmother memory tone",
+  "source_file": "C:\\project\\trp2\\week0-1\\AI-Content Generation\\assets\\music\\candidates\\candidate_02\\candidate_02.wav",
+  "target_file": "C:\\project\\trp2\\week0-1\\AI-Content Generation\\assets\\music\\selected\\soundtrack.wav",
+  "duration_s": 81.0,
+  "sample_rate": 44100,
+  "channels": 2,
+  "sha256": "002bd27bb73cbcdaa299ac3ea89707700264533d02724b2812320ed965264ae8",
+  "generation_metadata": {
+    "candidate_id": "candidate_02",
+    "title": "Balanced Cinematic & Traditional",
+    "seed": 71002,
+    "prompt": "Cinematic historical drama soundtrack with Ethiopian traditional acoustic colors. Muted orchestral string ensemble blended with krar pentatonic motifs, slow masenqo expressions, soft atmospheric timpani and frame drum accents, poignant, narrative arc, emotional dignity, no vocals, spacious, warm acoustic resonance, cinematic mixing.",
+    "negative_prompt": "vocals, voice, synth bass, autotune, heavy percussion, EDM, bright brass, upbeat pop, distortion",
+    "duration_s": 81.0,
+    "elapsed_seconds": 0.5,
+    "file_size_bytes": 14288444,
+    "sha256": "002bd27bb73cbcdaa299ac3ea89707700264533d02724b2812320ed965264ae8",
+    "success": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "candidate_id": "candidate_03",
+  "title": "Atmospheric & Reflective",
+  "seed": 71003,
+  "prompt": "Minimalist atmospheric historical film score. Quiet acoustic krar arpeggios over sustained warm ambient cello drones, subtle wind-like textures, distant gentle acoustic percussion, profound grief and resilient human spirit, no vocals, spacious dynamics, clean acoustic decay, solemn Ethiopian historical documentary tone.",
+  "negative_prompt": "vocals, choir, electric guitar, upbeat rhythm, loud brass, techno, harsh frequencies, clipping",
+  "duration_s": 81.0,
+  "elapsed_seconds": 0.51,
+  "file_size_bytes": 14288444,
+  "sha256": "693bce96fd48a1f521391a33096e17ff543d5b69b40a4edf80defabc7623bad8",
+  "success": true
+}

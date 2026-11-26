@@ -210,6 +210,49 @@ Open each generated candidate image and evaluate:
 
 ---
 
+## 5. Soundtrack & Music Generation Workflow (ACE-Step 1.5 on Kaggle GPU)
+
+The music generation pipeline uses **ACE-Step 1.5** running on Kaggle GPU (Dual Tesla T4) to generate 3 controlled soundtrack candidates inspired by traditional Ethiopian acoustic music (krar, masenqo, warm strings, no vocals, ~81 seconds duration).
+
+### Music CLI Workflow Commands:
+
+```bash
+# 1. Verify configuration and Kaggle credentials (without credential leaks)
+python -m pipeline.music config-check
+
+# 2. Prepare candidate prompts, compute cache keys, and build job manifest
+python -m pipeline.music prepare
+
+# 3. Inspect generated job manifest
+python -m pipeline.music show-manifest
+
+# 4. Submit notebook execution to Kaggle GPU (T4 x2)
+# (Protected against accidental spend: requires explicit --force)
+python -m pipeline.music submit --force
+
+# 5. Check Kaggle execution status
+python -m pipeline.music status
+
+# 6. Retrieve execution logs from Kaggle
+python -m pipeline.music logs
+
+# 7. Download output archive from Kaggle
+python -m pipeline.music download
+
+# 8. Unpack, validate audio integrity, and stage candidates
+python -m pipeline.music import-results
+
+# 9. Compare candidate audio tracks (duration, sample rate, integrity, checksums)
+python -m pipeline.music compare
+
+# 10. Select the winning candidate as the official film soundtrack
+python -m pipeline.music select --candidate-id candidate_02 --reason "Warm balanced strings best matching Grandmother memory tone"
+```
+
+The selected track is automatically staged to `assets/music/selected/soundtrack.wav` and integrated into the final FFmpeg audio mix with `-14.4 dB` speech ducking.
+
+---
+
 ## 6. Prerequisites and FFmpeg Fallback
 
 ### System Requirements

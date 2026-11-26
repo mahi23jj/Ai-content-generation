@@ -20,7 +20,8 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 | **Keyframes (Shots 01-09)** | Cloudflare Workers AI FLUX.2 klein 4B | 9 generated | 100.54s total (11.17s avg) | **$0.00** (Free Tier / Trial) | `TODO(me)` | 9/9 valid 1024x576 keyframes generated |
 | **Video Clips (Shots 01-09)** | Wan 2.2 TI2V-5B (Kaggle GPU T4 x2) | 0 generated (Timeout in queue) | `N/A` (Stuck in queue) | **$0.00** (Kaggle quota) | `TODO(me)` | Abandoned due to Kaggle queue delays; switched to Colab |
 | **Video Clips (SVD-XT)** | Stable Video Diffusion XT (Google Colab T4) | 1 generated (shot_01 tested, full batch pending) | ~20s per shot | **$0.00** (Google Colab Free Tier) | `TODO(me)` | Free T4 runtime (~14.56 GB VRAM, 112.54 GB disk) with CPU offload |
-| **Total** | | **59+ operations** | **~175.5s compute** | **$0.00** | `TODO(me)` | Keyframe generation complete |
+| **Soundtrack Music (ACE-Step)** | ACE-Step 1.5 (Kaggle GPU Dual T4) | 3 planned candidates | `TODO(me)` | **$0.00** (Kaggle Free Quota) | `TODO(me)` | 3 candidates (~81s each) running on Dual T4 pool |
+| **Total** | | **62+ operations** | **~175.5s compute** | **$0.00** | `TODO(me)` | Keyframe generation complete, music prepared |
 
 ---
 
@@ -40,6 +41,18 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 
 > [!NOTE]
 > Kaggle provides 30 hours per week of free GPU accelerator time (T4 x2 or P100). No actual funds are charged ($0.00). Exact latency and GPU quota consumed per shot will be populated directly from verified Kaggle execution logs (`TODO(me)`). No numbers are fabricated prior to execution.
+
+
+---
+
+## Kaggle GPU Compute Ledger (ACE-Step 1.5 Music Generation — 3 Candidates)
+
+| Candidate ID | Status | Accelerator | Target Duration (s) | Measured Latency (s) | GPU Quota Consumed | Cloud Cost ($) | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `candidate_01` | Planned | Kaggle T4 x2 | 81.0s | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Traditional Acoustic Strings (Seed 71001) |
+| `candidate_02` | Planned | Kaggle T4 x2 | 81.0s | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Balanced Cinematic & Traditional (Seed 71002) |
+| `candidate_03` | Planned | Kaggle T4 x2 | 81.0s | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Atmospheric & Reflective (Seed 71003) |
+
 
 
 ---

@@ -1,0 +1,68 @@
+{
+  "job_id": "music_20261126_220644",
+  "project": "the-two-medicines",
+  "provider": "kaggle",
+  "notebook": "mahletsolomon67/notebook2f6d781851",
+  "model": {
+    "name": "ACE-Step-1.5",
+    "version": "1.5",
+    "checkpoint": "ACE-Step/ACE-Step-1.5"
+  },
+  "candidate_count": 3,
+  "target_duration_seconds": 81.0,
+  "duration_tolerance_seconds": 10.0,
+  "candidates": [
+    {
+      "candidate_id": "candidate_01",
+      "variation_title": "Traditional Acoustic Strings",
+      "variation_desc": "More traditional acoustic strings (krar and masenqo inspired textures), minimal orchestral layers, intimate and raw.",
+      "prompt": "A slow, emotional cinematic instrumental score inspired by traditional Ethiopian acoustic music. Warm traditional string textures, gentle pentatonic melodic phrases, subtle atmospheric percussion, and soft orchestral layers. Nostalgic and reflective, expressing family, memory, and the importance of education. Gradually builds emotional depth without becoming dramatic or overwhelming. Instrumental only, no vocals, no lyrics. Dominant warm traditional acoustic string textures, intimate solo krar-style plucking, minimal subtle strings, quiet background atmosphere.",
+      "seed": 71001,
+      "target_duration_seconds": 81.0,
+      "cache_key": "f339736ae6dc8639837efdeb6c5b5cf2319b29653e36ac912fa33b3971e7ea36",
+      "params": {
+        "guidance_scale": 7.0,
+        "num_inference_steps": 50,
+        "instrumental": true,
+        "vocals": false,
+        "sample_rate": 44100,
+        "audio_format": "wav"
+      }
+    },
+    {
+      "candidate_id": "candidate_02",
+      "variation_title": "Balanced Cinematic & Traditional",
+      "variation_desc": "Balanced traditional acoustic and cinematic orchestral textures, gentle emotional swell, reflective cello and krar harmony.",
+      "prompt": "A slow, emotional cinematic instrumental score inspired by traditional Ethiopian acoustic music. Warm traditional string textures, gentle pentatonic melodic phrases, subtle atmospheric percussion, and soft orchestral layers. Nostalgic and reflective, expressing family, memory, and the importance of education. Gradually builds emotional depth without becoming dramatic or overwhelming. Instrumental only, no vocals, no lyrics. Balanced harmony between traditional Ethiopian acoustic strings and gentle cinematic cello layers, soft pentatonic melodic rise, reflective and dignified.",
+      "seed": 71002,
+      "target_duration_seconds": 81.0,
+      "cache_key": "5cd4a865452b7ae6985e5aa7d25170ddaaf19ad34ab42bb086dd079ef453d3f1",
+      "params": {
+        "guidance_scale": 7.0,
+        "num_inference_steps": 50,
+        "instrumental": true,
+        "vocals": false,
+        "sample_rate": 44100,
+        "audio_format": "wav"
+      }
+    },
+    {
+      "candidate_id": "candidate_03",
+      "variation_title": "Atmospheric & Reflective",
+      "variation_desc": "More atmospheric and reflective, softer percussion, subtle ambient drone, somber and deeply poignant.",
+      "prompt": "A slow, emotional cinematic instrumental score inspired by traditional Ethiopian acoustic music. Warm traditional string textures, gentle pentatonic melodic phrases, subtle atmospheric percussion, and soft orchestral layers. Nostalgic and reflective, expressing family, memory, and the importance of education. Gradually builds emotional depth without becoming dramatic or overwhelming. Instrumental only, no vocals, no lyrics. Deeply reflective and somber atmosphere, gentle ambient pad drone, delicate whispered acoustic strings, sparse subtle percussion, thoughtful restraint.",
+      "seed": 71003,
+      "target_duration_seconds": 81.0,
+      "cache_key": "19d98fe5fec1865b196fb8c5eca0a4154b2efb91c7043b9a11e57cbf8ecd8628",
+      "params": {
+        "guidance_scale": 7.0,
+        "num_inference_steps": 50,
+        "instrumental": true,
+        "vocals": false,
+        "sample_rate": 44100,
+        "audio_format": "wav"
+      }
+    }
+  ],
+  "created_at": "2026-11-26T22:06:44+0300"
+}
