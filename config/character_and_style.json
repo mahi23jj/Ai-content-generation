@@ -37,27 +37,27 @@
       "facial_features": "Prominent dignified high cheekbones, thoughtful deep-set dark brown eyes showing quiet parental devotion and solemn dignity, natural sun-creased brow lines, closely trimmed full neat black beard framing a strong jawline, neatly cropped afro-textured black hair.",
       "body_proportions": "Medium lean build, upright yet hardworking peasant posture, weathered hands with realistic strong fingers.",
       "clothing": "Traditional clean white handwoven cotton netela with subtle geometric bordered hem folded neatly over broad shoulders, layered over a cream-colored collarless cotton peasant tunic and loose traditional cotton trousers.",
-      "prompt_description": "the same Ethiopian father from golden reference: early 40s peasant father with prominent dignified high cheekbones, deep-set dark brown eyes, neatly trimmed short black beard, neatly cropped black hair, wearing a clean white handwoven cotton netela with bordered hem draped over a cream-colored cotton peasant tunic. Dignified, gentle, caring demeanor"
+      "prompt_description": "the same Black Ethiopian father from Candidate 2 golden reference: early 40s Black Ethiopian peasant father with prominent dignified high cheekbones, deep-set dark brown eyes, neatly trimmed short black beard, neatly cropped afro hair, wearing a clean white handwoven cotton netela with subtle bordered hem draped over a cream-colored cotton peasant tunic. Dignified, gentle, caring demeanor"
     },
     "child": {
       "id": "child",
       "name": "The Sick Child",
       "role": "Daughter / son, emotional core of the film",
       "approximate_age": "Young child (around 3-4 years old)",
-      "facial_features": "Delicate rounded childlike face, soft dark eyes with tired feverish expression, gentle resting brow, soft textured curls.",
+      "facial_features": "Delicate rounded childlike face, dark brown skin, soft dark expressive eyes with tired feverish expression, gentle resting brow, soft textured afro curls.",
       "body_proportions": "Small fragile child build, resting frail posture under bed linens.",
       "clothing": "Wrapped in a simple soft natural off-white cotton blanket and a modest plain child's tunic.",
-      "prompt_description": "the father's sick young child (3-4 years old) with delicate feverish features, resting quietly wrapped in a soft natural off-white cotton blanket"
+      "prompt_description": "the father's sick young Black African Ethiopian child (3-4 years old) with delicate feverish features, dark brown skin, soft textured afro curls, resting quietly wrapped in a soft natural off-white cotton blanket"
     },
     "pharmacist": {
       "id": "pharmacist",
       "name": "The Rural Pharmacist",
       "role": "Rural dispensary assistant / apothecary",
-      "approximate_age": "Late 40s to early 50s",
-      "facial_features": "Kind, educated, practical rural apothecary with reading spectacles perched on nose, sparse graying temples, observant warm eyes.",
+      "approximate_age": "Early 40s (around 40-42 years old)",
+      "facial_features": "Local Black African Ethiopian apothecary with warm dark brown skin, observant kind eyes behind vintage reading spectacles, clean-shaven, neatly cropped short afro hair.",
       "body_proportions": "Average build, standing behind a worn rustic wooden pharmacy counter.",
       "clothing": "Simple period-appropriate light khaki-gray collared button-up shirt with rolled sleeves, clean and professional for a 1980s rural clinic.",
-      "prompt_description": "a local rural Ethiopian pharmacist in his late 40s with reading spectacles, practical helpful demeanor, wearing a simple light khaki collared shirt with rolled sleeves"
+      "prompt_description": "the local rural Black African Ethiopian pharmacist (early 40s, dark brown skin, vintage reading spectacles, neat short afro hair, clean-shaven, wearing a light khaki-gray collared button-up shirt with rolled sleeves). Consistent appearance across scenes"
     },
     "villagers": {
       "id": "villagers",

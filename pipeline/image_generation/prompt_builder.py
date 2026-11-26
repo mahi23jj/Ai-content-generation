@@ -48,18 +48,21 @@ class PromptBuilder:
         else:
             self.storyboard = storyboard_or_path
 
-        # Load locked character and style configuration if available and storyboard not explicitly overridden
+        # Load locked character and style configuration if requested or when using the production storyboard
         self.locked_config = {}
-        if storyboard_or_path is None:
-            cfg_file = Path(style_config_path) if style_config_path else PROJECT_ROOT / "config" / "character_and_style.json"
+        if style_config_path:
+            cfg_file = Path(style_config_path)
             if cfg_file.exists():
                 try:
                     with open(cfg_file, "r", encoding="utf-8") as f:
                         self.locked_config = json.load(f)
                 except Exception:
                     pass
-        elif style_config_path:
-            cfg_file = Path(style_config_path)
+        elif storyboard_or_path is None or (
+            isinstance(storyboard_or_path, (str, Path))
+            and Path(storyboard_or_path).resolve() == (PROJECT_ROOT / "storyboard.json").resolve()
+        ):
+            cfg_file = PROJECT_ROOT / "config" / "character_and_style.json"
             if cfg_file.exists():
                 try:
                     with open(cfg_file, "r", encoding="utf-8") as f:
@@ -71,7 +74,10 @@ class PromptBuilder:
         self.characters = self.locked_config.get("characters") or self.storyboard.get("characters", {})
 
     def build_style_block(self) -> str:
-        """Construct the reusable visual style block from storyboard visual_style."""
+        """Construct the reusable visual style block from visual_style configuration or storyboard."""
+        if self.visual_style.get("style_block"):
+            return self.visual_style["style_block"].strip()
+
         direction = self.visual_style.get("visual_direction", "").strip()
         setting = self.visual_style.get("setting", "").strip()
         genre = self.visual_style.get("genre", "").strip()

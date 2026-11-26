@@ -175,22 +175,47 @@ class CloudflareFluxClient:
             # Note: Do not set Content-Type header manually; requests sets multipart/form-data with proper boundary
         }
 
+        max_safety_retries = 3
+        current_seed = seed
+        response = None
         start_time = time.perf_counter()
-        try:
-            response = self.session.post(
-                endpoint_url,
-                headers=headers,
-                data=form_data,
-                files=files_data,
-                timeout=self.timeout_seconds,
-            )
-        except requests.Timeout as e:
-            latency = time.perf_counter() - start_time
-            raise CloudflareTimeoutError(
-                f"Request to Cloudflare Workers AI timed out after {latency:.2f}s: {e}"
-            ) from e
-        except requests.RequestException as e:
-            raise CloudflareAPIError(f"Cloudflare network request failed: {e}") from e
+
+        for attempt in range(max_safety_retries):
+            if current_seed is not None:
+                form_data["seed"] = str(current_seed)
+
+            attempt_start = time.perf_counter()
+            try:
+                response = self.session.post(
+                    endpoint_url,
+                    headers=headers,
+                    data=form_data,
+                    files=files_data,
+                    timeout=self.timeout_seconds,
+                )
+            except requests.Timeout as e:
+                latency = time.perf_counter() - attempt_start
+                raise CloudflareTimeoutError(
+                    f"Request to Cloudflare Workers AI timed out after {latency:.2f}s: {e}"
+                ) from e
+            except requests.RequestException as e:
+                raise CloudflareAPIError(f"Cloudflare network request failed: {e}") from e
+
+            # Check for safety filter false positive (code 3030)
+            if response.status_code == 400 and ("3030" in response.text or "flagged" in response.text.lower()):
+                if attempt < max_safety_retries - 1:
+                    new_seed = (current_seed + 107 + attempt * 37) if current_seed is not None else 42100 + attempt * 19
+                    logger.warning(
+                        "[SAFETY FLAG 3030] Output flagged by Cloudflare safety filter for seed %s. "
+                        "Retrying (attempt %d/%d) with jittered seed %s...",
+                        current_seed, attempt + 2, max_safety_retries, new_seed
+                    )
+                    current_seed = new_seed
+                    time.sleep(1.0)
+                    continue
+
+            # If not a safety retry situation, break out of retry loop
+            break
 
         latency = time.perf_counter() - start_time
 
@@ -267,7 +292,8 @@ class CloudflareFluxClient:
 
         metadata: Dict[str, Any] = {
             "model": self.model,
-            "seed": seed,
+            "seed": current_seed,
+            "requested_seed": seed,
             "latency_s": round(latency, 3),
             "image_format": img_format,
             "dimensions": {"width": width_px, "height": height_px},

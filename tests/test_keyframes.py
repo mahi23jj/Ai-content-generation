@@ -17,6 +17,7 @@ Tests verify:
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import struct
@@ -288,6 +289,49 @@ def test_orchestrator_dry_run_makes_zero_api_calls(tmp_path):
     assert mock_client.generate_image.call_count == 0
 
 
+def test_candidate_02_metadata_and_image_drive_father_shots(tmp_path):
+    default_orchestrator = KeyframeOrchestrator(keyframes_dir=tmp_path / "default")
+    assert default_orchestrator.reference_image_path.name == "candidate_02.png"
+    assert default_orchestrator.reference_config_path.name == "candidate_02.json"
+
+    reference_image = tmp_path / "candidate_02.png"
+    reference_image.write_bytes(b"candidate-02-reference")
+    reference_config = tmp_path / "candidate_02.json"
+    reference_config.write_text(
+        json.dumps({
+            "candidate_id": "candidate_02",
+            "name": "Dignified Village Elder",
+            "difference": "early-40s father with a neat black beard and white netela",
+        }),
+        encoding="utf-8",
+    )
+    mock_client = MagicMock()
+    mock_client.generate_image.return_value = (
+        create_dummy_png_bytes(),
+        {"model": DEFAULT_MODEL, "seed": 42002},
+    )
+    orchestrator = KeyframeOrchestrator(
+        keyframes_dir=tmp_path / "keyframes",
+        client=mock_client,
+        reference_image_path=reference_image,
+        reference_config_path=reference_config,
+    )
+
+    spec = orchestrator.build_shot_spec("scene_02")
+    assert "Dignified Village Elder" in spec["prompt"]
+    assert "white netela" in spec["prompt"]
+    assert spec["reference_image_sha256"] == hashlib.sha256(reference_image.read_bytes()).hexdigest()
+
+    with patch("pipeline.keyframes_orchestrator.log_call"):
+        result = orchestrator.generate_shot("scene_02")
+    assert result["status"] == "success"
+    assert mock_client.generate_image.call_args.kwargs["image_bytes_ref"] == b"candidate-02-reference"
+
+    reference_image.write_bytes(b"different-reference")
+    changed_spec = orchestrator.build_shot_spec("scene_02")
+    assert changed_spec["cache_key"] != spec["cache_key"]
+
+
 def test_orchestrator_single_shot_generation_and_caching(tmp_path):
     """Verify single shot generation, image writing, companion metadata, and second-run caching."""
     valid_png = create_dummy_png_bytes(1024, 576)
@@ -301,7 +345,8 @@ def test_orchestrator_single_shot_generation_and_caching(tmp_path):
     )
 
     # 1. First run: generates and writes to disk
-    res1 = orchestrator.generate_shot("scene_01", force=False)
+    with patch("pipeline.keyframes_orchestrator.log_call"):
+        res1 = orchestrator.generate_shot("scene_01", force=False)
     assert res1["status"] == "success"
     assert mock_client.generate_image.call_count == 1
 
@@ -316,12 +361,14 @@ def test_orchestrator_single_shot_generation_and_caching(tmp_path):
     assert meta_data["model"] == DEFAULT_MODEL
 
     # 2. Second run: cache hit, zero API calls
-    res2 = orchestrator.generate_shot("scene_01", force=False)
+    with patch("pipeline.keyframes_orchestrator.log_call"):
+        res2 = orchestrator.generate_shot("scene_01", force=False)
     assert res2["status"] == "cached"
     assert mock_client.generate_image.call_count == 1  # Still 1, not 2
 
     # 3. Third run with force=True: regenerates
-    res3 = orchestrator.generate_shot("scene_01", force=True)
+    with patch("pipeline.keyframes_orchestrator.log_call"):
+        res3 = orchestrator.generate_shot("scene_01", force=True)
     assert res3["status"] == "success"
     assert mock_client.generate_image.call_count == 2
 

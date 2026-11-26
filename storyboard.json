@@ -39,19 +39,19 @@
   },
   "characters": {
     "father": {
-      "description": "An ordinary Ethiopian father living in a rural community, wearing simple traditional clothing. He is caring, responsible, and determined to protect his family.",
+      "description": "Ato Wolde, a dignified Black Ethiopian peasant father in his early 40s living in a rural Derg-era highland community. Prominent cheekbones, deep-set dark brown eyes, neatly trimmed full black beard, neatly cropped afro hair, wearing a traditional white handwoven cotton netela with subtle bordered weave over an off-white cotton tunic. Dignified, caring, loving father.",
       "role": "Main character"
     },
     "child": {
-      "description": "The father's young child, who becomes sick.",
+      "description": "The father's sick young Black African Ethiopian child (3-4 years old), with dark brown skin, delicate feverish features, and soft afro curls, resting under a blanket on a wooden bed. Consistent visual appearance across scenes 02 and 08.",
       "role": "The emotional motivation of the story"
     },
     "pharmacist": {
-      "description": "A local pharmacist who tries to help the father distinguish the two medicines.",
+      "description": "A local Black African Ethiopian rural pharmacist in his early 40s, with dark brown skin, neat short afro hair, vintage reading spectacles, and a simple light khaki collared shirt with rolled sleeves. Consistent appearance across scenes 03 and 04.",
       "role": "Explains the medicine arrangement"
     },
     "villagers": {
-      "description": "People from the father's community whom he encounters on his journey.",
+      "description": "Black Ethiopian neighbors from the father's community whom he encounters on his journey.",
       "role": "Their greetings and handshakes cause the accidental medicine switch."
     }
   },
@@ -61,7 +61,7 @@
       "title": "A Story from the Past",
       "duration_s": 8,
       "reason": "Establish the 1970s-1980s rural Ethiopian setting and frame the story as a historical literacy drama.",
-      "image_prompt": "Wide cinematic establishing shot of a quiet rural Ethiopian village during the Derg era in late afternoon golden light. Traditional mud-and-thatch gojo homes along a dusty unpaved road, distant villagers in simple traditional cotton gabi and trousers, muted warm film grain, nostalgic historical realism, 35mm lens.",
+      "image_prompt": "Wide cinematic establishing shot of a quiet rural Ethiopian village during the Derg era in late afternoon golden light. Traditional mud-and-thatch gojo homes along a dusty unpaved road, distant Black Ethiopian villagers in simple traditional cotton netela and trousers, muted warm film grain, nostalgic historical realism, 35mm lens.",
       "motion_prompt": "Slow cinematic camera movement across the village, gradually revealing the father's home.",
       "narration": "ይህ ታሪክ በደርግ ዘመን ለመሠረተ ትምህርት ከተሠራ የግንዛቤ ማስጨበጫ ማስታወቂያ የተወሰደ ነው።",
       "subtitles_en": [
@@ -84,7 +84,7 @@
       "title": "Two Problems at Home",
       "duration_s": 10,
       "reason": "Introduce the father's dual urgency—rats infesting the home and his sick child—and motivate his trip to the pharmacy.",
-      "image_prompt": "Medium interior shot of a dim, modest traditional Ethiopian mud-walled home lit by soft natural window light. A worried middle-aged Ethiopian father in a worn off-white cotton gabi and simple shirt looks down anxiously at his young sick child resting under a blanket on a wooden bed, while two small rats scurry near grain sacks on the earthen floor in the foreground. Cinematic historical realism, muted warm tones.",
+      "image_prompt": "Medium interior shot of a dim, modest traditional Ethiopian mud-walled home lit by soft natural window light. The same Black Ethiopian father (matching Candidate 2: early 40s Black Ethiopian man with prominent cheekbones, neat black beard, white handwoven netela over tunic) looks down anxiously at his sick young Black African Ethiopian child (delicate dark brown skin, soft afro curls) resting feverishly under a blanket on a wooden bed, while two small rats scurry near grain sacks on the earthen floor in the foreground. Cinematic historical realism, muted warm tones.",
       "motion_prompt": "Show the rats moving across the floor, then slowly shift the camera toward the sick child and the concerned father.",
       "narration": "አንድ ቀን አንድ አባት ቤቱን አይጦች አስቸገሩት፤ ልጁም ታመመ። ለሁለቱም ችግሮች መፍትሔ ለመፈለግ ወስኖ ወደ መድኃኒት ቤት ሄደ።",
       "subtitles_en": [
@@ -111,7 +111,7 @@
       "title": "Buying the Two Medicines",
       "duration_s": 7,
       "reason": "Show the father purchasing two distinct medicines at the rural pharmacy.",
-      "image_prompt": "Medium shot inside a small, modest rural Ethiopian pharmacy from the Derg era with wooden shelves holding glass jars. Across a worn wooden counter, the same middle-aged Ethiopian father in his off-white gabi receives two similar unlabeled small medicine containers—one dark glass bottle and one small paper-wrapped packet—from a local pharmacist in a simple collared shirt. Natural window light, historical realism.",
+      "image_prompt": "Medium shot inside a small, modest rural Ethiopian pharmacy from the Derg era with wooden shelves holding glass jars. Across a worn wooden counter, the local Black African Ethiopian pharmacist (early 40s, dark brown skin, vintage spectacles, khaki shirt with rolled sleeves) hands two distinct small medicine containers—one dark glass bottle and one small paper-wrapped packet—to the same Black Ethiopian father (matching Candidate 2) in his white handwoven netela. Natural window light, historical realism.",
       "motion_prompt": "Slow push-in toward the wooden counter as the pharmacist sets down the two unlabeled medicine containers.",
       "narration": "መድኃኒት ቤትም ሄዶ ለአይጦቹ አንድ፣ ለልጁም ሌላ መድኃኒት ገዛ።",
       "subtitles_en": [
@@ -137,7 +137,7 @@
       "title": "Unable to Read or Write",
       "duration_s": 8,
       "reason": "Reveal the father's quiet embarrassment and inability to read or write when the pharmacist offers to label the medicines.",
-      "image_prompt": "Close-up two-shot inside the small rural Ethiopian pharmacy. The pharmacist holds a pen poised over the two medicine containers with a helpful expression, while the same middle-aged father in his off-white gabi looks down with quiet discomfort and hesitation. Soft natural window light, muted warm tones, cinematic historical realism.",
+      "image_prompt": "Close-up two-shot inside the small rural Ethiopian pharmacy. The same local Black African Ethiopian pharmacist (identical person from scene 03: early 40s, dark brown skin, vintage spectacles, khaki shirt) holds a pen poised over the two medicine containers with a helpful expression offering to label them, while the same Black Ethiopian father (matching Candidate 2) in his white handwoven netela looks down with quiet discomfort and hesitation. Soft natural window light, muted warm tones, cinematic historical realism.",
       "motion_prompt": "Subtle camera drift from the pharmacist's pen to the father's downcast, embarrassed expression.",
       "narration": "ባለመድኃኒቱም እንዳይቀላቀሉበት «ስማቸውን ልጻፍልህ?» ብሎ ጠየቀው፤ እሱ ግን ማንበብና መጻፍ አይችልም ነበር።",
       "subtitles_en": [
@@ -164,7 +164,7 @@
       "title": "The Two Hands",
       "duration_s": 10,
       "reason": "Clearly lock in the left-hand (rat poison) vs. right-hand (child's medicine) visual rule so the audience tracks the later mistake.",
-      "image_prompt": "Tight cinematic close-up of the father's two open hands held forward over the wooden pharmacy counter: the pharmacist's hand places the small rat-medicine container into the father's left hand, while the child's medicine bottle rests clearly in his right hand. Shallow depth of field with the father's focused, determined expression softly visible in the background. Warm natural light, realistic skin and fabric textures.",
+      "image_prompt": "Tight cinematic close-up of the Black Ethiopian father's two weathered hands held forward over the wooden pharmacy counter: the Black pharmacist's hands place the small rat medicine container into the father's left hand, while the child's medicine bottle rests clearly in his right hand. Shallow depth of field with the Black Ethiopian father (matching Candidate 2, neat black beard, white netela) softly visible in the background with a focused, determined expression. Warm natural light, realistic dark skin and woven fabric textures.",
       "motion_prompt": "Hold a clear close-up of both hands as the pharmacist gestures to the left hand and then the right hand, then pull back slightly as the father turns to leave.",
       "narration": "ስለዚህ ባለመድኃኒቱ የአይጡን መድኃኒት በግራ እጁ፣ የልጁን ደግሞ በቀኝ እጁ አስያዘው። አባቱም ሳይረሳ እንደሚያስታውስ እርግጠኛ ሆኖ ወደ ቤቱ ጉዞ ጀመረ።",
       "subtitles_en": [
@@ -191,7 +191,7 @@
       "title": "Meeting Villagers",
       "duration_s": 7,
       "reason": "Introduce the familiar villagers on the road home, setting up the social greeting that disrupts his careful grip.",
-      "image_prompt": "Medium wide shot on a dusty rural Ethiopian village path lined with acacia trees in late afternoon sun. The same middle-aged father in his off-white gabi walks steadily carrying one small medicine container in each hand as two smiling neighbors in traditional period clothing approach warmly along the path. Natural sunlight, dusty atmosphere, cinematic historical realism.",
+      "image_prompt": "Medium wide shot on a dusty rural Ethiopian village path lined with acacia trees in late afternoon sun. The same Black Ethiopian father (matching Candidate 2) in his white handwoven cotton netela walks steadily holding the two distinct medicine containers—holding the small rat medicine container securely in his left hand and the child's medicine bottle securely in his right hand—as two smiling Black Ethiopian neighbors in traditional clothing approach warmly along the path. Natural sunlight, dusty atmosphere, cinematic historical realism.",
       "motion_prompt": "Follow the father walking along the dusty path as the villagers step forward to greet him.",
       "narration": "በመንገድ ላይ ሳለ የሚያውቃቸውን የመንደር ሰዎች አገኘ።",
       "subtitles_en": [
@@ -217,7 +217,7 @@
       "title": "The Accidental Switch",
       "duration_s": 9,
       "reason": "Build dramatic irony as warm handshakes cause the father to unknowingly swap the two medicines between his hands.",
-      "image_prompt": "Medium close-up on the dusty rural Ethiopian village road. While warmly greeting and shaking hands with a neighbor in traditional clothing, the father briefly shifts the two small medicine containers between his hands to free his right hand, accidentally placing each in the opposite hand. Natural sunlight, cinematic historical realism.",
+      "image_prompt": "Medium shot on a dusty rural Ethiopian village road in late afternoon sun. The Black Ethiopian father (matching Candidate 2, trimmed black beard, white netela) pauses while warmly greeting a smiling Black Ethiopian neighbor; in the friendly encounter, the father casually shifts the two small medicine containers between his hands, unknowingly swapping their positions. Natural highland lighting, cinematic historical drama.",
       "motion_prompt": "Focus clearly on the hands swapping the containers during the handshake, then pan up to the father continuing down the road completely unaware.",
       "narration": "ሰላም ሲባባሉና እጅ ለእጅ ሲጨባበጡ፣ ሳይታወቀው መድኃኒቶቹ በእጆቹ ተቀያየሩ። እሱ ግን ምንም ሳይጠረጥር ጉዞውን ቀጠለ።",
       "subtitles_en": [
@@ -244,7 +244,7 @@
       "title": "The Fatal Mistake",
       "duration_s": 10,
       "reason": "Deliver the tragic consequence of the switched medicines without graphic imagery.",
-      "image_prompt": "Emotional medium shot inside the dimly lit traditional Ethiopian home at dusk. The same middle-aged father in his off-white gabi sits beside the wooden bed, gently offering a spoonful from the medicine he believes is for his child; the other container rests untouched on a low wooden stool nearby. Soft blue-hour window light, restrained dramatic realism, no graphic imagery.",
+      "image_prompt": "Emotional medium shot inside the dimly lit traditional Ethiopian home at dusk. The same Black Ethiopian father (matching Candidate 2, trimmed black beard, white netela over tunic) sits beside the wooden bed, gently offering a spoonful from the medicine he believes is for his child to his sick young Black African Ethiopian child (identical child from scene 02, delicate dark brown skin, resting under the blanket); the other container rests untouched on a low wooden stool nearby. Soft blue-hour window light, restrained dramatic realism, no graphic imagery.",
       "motion_prompt": "Slow, somber push-in as the father gives the medicine, fading gently into quiet stillness as the weight of the mistake settles.",
       "narration": "ቤቱ ሲደርስ የልጁ ነው ብሎ ያሰበውን መድኃኒት ሰጠው። ነገር ግን የሰጠው የአይጡን መድኃኒት ነበር፤ ልጁም ሕይወቱ አለፈ።",
       "subtitles_en": [
@@ -271,7 +271,7 @@
       "title": "The Cost of Illiteracy",
       "duration_s": 8,
       "reason": "Hold a quiet, dignified closing shot that lands the central message on why literacy is vital to life.",
-      "image_prompt": "Quiet, deeply emotional medium shot inside the dim traditional Ethiopian home at dusk. The same middle-aged father in his off-white gabi sits motionless in silent grief with his head bowed, while the two small unlabeled medicine containers sit in soft focus on a low wooden stool in the foreground. Restrained, dignified sorrow, no graphic imagery, soft window light, cinematic historical drama.",
+      "image_prompt": "Quiet, deeply emotional medium shot inside the dim traditional Ethiopian home at dusk. The same Black Ethiopian father (matching Candidate 2, neat black beard, white netela over tunic) sits motionless in silent grief with his head bowed beside the child's bed, while the two small unlabeled medicine containers sit in soft focus on a low wooden stool in the foreground. Restrained, dignified sorrow, no graphic imagery, soft window light, cinematic historical drama.",
       "motion_prompt": "Very slow, steady pull-back from the two unlabeled medicine containers to the grieving father in the quiet room.",
       "narration": "ይህ አሳዛኝ ታሪክ ማንበብና መጻፍ ለሕይወት ምን ያህል ወሳኝ እንደሆነ ያስታውሰናል።",
       "subtitles_en": [

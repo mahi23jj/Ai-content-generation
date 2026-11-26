@@ -20,6 +20,7 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 | **FAIL-007** | Keyframe Infra | High | `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` missing in test environment | Unconfigured environment variables in test/CI | Mitigated | `pipeline/image_generation/cloudflare_client.py`, `tests/test_keyframes.py` |
 | **FAIL-008** | Keyframe Infra | Medium | Cloudflare Workers AI HTTP 429 quota exhaustion or rate limit | Free/trial tier limits on Workers AI inference | Mitigated | `pipeline/image_generation/cloudflare_client.py` CloudflareQuotaError |
 | **FAIL-009** | Keyframes (Cloudflare) | Medium | `CLOUDFLARE_ACCOUNT_ID` reported missing despite being configured in `.env` | Cloudflare client did not load the project `.env` before reading process environment variables | Resolved | `pipeline/image_generation/cloudflare_client.py`, `tests/test_keyframes.py` |
+| **FAIL-010** | Keyframes | Medium | Character continuity did not follow selected Candidate 2 reference | Candidate metadata was not added to scene prompts and reference images were omitted from cache keys | Resolved | `pipeline/keyframes.py`, Candidate 2 keyframe metadata |
 | **FAIL-010** | Keyframes (Cloudflare) | High | HTTP 400 Bad input: Error: required properties at '/' are 'multipart' | Sending `application/json` payload to FLUX.2 klein 4B, which mandates `multipart/form-data` | Resolved | `pipeline/image_generation/cloudflare_client.py` form-data refactor |
 
 ---
@@ -147,6 +148,16 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 - **Cause:** WinGet package installer placed FFmpeg binaries in a local package directory without updating active shell sessions.
 - **Resolution:** Pure-Python fallback in `pipeline/assemble_radio.py` ensures master WAV audio and SRT subtitles are always output without errors, while auto-detecting WinGet package paths.
 - **Evidence:** `runs.jsonl` status `ok_fallback_wav` and `ok_mp4`.
+
+---
+
+### FAIL-010: Scene Keyframes Reused or Generated Without Candidate 2 Identity
+
+- **Symptom:** Scene keyframes did not reliably reflect the selected Dignified Village Elder (Candidate 2), despite its local image and JSON metadata being present.
+- **Cause:** The keyframe cache key included the prompt and generation parameters but not the reference image. The candidate JSON was loaded but its character-specific description was not incorporated into scene prompts, so a prior cached render could survive a reference change.
+- **Resolution:** Use `candidate_02.png` and `candidate_02.json` as the explicit default reference pair. Add Candidate 2's identity description to prompts only for shots where the father is visible, hash the reference image into those cache keys, and force-regenerate the nine storyboard shots.
+- **Evidence:** Candidate 2 image digest is recorded in generated shot metadata and cache manifest; regenerated scene files are under `assets/keyframes/scene_01/` through `scene_09/`.
+- **Lessons:** Cache keys must include every visual-conditioning input, and the selected character metadata must reach the prompt as well as the image request.
 
 ---
 

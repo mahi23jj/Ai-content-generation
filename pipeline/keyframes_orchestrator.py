@@ -9,7 +9,7 @@ Workflow:
 2. Identify requested shot(s).
 3. Build complete prompt (style_block + character_description + image_prompt).
 4. Resolve model and generation parameters.
-5. Calculate deterministic cache key: SHA256(canonical(prompt + seed + model + params)).
+5. Calculate deterministic cache key from the prompt, generation parameters, and reference image.
 6. Check whether matching valid result already exists on disk and manifest.
 7. If needed, invoke Cloudflare Workers AI client.
 8. Validate generated image format and decodability.
@@ -65,7 +65,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 
 DEFAULT_KEYFRAMES_DIR = PROJECT_ROOT / "assets" / "keyframes"
 DEFAULT_MANIFEST_PATH = DEFAULT_KEYFRAMES_DIR / ".cache_manifest.json"
-DEFAULT_GOLDEN_REFERENCE = PROJECT_ROOT / "assets" / "references" / "character_style" / "golden_reference.png"
+DEFAULT_CANDIDATE_02_IMAGE = PROJECT_ROOT / "assets" / "references" / "character_style" / "candidates" / "candidate_02.png"
 DEFAULT_CANDIDATE_02_JSON = PROJECT_ROOT / "assets" / "references" / "character_style" / "candidates" / "candidate_02.json"
 
 
@@ -74,10 +74,11 @@ def compute_cache_key(
     seed: Optional[int],
     model: str,
     params: Optional[Dict[str, Any]] = None,
+    reference_image_sha256: Optional[str] = None,
 ) -> str:
     """Compute deterministic SHA-256 cache key using canonical JSON serialization.
 
-    Formula: SHA256(canonical_json({"prompt": ..., "seed": ..., "model": ..., "params": ...}))
+    Formula includes a reference-image SHA-256 when a reference image is used.
 
     Guarantees dictionary ordering cannot produce inconsistent hashes.
     """
@@ -87,6 +88,8 @@ def compute_cache_key(
         "prompt": str(prompt).strip(),
         "seed": seed,
     }
+    if reference_image_sha256 is not None:
+        payload["reference_image_sha256"] = reference_image_sha256
     canonical_repr = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical_repr.encode("utf-8")).hexdigest()
 
@@ -158,21 +161,19 @@ class KeyframeOrchestrator:
         self.manifest_path = self.keyframes_dir / ".cache_manifest.json"
         self.model = model
         self.client = client
-        self.reference_image_path = reference_image_path or DEFAULT_GOLDEN_REFERENCE
+        self.reference_image_path = reference_image_path or DEFAULT_CANDIDATE_02_IMAGE
         self.reference_config_path = reference_config_path or DEFAULT_CANDIDATE_02_JSON
         self.prompt_builder = PromptBuilder(self.storyboard_path)
 
         with open(self.storyboard_path, "r", encoding="utf-8") as f:
             self.storyboard = json.load(f)
 
-        # Load reference candidate metadata if available
-        self.reference_metadata = {}
-        if self.reference_config_path.exists():
-            try:
-                with open(self.reference_config_path, "r", encoding="utf-8") as f:
-                    self.reference_metadata = json.load(f)
-            except Exception:
-                pass
+        with open(self.reference_config_path, "r", encoding="utf-8") as f:
+            self.reference_metadata = json.load(f)
+        if not isinstance(self.reference_metadata, dict):
+            raise ValueError(f"Reference metadata must be a JSON object: {self.reference_config_path}")
+        if not isinstance(self.reference_metadata.get("difference"), str) or not self.reference_metadata["difference"].strip():
+            raise ValueError(f"Reference metadata must include a non-empty 'difference' string: {self.reference_config_path}")
 
     def get_shot(self, shot_identifier: str) -> Dict[str, Any]:
         """Locate shot by id (e.g. 'scene_01') or shot_id (e.g. 'shot_01')."""
@@ -194,6 +195,17 @@ class KeyframeOrchestrator:
 
         prompt_info = self.prompt_builder.build_prompt_for_shot_id(scene_id)
         final_prompt = prompt_info["final_prompt"]
+        father_visible = "father" in prompt_info.get("characters_visible", [])
+        reference_image_sha256 = None
+        if father_visible:
+            if not self.reference_image_path.is_file():
+                raise FileNotFoundError(f"Father reference image not found: {self.reference_image_path}")
+            reference_image_sha256 = hashlib.sha256(self.reference_image_path.read_bytes()).hexdigest()
+            reference_name = self.reference_metadata.get("name", "selected candidate")
+            final_prompt = (
+                f"{final_prompt} Maintain the father identity from {reference_name}: "
+                f"{self.reference_metadata['difference']}"
+            )
 
         # Default generation parameters
         params = {
@@ -210,6 +222,7 @@ class KeyframeOrchestrator:
             seed=seed,
             model=self.model,
             params=params,
+            reference_image_sha256=reference_image_sha256,
         )
 
         output_path = self.keyframes_dir / scene_id / f"{shot_id}.png"
@@ -221,6 +234,7 @@ class KeyframeOrchestrator:
             "seed": seed,
             "prompt": final_prompt,
             "prompt_info": prompt_info,
+            "reference_image_sha256": reference_image_sha256,
             "params": params,
             "cache_key": cache_key,
             "output_path": output_path,
@@ -293,14 +307,11 @@ class KeyframeOrchestrator:
         logger.info("[GENERATING] %s (%s) with model %s (seed=%s)...", shot_id, scene_id, self.model, spec["seed"])
         client = self.client or CloudflareFluxClient(model=self.model)
 
-        # Read reference image bytes if available for visual conditioning
+        # Apply the selected father reference only when he is visible.
         ref_bytes = None
-        has_character = bool(spec.get("prompt_info", {}).get("characters_visible"))
-        if has_character and self.reference_image_path.exists():
-            try:
-                ref_bytes = self.reference_image_path.read_bytes()
-            except Exception:
-                ref_bytes = None
+        has_father = "father" in spec.get("prompt_info", {}).get("characters_visible", [])
+        if has_father:
+            ref_bytes = self.reference_image_path.read_bytes()
 
         start_time = time.perf_counter()
         try:
@@ -331,6 +342,7 @@ class KeyframeOrchestrator:
                 "model": self.model,
                 "seed": spec["seed"],
                 "cache_key": cache_key,
+                "reference_image_sha256": spec["reference_image_sha256"],
                 "params": spec["params"],
                 "prompt": spec["prompt"],
                 "latency_s": round(latency, 3),
@@ -345,6 +357,7 @@ class KeyframeOrchestrator:
             manifest[shot_id] = {
                 "scene_id": scene_id,
                 "cache_key": cache_key,
+                "reference_image_sha256": spec["reference_image_sha256"],
                 "output_path": str(output_path),
                 "dimensions": size,
                 "timestamp": time.time(),
