@@ -35,11 +35,34 @@ flowchart TD
 
 | Stage | Name | Status | Reads | Writes | Purpose |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Stage 1** | **Storyboard Validation** | **Implemented** | `storyboard.json`, `schema/storyboard.schema.json` | Console logs, validation reports | Enforces schema constraints, required fields, and duration rules. |
-| **Stage 2** | **Script & Subtitles** | Planned | `storyboard.json` | `assets/subtitles/*.srt`, `assets/subtitles/*.vtt` | Amharic text formatting, phonetic cues, and timestamped subtitle files. |
-| **Stage 3** | **Narration Generation** | Planned | `storyboard.json` (Amharic narration field) | `assets/audio/narration/*.wav` | Amharic voice synthesis via Gemini TTS API. |
-| **Stage 4** | **Music Generation** | Planned | `storyboard.json` (music cues) | `assets/audio/music/*.wav` | Traditional Ethiopian instrumentation cues (washint, krar, masinqo). |
-| **Stage 5** | **Radio Cut Assembly** | Planned | `assets/audio/*`, `assets/subtitles/*` | `outputs/radio_cut_v*.mp4` | Black-screen video rendering with timed narration, subtitles, and music. |
+| **Stage 1** | **Storyboard Validation** | **Implemented** | `storyboard.json`, `schema/storyboard.schema.json` | `runs.jsonl`, Console logs | Enforces schema constraints (`reason`, `duration_s`, `seed`, `meta`, `subtitle_en`). |
+| **Stage 2** | **Script & Subtitles** | **Implemented** | `storyboard.json` (`subtitle_en`), `outputs/narration/*` | `outputs/radio_cut_v1.en.srt`, `assets/subtitles/*` | Timed English subtitle export with dynamic audio duration synchronization (max 2 lines @ ~40 chars). |
+| **Stage 3** | **Narration Generation** | **Implemented** | `storyboard.json` (Amharic `narration` field) | `outputs/narration/*.wav`, `.cache_manifest.json` | Amharic voice synthesis via Gemini TTS API with SHA-256 caching and multi-key rotation on 429 quota. |
+| **Stage 4** | **Music Placeholder** | **Implemented** | Custom input or synthetic drone generator | `outputs/temp_synthetic_music.wav` | Ethiopian acoustic pentatonic background bed with automated ducking. |
+| **Stage 5** | **Radio Cut Assembly** | **Implemented** | `outputs/narration/*`, `outputs/radio_cut_v1.en.srt` | `outputs/radio_cut_v1_audio.wav`, `outputs/radio_cut_v1.mp4` | Master audio mix and black-screen video rendering with timed subtitles. Degrades to `ok_fallback_wav` if FFmpeg missing. |
+
+---
+
+## 3. Subtitle Data Flow & Fallback Behavior
+
+### Subtitle Data Flow
+1. **Source:** English text is read from the per-shot `subtitle_en` field in `storyboard.json`.
+2. **Timing Calculation:** Rather than estimating timecodes from word counts, the subtitle engine reads the exact WAV frame count from `outputs/narration/scene_XX.wav`. This eliminates cumulative audio-subtitle drift (up to 4.79 seconds saved).
+3. **Line Wrapping:** Lines exceeding 40 characters are split at word boundaries into at most 2 balanced lines for mobile (9:16) viewing.
+4. **Validation:** All generated cues are checked for strict monotonic timing, zero overlaps, and non-empty text.
+
+### Audio Assembly & Binary Fallback Architecture
+- **Pure-Python Audio Engine:** Audio concatenation, lead-in/lead-out silence, and smooth linear gain ducking (attenuating music by ~14.4 dB during speech) are written in pure Python with zero binary dependencies.
+- **Graceful Fallback:** If FFmpeg is absent, `pipeline/assemble_radio.py` outputs `outputs/radio_cut_v1_audio.wav` and `outputs/radio_cut_v1.en.srt`, logs platform install commands, records status `ok_fallback_wav` in `runs.jsonl`, and exits with code 0.
+- **FFmpeg Integration:** When FFmpeg is detected, it encodes `outputs/radio_cut_v1.mp4` (H.264 + AAC, black picture) with either burned-in subtitles (via libass) or soft embedded subtitles (via `mov_text`), logging status `ok_mp4`.
+
+---
+
+## 4. Central Logging & Auditability (`pipeline/common.py`)
+
+All model invocations and pipeline stages route through `log_call(stage, model, params, seed, latency_s, cost_usd, status, error=None)`.
+- **Secret Protection:** `sanitize_params()` filters all keys matching `key`, `token`, `secret`, `auth`, `password`, or `credential`. No secret or API key is ever logged.
+- **Persistent Log:** Records are appended as newline-delimited JSON to `runs.jsonl` at the repository root.
 | **Stage 6** | **Keyframe Generation** | Planned | `storyboard.json` (visual prompts) | `assets/keyframes/*.png` | Text-to-image synthesis adhering to 1980s Ethiopian historical aesthetic. |
 | **Stage 7** | **Shot Generation** | Planned | `assets/keyframes/*.png`, `storyboard.json` (motion prompts) | `assets/shots/*.mp4` | Image-to-video motion generation for each scene. |
 | **Stage 8** | **Film Assembly** | Planned | `assets/shots/*`, `assets/audio/*`, `assets/subtitles/*` | Intermediate composition files | FFmpeg composition, color grading, audio mixing, end-card layout. |
@@ -101,7 +124,7 @@ All model invocations, generation operations, and batch runs are appended to `ru
   "stage": "narration",
   "shot_id": "shot_01",
   "provider": "google",
-  "model": "gemini-2.5-flash-tts",
+  "model": "gemini-2.5-flash-preview-tts",
   "operation": "text-to-speech",
   "parameters": {
     "voice_name": "am-ET-Standard-B",
