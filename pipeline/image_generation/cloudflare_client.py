@@ -16,6 +16,7 @@ import logging
 import os
 import struct
 import time
+from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 import requests
@@ -30,6 +31,20 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 CLOUDFLARE_API_BASE = "https://api.cloudflare.com/client/v4/accounts"
+
+
+def _load_dotenv_file(dotenv_path: Path) -> None:
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    for name in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"):
+        if not os.environ.get(name, "").strip():
+            os.environ.pop(name, None)
+    load_dotenv(dotenv_path=dotenv_path)
+
+
+_load_dotenv_file(Path(__file__).resolve().parents[2] / ".env")
 
 
 class CloudflareAPIError(Exception):
@@ -133,24 +148,25 @@ class CloudflareFluxClient:
 
         endpoint_url = f"{CLOUDFLARE_API_BASE}/{account_id}/ai/run/{self.model}"
 
-        # Construct request payload
-        payload: Dict[str, Any] = {"prompt": prompt}
+        # FLUX.2 klein 4B requires multipart/form-data rather than application/json.
+        # Construct multipart form fields
+        form_data: Dict[str, Any] = {"prompt": prompt}
         if seed is not None:
-            payload["seed"] = seed
-        if num_steps is not None:
-            payload["num_steps"] = num_steps
-        if guidance is not None:
-            payload["guidance"] = guidance
+            form_data["seed"] = str(seed)
         if width is not None:
-            payload["width"] = width
+            form_data["width"] = str(width)
         if height is not None:
-            payload["height"] = height
+            form_data["height"] = str(height)
+        if guidance is not None:
+            form_data["guidance"] = str(guidance)
         if extra_params:
-            payload.update(extra_params)
+            for k, v in extra_params.items():
+                if v is not None:
+                    form_data[k] = str(v)
 
         headers = {
             "Authorization": f"Bearer {api_token}",
-            "Content-Type": "application/json",
+            # Note: Do not set Content-Type header manually; requests sets multipart/form-data with proper boundary
         }
 
         start_time = time.perf_counter()
@@ -158,7 +174,7 @@ class CloudflareFluxClient:
             response = self.session.post(
                 endpoint_url,
                 headers=headers,
-                json=payload,
+                data=form_data,
                 timeout=self.timeout_seconds,
             )
         except requests.Timeout as e:

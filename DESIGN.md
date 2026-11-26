@@ -70,7 +70,21 @@ English subtitles (`subtitles_en`) in `storyboard.json` and `outputs/radio_cut_v
 
 ---
 
-## 3. Shot List & Narrative Breakdown
+## 3. Character & Visual Style Hypothesis (EXP-013) & Actual Test Observation
+
+### Hypothesis
+Using Cloudflare Workers AI with `@cf/black-forest-labs/flux-2-klein-4b` to generate four visual interpretations of the father (Weathered Farmer, Dignified Elder, Vulnerable Young Peasant, and Sturdy Highland Laborer) with identical parameters (`num_steps=25`, `guidance=3.5`, `1024x576`) on a neutral multi-angle turnaround sheet will allow human selection of a consistent, culturally authentic character anchor for Phase 2 video generation.
+
+### Actual Execution Observation & Resolution
+- **Observed Execution Behavior:** When the initial generation command `python pipeline/references.py` was executed, Cloudflare Workers AI immediately returned HTTP 400 Bad Request (`AiError: Bad input: Error: required properties at '/' are 'multipart'`).
+- **Root Cause Identified:** Unlike legacy text-to-image endpoints that accept raw JSON bodies, the FLUX.2 klein 4B model schema on Cloudflare Workers AI mandates `multipart/form-data` even for single text prompt inputs to accommodate multi-reference image conditioning.
+- **Applied Resolution:** The client in `pipeline/image_generation/cloudflare_client.py` was refactored to construct form-encoded fields (`prompt`, `seed`, `width`, `height`) and dispatch via multipart/form-data.
+- **Current Candidate Status:** The 4 candidate configurations are prepared and validated with the fixed multipart client.
+- **Pending Human Evaluation:** Awaiting terminal execution and visual inspection of the four generated sheets (`candidate_01.png` through `candidate_04.png`) for character facial fidelity, anatomy, and textile authenticity.
+
+---
+
+## 4. Shot List & Narrative Breakdown
 
 The production is structured into 9 dramatic narrative shots plus 1 concluding campaign card:
 

@@ -19,6 +19,8 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 | **FAIL-006** | Narration / Script | Low | Viewer 2 reported Amharic narration sounded discontinuous and cut between scenes | Separate standalone sentences without narrative conjunctions | Resolved | `storyboard.json`, `DESIGN.md` |
 | **FAIL-007** | Keyframe Infra | High | `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` missing in test environment | Unconfigured environment variables in test/CI | Mitigated | `pipeline/image_generation/cloudflare_client.py`, `tests/test_keyframes.py` |
 | **FAIL-008** | Keyframe Infra | Medium | Cloudflare Workers AI HTTP 429 quota exhaustion or rate limit | Free/trial tier limits on Workers AI inference | Mitigated | `pipeline/image_generation/cloudflare_client.py` CloudflareQuotaError |
+| **FAIL-009** | Keyframes (Cloudflare) | Medium | `CLOUDFLARE_ACCOUNT_ID` reported missing despite being configured in `.env` | Cloudflare client did not load the project `.env` before reading process environment variables | Resolved | `pipeline/image_generation/cloudflare_client.py`, `tests/test_keyframes.py` |
+| **FAIL-010** | Keyframes (Cloudflare) | High | HTTP 400 Bad input: Error: required properties at '/' are 'multipart' | Sending `application/json` payload to FLUX.2 klein 4B, which mandates `multipart/form-data` | Resolved | `pipeline/image_generation/cloudflare_client.py` form-data refactor |
 
 ---
 
@@ -38,6 +40,23 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 ---
 
 ## Detailed Failure Incidents
+
+### FAIL-010: Cloudflare Workers AI FLUX.2 klein 4B Rejects JSON Payload (Requires Multipart Form-Data)
+
+- **Symptom:** Running `python pipeline/references.py` failed immediately across all four candidate generations with HTTP 400.
+- **Exact Error Text:**
+  ```text
+  Generation failed for candidate candidate_01: Cloudflare Workers AI returned HTTP 400: {"errors":[{"message":"AiError: Bad input: Error: required properties at '/' are 'multipart' (b7d9b113-7131-4e6d-bcd0-55e6eacc1d99)","code":5006}],"success":false,"result":{},"messages":[]}
+  ```
+- **Cause:** Cloudflare Workers AI model `@cf/black-forest-labs/flux-2-klein-4b` supports multi-reference image inputs and explicitly requires its REST API request body to be formatted as `multipart/form-data` (form fields), rather than standard `application/json`.
+- **Resolution:**
+  1. Refactored `CloudflareFluxClient.generate_image()` in `pipeline/image_generation/cloudflare_client.py`.
+  2. Converted payload from `json=payload` to `data=form_data` where `form_data = {"prompt": prompt, "seed": str(seed), "width": str(width), "height": str(height)}`.
+  3. Removed explicit `"Content-Type": "application/json"` header so `requests` automatically constructs the multipart boundary header (`multipart/form-data; boundary=...`).
+- **Evidence:** `pipeline/image_generation/cloudflare_client.py` lines 150–175.
+- **Lessons:** Always inspect provider-specific input schemas for multi-modal and distilled diffusion models; distilled FLUX.2 models on Workers AI mandate multipart form-data even for pure text-to-image prompts.
+
+---
 
 ### FAIL-005: Subtitles Unreadable & Obscuring Frame (3–4 Lines Covering Video Canvas)
 
@@ -128,3 +147,12 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 - **Cause:** WinGet package installer placed FFmpeg binaries in a local package directory without updating active shell sessions.
 - **Resolution:** Pure-Python fallback in `pipeline/assemble_radio.py` ensures master WAV audio and SRT subtitles are always output without errors, while auto-detecting WinGet package paths.
 - **Evidence:** `runs.jsonl` status `ok_fallback_wav` and `ok_mp4`.
+
+---
+
+### FAIL-009: Cloudflare Credentials Not Loaded from Project `.env`
+
+- **Symptom:** Keyframe generation logged `CLOUDFLARE_ACCOUNT_ID environment variable is not set` although the variable was present in the repository `.env`.
+- **Cause:** `get_cloudflare_credentials()` reads `os.environ`, but the Cloudflare client did not load `.env` before credential lookup.
+- **Resolution:** Load the repository-root `.env` from the shared Cloudflare client at import time, without replacing non-empty values already set in the process environment. Empty environment entries no longer prevent credentials in `.env` from loading. If `python-dotenv` is unavailable, process-environment configuration remains supported.
+- **Lessons:** Load project configuration consistently for API clients, and resolve `.env` relative to the project rather than the shell's working directory.

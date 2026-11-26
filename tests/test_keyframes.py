@@ -27,6 +27,7 @@ import pytest
 import requests
 
 from pipeline.common import sanitize_params
+from pipeline.image_generation import cloudflare_client
 from pipeline.image_generation.cloudflare_client import (
     DEFAULT_MODEL,
     CloudflareAPIError,
@@ -84,6 +85,20 @@ def test_valid_credentials_resolved(monkeypatch):
     acc, tok = get_cloudflare_credentials()
     assert acc == "acc_999"
     assert tok == "tok_secret_888"
+
+
+def test_dotenv_credentials_are_loaded(monkeypatch, tmp_path: Path):
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "CLOUDFLARE_ACCOUNT_ID=test_account\nCLOUDFLARE_API_TOKEN=test_token\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "")
+
+    cloudflare_client._load_dotenv_file(env_file)
+
+    assert get_cloudflare_credentials() == ("test_account", "test_token")
 
 
 def test_client_successful_image_generation():
