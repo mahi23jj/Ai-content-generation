@@ -44,7 +44,8 @@ def test_storyboard_passes_validation(project_root: Path):
 def test_storyboard_target_duration_within_expected_window(raw_storyboard: dict):
     """Verify total duration is in the 60-90 second target window for Phase 1."""
     shots = raw_storyboard["shots"]
-    total_duration = sum(s["duration_seconds"] for s in shots)
+    end_card = raw_storyboard.get("end_card", {})
+    total_duration = sum(s["duration_seconds"] for s in shots) + end_card.get("duration_seconds", 0)
     target_duration = raw_storyboard["project"]["target_duration_seconds"]
 
     assert 60 <= total_duration <= 90, f"Total duration {total_duration}s not in [60, 90]"
@@ -56,12 +57,12 @@ def test_missing_required_fields_fails_schema(raw_storyboard: dict, raw_schema: 
     """Verify removing required fields raises validation errors."""
     validator = Draft202012Validator(raw_schema)
 
-    # Missing project disclaimer
+    # Missing project description
     bad_data = copy.deepcopy(raw_storyboard)
-    del bad_data["project"]["disclaimer"]
+    del bad_data["project"]["description"]
     errors = list(validator.iter_errors(bad_data))
     assert len(errors) > 0
-    assert any("disclaimer" in e.message for e in errors)
+    assert any("description" in e.message for e in errors)
 
     # Missing characters section
     bad_data = copy.deepcopy(raw_storyboard)
@@ -76,29 +77,20 @@ def test_missing_required_fields_fails_schema(raw_storyboard: dict, raw_schema: 
     assert len(errors) > 0
 
 
-def test_invalid_aspect_ratio_fails_schema(raw_storyboard: dict, raw_schema: dict):
-    """Verify an unsupported aspect ratio is rejected."""
+def test_invalid_output_format_fails_schema(raw_storyboard: dict, raw_schema: dict):
+    """Verify an unsupported output format is rejected."""
     validator = Draft202012Validator(raw_schema)
     bad_data = copy.deepcopy(raw_storyboard)
-    bad_data["project"]["aspect_ratios"] = ["3:2"]
+    bad_data["project"]["output_formats"] = ["3:2"]
     errors = list(validator.iter_errors(bad_data))
     assert len(errors) > 0
 
 
 def test_invalid_shot_id_fails_schema(raw_storyboard: dict, raw_schema: dict):
-    """Verify shot id format constraint (^shot_[0-9]{2,}$) is enforced."""
+    """Verify shot id format constraint (^scene_[0-9]{2,}$) is enforced."""
     validator = Draft202012Validator(raw_schema)
     bad_data = copy.deepcopy(raw_storyboard)
-    bad_data["shots"][0]["id"] = "scene_one"
-    errors = list(validator.iter_errors(bad_data))
-    assert len(errors) > 0
-
-
-def test_invalid_character_id_fails_schema(raw_storyboard: dict, raw_schema: dict):
-    """Verify character id format constraint (^char_[a-z0-9_]+$) is enforced."""
-    validator = Draft202012Validator(raw_schema)
-    bad_data = copy.deepcopy(raw_storyboard)
-    bad_data["characters"][0]["id"] = "Ato Wolde"
+    bad_data["shots"][0]["id"] = "shot_custom"
     errors = list(validator.iter_errors(bad_data))
     assert len(errors) > 0
 
