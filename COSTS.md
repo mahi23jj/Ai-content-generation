@@ -18,8 +18,8 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 | **Audio Mixing** | Local Pure-Python Ducking | 12+ | 0.42s avg | $0.00 | $0.00 | Wave/struct standard library |
 | **Video Assembly** | Local Gyan.FFmpeg 9.1 | 6 | 18.5s avg | $0.00 | $0.00 | Local H.264 / AAC render |
 | **Keyframes (Shots 01-09)** | Cloudflare Workers AI FLUX.2 klein 4B | 9 generated | 100.54s total (11.17s avg) | **$0.00** (Free Tier / Trial) | `TODO(me)` | 9/9 valid 1024x576 keyframes generated |
-| **Video Clips (Shots 01-09)** | Wan 2.2 TI2V-5B (Kaggle GPU T4 x2) | 0 generated (Planned) | `TODO(me)` | **$0.00** (Kaggle 30h/wk quota) | `TODO(me)` | Phase 2 preparation ready; awaiting execution |
-| **Video Clips (SVD-XT)** | Stable Video Diffusion XT (Google Colab T4) | 0 generated (Planned) | `TODO(me)` | **$0.00** (Google Colab Free Tier) | `TODO(me)` | Free T4 runtime (~14.56 GB VRAM) with CPU offload |
+| **Video Clips (Shots 01-09)** | Wan 2.2 TI2V-5B (Kaggle GPU T4 x2) | 0 generated (Timeout in queue) | `N/A` (Stuck in queue) | **$0.00** (Kaggle quota) | `TODO(me)` | Abandoned due to Kaggle queue delays; switched to Colab |
+| **Video Clips (SVD-XT)** | Stable Video Diffusion XT (Google Colab T4) | 1 generated (shot_01 tested, full batch pending) | ~20s per shot | **$0.00** (Google Colab Free Tier) | `TODO(me)` | Free T4 runtime (~14.56 GB VRAM, 112.54 GB disk) with CPU offload |
 | **Total** | | **59+ operations** | **~175.5s compute** | **$0.00** | `TODO(me)` | Keyframe generation complete |
 
 ---

@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_03",
+  "scene_id": "scene_03",
+  "title": "Buying the Two Medicines",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42003,
+  "motion_prompt": "Slow push-in toward the wooden counter as the pharmacist sets down the two unlabeled medicine containers.",
+  "keyframe_sha256": "1cd7e65ac97eb84a0327d50ed0d59ecd4f20d9939d61e419efd12c566ee29dff",
+  "cache_key": "e286453df75099c29dc0faed2309a248107723f9804aba5643e00d95296da34b",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 225193
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

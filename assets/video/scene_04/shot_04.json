@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_04",
+  "scene_id": "scene_04",
+  "title": "Unable to Read or Write",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42004,
+  "motion_prompt": "Subtle camera drift from the pharmacist's pen to the father's downcast, embarrassed expression.",
+  "keyframe_sha256": "4261ccd1609b76c4b1fd98e8ed10ce933fca0ab6cc373e9a19260cb1e254a3b2",
+  "cache_key": "2bfd5ff5037b101ee2343b1204a912f3facf5eec049a52dc6c41d20ed42a81ac",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 299543
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

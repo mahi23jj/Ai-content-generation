@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_07",
+  "scene_id": "scene_07",
+  "title": "The Accidental Switch",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42007,
+  "motion_prompt": "Focus clearly on the hands swapping the containers during the handshake, then pan up to the father continuing down the road completely unaware.",
+  "keyframe_sha256": "59041f8925f026d55581d2bd7d5a35eb96db81c4f1232db54e054c26b8e90d92",
+  "cache_key": "83496298fa875072057254fc6f725a7ea9d249ceca24c8035f328881e06e5494",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 347557
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

@@ -4,7 +4,7 @@ kaggle:
   username: "mahletsolomon67"
   dataset_slug: "the-two-medicines-keyframes"
   dataset_title: "The Two Medicines Keyframes"
-  kernel_slug: "testing"
+  kernel_slug: ""
   kernel_title: "The Two Medicines - Wan 2.2 Video Generation"
   accelerator: "nvidia-tesla-t4-2"
   enable_gpu: true

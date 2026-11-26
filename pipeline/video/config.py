@@ -44,7 +44,7 @@ class KaggleWorkflowConfig:
     username: str = "mahletsolomon67"
     dataset_slug: str = "the-two-medicines-keyframes"
     dataset_title: str = "The Two Medicines Keyframes"
-    kernel_slug: str = "testing"
+    kernel_slug: str = "notebook2f6d781851"
     kernel_title: str = "The Two Medicines - Wan 2.2 Video Generation"
     accelerator: str = "nvidia-tesla-t4-2"
     enable_gpu: bool = True

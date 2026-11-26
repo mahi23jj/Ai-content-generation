@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_02",
+  "scene_id": "scene_02",
+  "title": "Two Problems at Home",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42002,
+  "motion_prompt": "Show the rats moving across the floor, then slowly shift the camera toward the sick child and the concerned father.",
+  "keyframe_sha256": "091caa6d2bb417564d700a488b1d65381eaabb5a060a456349f5cc3ac5fcd315",
+  "cache_key": "a6fe4398fbf3ce2d80805ce6c02edfea02a050fba7567f0b06377fd6be190707",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 240121
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

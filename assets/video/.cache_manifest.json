@@ -1,0 +1,65 @@
+{
+  "shot_01": {
+    "cache_key": "a25db7cbb96e22bf9036335221f4fee711aca0f2ca51a922d0f44a93043f8446",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_01/shot_01.mp4",
+    "scene_id": "scene_01",
+    "sha256": "d6cfd7a3af501b24d3263e32b17fabb88ac61a25ea4e516094f40786c3673a9a"
+  },
+  "shot_02": {
+    "cache_key": "a6fe4398fbf3ce2d80805ce6c02edfea02a050fba7567f0b06377fd6be190707",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_02/shot_02.mp4",
+    "scene_id": "scene_02",
+    "sha256": "653c87350c7f9d897263cc303fde92229d7d94e9fbe32c713e68e2941f552a0b"
+  },
+  "shot_03": {
+    "cache_key": "e286453df75099c29dc0faed2309a248107723f9804aba5643e00d95296da34b",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_03/shot_03.mp4",
+    "scene_id": "scene_03",
+    "sha256": "251fcac300d603d84afd896ba7b4fe469e1fc3030f70072190206a36231043af"
+  },
+  "shot_04": {
+    "cache_key": "2bfd5ff5037b101ee2343b1204a912f3facf5eec049a52dc6c41d20ed42a81ac",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_04/shot_04.mp4",
+    "scene_id": "scene_04",
+    "sha256": "acfddac235577f660bb7e0025a214751551ed2a5b81bf24f32f3c3a7b4979453"
+  },
+  "shot_05": {
+    "cache_key": "f94bb5acba349e16f4ac400789281262d2618e95b78475236a68292a2f0bd641",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_05/shot_05.mp4",
+    "scene_id": "scene_05",
+    "sha256": "f0573e4382caa6663aab3c533f5e429f4cbce972978c757a01058a1baa921a19"
+  },
+  "shot_06": {
+    "cache_key": "6cc9e9b05f15867302a959320d163945e3ae65adc5084f86b036c1f575430081",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_06/shot_06.mp4",
+    "scene_id": "scene_06",
+    "sha256": "d4eb2e0aea0c78e5393ce0b1000173a347fd0c98df0197ac7b3c0fd5a8fab2b8"
+  },
+  "shot_07": {
+    "cache_key": "83496298fa875072057254fc6f725a7ea9d249ceca24c8035f328881e06e5494",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_07/shot_07.mp4",
+    "scene_id": "scene_07",
+    "sha256": "6ef4eabbe3cc5047f880b60c17eebad5321307806d3ad8d8e7c3ba80242ac6c4"
+  },
+  "shot_08": {
+    "cache_key": "7ef6617689a2369a8fc8846093953431bdcc0f686109847505c182c07e0b3673",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_08/shot_08.mp4",
+    "scene_id": "scene_08",
+    "sha256": "9c9745de64588af5082d8abf76f47680607da7c3ff6acddb3ba8b1f046aa7ca9"
+  },
+  "shot_09": {
+    "cache_key": "57c3b16f59d3acc8aa8ea3abbab49251b595babacf74a2b4adc73e80e76e22d6",
+    "duration_s": 5.0,
+    "file_path": "assets/video/scene_09/shot_09.mp4",
+    "scene_id": "scene_09",
+    "sha256": "84c7c337d34c8908213332ce3f519a9c49bc55a7c0cf33ec30555127578d9a06"
+  }
+}

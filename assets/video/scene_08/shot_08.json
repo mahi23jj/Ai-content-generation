@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_08",
+  "scene_id": "scene_08",
+  "title": "The Fatal Mistake",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42008,
+  "motion_prompt": "Slow, somber push-in as the father gives the medicine, fading gently into quiet stillness as the weight of the mistake settles.",
+  "keyframe_sha256": "192e84d9aee08e5015e77e5b60c9689f6674e3977b31ee72ccc7820dbfdeef3d",
+  "cache_key": "7ef6617689a2369a8fc8846093953431bdcc0f686109847505c182c07e0b3673",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 195952
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

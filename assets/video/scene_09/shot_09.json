@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_09",
+  "scene_id": "scene_09",
+  "title": "The Cost of Illiteracy",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42009,
+  "motion_prompt": "Very slow, steady pull-back from the two unlabeled medicine containers to the grieving father in the quiet room.",
+  "keyframe_sha256": "a8bed5b14b3ea503fe6df6d17e4e81ee5b086c3c495302336dcbb840d49d6c15",
+  "cache_key": "57c3b16f59d3acc8aa8ea3abbab49251b595babacf74a2b4adc73e80e76e22d6",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 137474
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

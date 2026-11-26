@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_05",
+  "scene_id": "scene_05",
+  "title": "The Two Hands",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42005,
+  "motion_prompt": "Hold a clear close-up of both hands as the pharmacist gestures to the left hand and then the right hand, then pull back slightly as the father turns to leave.",
+  "keyframe_sha256": "24970dcacdb6f9c9a0386340e67e363602d60760732a974db95b60d48a535d06",
+  "cache_key": "f94bb5acba349e16f4ac400789281262d2618e95b78475236a68292a2f0bd641",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 243671
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

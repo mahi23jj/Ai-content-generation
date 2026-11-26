@@ -113,11 +113,23 @@ wan_outputs/
 
 ## 5. Dual T4 vs Single GPU VRAM Profile
 
-| Configuration | Usable VRAM | Wan 2.2 5B Strategy | Expected Speed | Peak VRAM/GPU |
+### Verified Environment Diagnostics (Google Colab Free Tier - 2026-11-26):
+```text
+PyTorch Version: 2.14.1+cu130
+CUDA Available:  True
+GPU Model:       Tesla T4
+Total VRAM:      14.56 GB (15,360 MiB)
+System RAM:      12.67 GB
+Free Disk Space: 112.54 GB
+Driver Version:  580.82.07 | CUDA Version: 13.0
+```
+
+| Configuration | Usable VRAM | Wan 2.2 5B Strategy | SVD-XT Strategy | Status / Recommendation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Dual Tesla T4** (2x16GB) | ~15.0 GB each | FSDP DiT + FSDP T5 (`ulysses_size=2`) | ~3.0 min / 5s clip | ~13.8 GB |
-| **Single Tesla P100** (16GB) | ~15.8 GB | CPU Offload (`--offload_model --t5_cpu`) | ~6.5 min / 5s clip | ~14.9 GB |
-| **Single A100** (40GB) | ~39.5 GB | Full Native VRAM (No offload) | ~1.2 min / 5s clip | ~22.4 GB |
+| **Kaggle Dual Tesla T4** (2x16GB) | ~15.0 GB each | FSDP DiT + FSDP T5 (`ulysses_size=2`) | N/A | High queue delay / batch session limits hit |
+| **Google Colab Tesla T4** (1x16GB) | ~14.56 GB | Not recommended (risks OOM on single GPU) | FP16 + CPU Offload + VAE Slicing (~8.5–11.2 GB peak) | **Active & Verified Production Target** |
+| **Single Tesla P100** (16GB) | ~15.8 GB | CPU Offload (`--offload_model --t5_cpu`) | Native FP16 | Alternative fallback |
+| **Single A100** (40GB) | ~39.5 GB | Full Native VRAM (No offload) | Native FP16 | High-speed premium |
 
 ---
 

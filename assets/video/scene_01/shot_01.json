@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_01",
+  "scene_id": "scene_01",
+  "title": "A Story from the Past",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42001,
+  "motion_prompt": "Slow cinematic camera movement across the village, gradually revealing the father's home.",
+  "keyframe_sha256": "5bf1756c52253a59754309b70473a7fda9e73866df7e209a42cf360ccba2336f",
+  "cache_key": "a25db7cbb96e22bf9036335221f4fee711aca0f2ca51a922d0f44a93043f8446",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 480836
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}

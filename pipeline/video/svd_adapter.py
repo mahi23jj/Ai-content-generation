@@ -53,7 +53,7 @@ class SVDXTAdapter(VideoGenerator):
             supports_camera_control=False,     # Indirect via motion_bucket_id
             memory_optimizations=[
                 "enable_model_cpu_offload",
-                "enable_vae_slicing",
+                "decode_chunk_size",
                 "fp16 precision",
             ],
             required_dependencies=[
@@ -113,7 +113,7 @@ class SVDXTAdapter(VideoGenerator):
         motion_bucket = params.motion_bucket_id or 127
         unsupported = []
 
-        if any(w in prompt_lower for w in ["static", "subtle", "slowly", "gentle", "calm", "dolly forward"]):
+        if any(w in prompt_lower for w in ["static", "subtle", "slow", "slowly", "gentle", "calm", "dolly forward"]):
             motion_bucket = 60
         elif any(w in prompt_lower for w in ["brisk", "walking", "fast", "urgent", "rushing"]):
             motion_bucket = 150
@@ -121,7 +121,7 @@ class SVDXTAdapter(VideoGenerator):
             motion_bucket = 175
 
         # Check for directional/text requests that SVD cannot natively execute
-        if "switch" in prompt_lower or "exchange" in prompt_lower:
+        if "switch" in prompt_lower or "exchange" in prompt_lower or "swapping" in prompt_lower or "swap" in prompt_lower:
             unsupported.append("Exact object hand-switching interaction (requires temporal semantic control).")
         if "camera pans" in prompt_lower or "pan right" in prompt_lower or "tilt" in prompt_lower:
             unsupported.append("Explicit directional camera pan/tilt angle (SVD-XT does not take camera vectors).")
@@ -156,9 +156,7 @@ class SVDXTAdapter(VideoGenerator):
             else:
                 self.pipe.to(self.device)
 
-            logger.info("Enabling VAE slicing to minimize peak VRAM spikes...")
-            self.pipe.enable_vae_slicing()
-
+            # AutoencoderKLTemporalDecoder uses decode_chunk_size during pipe call instead of enable_vae_slicing
             self._is_loaded = True
             load_time = time.time() - t_start
             self._last_metrics["model_load_time_s"] = round(load_time, 2)

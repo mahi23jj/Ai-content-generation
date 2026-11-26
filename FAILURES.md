@@ -24,6 +24,7 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 | **FAIL-010** | Keyframes (Cloudflare) | High | HTTP 400 Bad input: Error: required properties at '/' are 'multipart' | Sending `application/json` payload to FLUX.2 klein 4B, which mandates `multipart/form-data` | Resolved | `pipeline/image_generation/cloudflare_client.py` form-data refactor |
 | **FAIL-011** | Video Infra (Wan 2.2 / Kaggle) | High | Kaggle kernel queue stalls indefinitely (`KernelWorkerStatus.QUEUED`); maximum batch GPU session count of 2 reached, causing job timeout | Platform scheduler queue backlog and concurrent batch limits on Kaggle Free GPU pool | Mitigated / Switched | Documented in `FAILURES.md`; switched primary execution backend to Google Colab Free (Tesla T4) |
 | **FAIL-012** | Video Infra (SVD-XT) | Medium | SVD-XT does not take text motion prompts; directional panning/exchange instructions ignored | SVD-XT is pure image-conditioned; motion is controlled via single integer `motion_bucket_id` (1-255) | Mitigated | `SVDXTAdapter.translate_motion_intent()` explicitly maps keywords to `motion_bucket_id` and records unsupported instructions in metadata |
+| **FAIL-013** | Video Infra (Diffusers SVD-XT) | Medium | `pipe.enable_vae_slicing()` raises `NotImplementedError: Slicing doesn't seem to be implemented for AutoencoderKLTemporalDecoder` | SVD-XT uses `AutoencoderKLTemporalDecoder` which does not support static spatial slicing; temporal decoding chunking is handled via `decode_chunk_size` in the pipeline call | Resolved | Removed `pipe.enable_vae_slicing()` from model loading; set `decode_chunk_size=8` directly in inference call |
 
 ---
 
@@ -44,7 +45,19 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 
 ## Detailed Failure Incidents
 
-### FAIL-010: Cloudflare Workers AI FLUX.2 klein 4B Rejects JSON Payload (Requires Multipart Form-Data)
+### FAIL-011: Kaggle GPU Scheduler Queue Backlog & Session Limit Timeout
+
+- **Symptom:** Submitting the Wan 2.2 TI2V-5B notebook to Kaggle via `python -m pipeline.video.kaggle_workflow run --mode all` resulted in a push warning:
+  ```text
+  Kernel push error: Maximum batch GPU session count of 2 reached.
+  Status: QUEUED
+  Raw Output: mahletsolomon67/notebook021ea8bc59 has status "KernelWorkerStatus.QUEUED"
+  ```
+  The job remained indefinitely stuck in the Kaggle batch queue without receiving GPU allocation, leading to timeouts and preventing video generation.
+- **Root Cause:** Kaggle enforces strict concurrent session caps (maximum 2 active batch GPU runs across an entire account) and unpredictable shared queue scheduling latencies on its dual T4 pool.
+- **Resolution / Architectural Pivot:** Switched video generation to a model-agnostic remote architecture hosted on **Google Colab Free (Tesla T4)** using **Stable Video Diffusion XT (`stabilityai/stable-video-diffusion-img2vid-xt`)**. Interactive Colab sessions bypass batch scheduler queues, providing immediate T4 GPU allocation with 14.56 GB VRAM and 112.54 GB disk space.
+- **Evidence:** User-reported execution traceback and status query on 2026-11-26.
+- **Lessons:** Cloud batch schedulers with multi-hour queuing introduce unacceptable turnaround friction for iterative production. Interactive remote notebook accelerators (Colab Free) with local input bundling (`colab_input.zip`) provide immediate, reliable execution.
 
 - **Symptom:** Running `python pipeline/references.py` failed immediately across all four candidate generations with HTTP 400.
 - **Exact Error Text:**

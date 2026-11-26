@@ -1,0 +1,22 @@
+{
+  "shot_id": "shot_06",
+  "scene_id": "scene_06",
+  "title": "Meeting Villagers",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42006,
+  "motion_prompt": "Follow the father walking along the dusty path as the villagers step forward to greet him.",
+  "keyframe_sha256": "693499d709b38bbf695563bd295ee6ae2be01b4fa181f463112dcd7cbd2cc902",
+  "cache_key": "6cc9e9b05f15867302a959320d163945e3ae65adc5084f86b036c1f575430081",
+  "video_metrics": {
+    "width": 1280,
+    "height": 704,
+    "duration_s": 5.0,
+    "codec": "h264",
+    "fps": 16.0,
+    "file_size_bytes": 447090
+  },
+  "parameters": {
+    "resolution": "1280*704",
+    "fps": 16.0
+  }
+}
