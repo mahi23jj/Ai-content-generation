@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Character Reference Candidates Configuration",
+  "description": "Four candidate reference sheet configurations for the father character in The Two Medicines.",
+  "target_character": "father",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "base_style_block": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography.",
+  "shared_composition": "Full multi-angle character model reference sheet on neutral studio backdrop, showing front view, three-quarter view, and side profile view of the same character. Uniform neutral lighting across all angles, clear visible facial features, distinct hand anatomy, consistent wardrobe, center-weighted framing.",
+  "candidates": [
+    {
+      "id": "candidate_01",
+      "name": "Weathered Highland Farmer (Authentic Rough Gabi)",
+      "seed": 51001,
+      "difference_description": "Emphasizes authentic weathered rural realism: late-30s highland farmer with deep eye creases, rugged wind-chapped skin, short textured curly black hair, slight stubble, wearing a coarsely woven off-white handspun cotton gabi wrapped around a humble henley-style collarless tunic.",
+      "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: a weathered rural peasant farmer in his late 30s with gentle dark brown eyes showing quiet parental devotion, sun-creased skin, short textured curly black hair, light coarse facial stubble. Wearing a traditional off-white handspun cotton gabi draped over his shoulder and a simple collarless earthy-gray cotton tunic. Natural proportions, clear realistic hand anatomy, calm solemn expression.",
+      "parameters": {
+        "num_steps": 25,
+        "guidance": 3.5,
+        "width": 1024,
+        "height": 576
+      },
+      "output_path": "assets/references/character_style/candidates/candidate_01.png",
+      "meta_path": "assets/references/character_style/candidates/candidate_01.json"
+    },
+    {
+      "id": "candidate_02",
+      "name": "Dignified Village Elder (Neat Beard & Traditional Netela)",
+      "seed": 51002,
+      "difference_description": "Emphasizes mature patriarchal dignity: early-40s father with a neatly trimmed short black beard, dignified high cheekbones, wearing a clean double-layered white cotton netela with subtle bordered weave over an off-white cotton tunic.",
+      "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: an early 40s peasant father with prominent dignified cheekbones, thoughtful deep-set dark eyes, closely trimmed full black beard, neatly cropped afro-textured hair. Wearing a traditional white handwoven cotton netela with subtle geometric bordered hem folded over a cream-colored cotton peasant shirt and loose trousers. Dignified, gentle posture, clear hand gestures.",
+      "parameters": {
+        "num_steps": 25,
+        "guidance": 3.5,
+        "width": 1024,
+        "height": 576
+      },
+      "output_path": "assets/references/character_style/candidates/candidate_02.png",
+      "meta_path": "assets/references/character_style/candidates/candidate_02.json"
+    },
+    {
+      "id": "candidate_03",
+      "name": "Vulnerable Young Peasant Father (Clean-shaven & Expressive)",
+      "seed": 51003,
+      "difference_description": "Emphasizes emotional vulnerability and youth: early-30s peasant father, clean-shaven, highly expressive youthful eyes showing intense parental concern, wearing an unadorned rustic raw cotton gabi draped over a worn earthy tunic.",
+      "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: a young peasant father in his early 30s with large, expressive, emotionally vulnerable dark eyes, clean-shaven jawline, natural close-cropped curly hair. Wearing a rustic unbleached raw cotton gabi casually wrapped across his torso over a worn ochre-toned collarless cotton work shirt. Humble posture, emotionally expressive features, distinct fingers and hands.",
+      "parameters": {
+        "num_steps": 25,
+        "guidance": 3.5,
+        "width": 1024,
+        "height": 576
+      },
+      "output_path": "assets/references/character_style/candidates/candidate_03.png",
+      "meta_path": "assets/references/character_style/candidates/candidate_03.json"
+    },
+    {
+      "id": "candidate_04",
+      "name": "Sturdy Highland Laborer (Strong Posture & Heavy Gabi)",
+      "seed": 51004,
+      "difference_description": "Emphasizes physical labor and rural stoicism: mid-30s father with a strong squared jaw, broader hardworking shoulders, thicker textured gabi suitable for chilly highland mornings, short mustache, and grounded demeanor.",
+      "prompt": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, soft late-afternoon natural highland sunlight, authentic period woven cotton textiles, realistic skin and weathered textures. No modern objects, no text, no watermarks, no subtitles, no captions, no logos, no typography. Full multi-angle character model reference sheet on neutral muted backdrop, showing front view, three-quarter view, and side profile view of the same Ethiopian father: a sturdy rural Ethiopian highland farmer in his mid-30s with a square jaw, thick short mustache, sun-kissed highland complexion, observant dark eyes. Wearing a heavy textured off-white bulluko gabi wrapped securely around broad shoulders over an earthy brown peasant tunic. Grounded stoic posture, detailed hands, consistent lighting across turnaround angles.",
+      "parameters": {
+        "num_steps": 25,
+        "guidance": 3.5,
+        "width": 1024,
+        "height": 576
+      },
+      "output_path": "assets/references/character_style/candidates/candidate_04.png",
+      "meta_path": "assets/references/character_style/candidates/candidate_04.json"
+    }
+  ]
+}

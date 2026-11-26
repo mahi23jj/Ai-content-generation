@@ -87,7 +87,43 @@ $$\text{final\_prompt} = \text{style\_block} + \text{character\_description} + \
 
 ---
 
-## 5. Prerequisites and FFmpeg Fallback
+## 5. Character Reference Candidates (Father / Ato Wolde)
+
+We have prepared exactly four candidate reference-sheet configurations exploring distinct visual interpretations of the father character in `config/character_candidates.json`.
+
+### Preview Candidates (Dry-Run — No API Calls)
+Inspect prompts, seeds, parameters, and cache keys without calling the Cloudflare API:
+```bash
+python pipeline/references.py --dry-run
+```
+*(or via Makefile: `make references_dry`)*
+
+### Generate Candidates (Manual Terminal Command)
+When Cloudflare credentials are configured in `.env`, run:
+```bash
+python pipeline/references.py
+```
+*(or generate an individual candidate: `python pipeline/references.py --candidate candidate_01`)*
+
+### Expected Output Paths
+- `assets/references/character_style/candidates/candidate_01.png` (Weathered Highland Farmer, Seed 51001)
+- `assets/references/character_style/candidates/candidate_02.png` (Dignified Village Elder, Seed 51002)
+- `assets/references/character_style/candidates/candidate_03.png` (Vulnerable Young Peasant Father, Seed 51003)
+- `assets/references/character_style/candidates/candidate_04.png` (Sturdy Highland Laborer, Seed 51004)
+
+### Human Review Guidelines
+Open each generated candidate image and evaluate:
+1. **Character Recognizability:** Does the face stand out with memorable, dignified features?
+2. **Face & Anatomy Quality:** Are eyes, nose, and facial contours clear without synthetic artifacts?
+3. **Hand Quality:** Are fingers, palms, and hold positions realistic across angles (critical for the medicine switch)?
+4. **Clothing Authenticity:** Does the gabi / netela drape naturally with handwoven cotton texture suitable for 1980s rural Ethiopia?
+5. **Consistency across Shots:** Can this visual identity be consistently reproduced across diverse angles and lighting?
+
+*Note: No golden reference is selected automatically. Please review the 4 images and indicate your preferred candidate.*
+
+---
+
+## 6. Prerequisites and FFmpeg Fallback
 
 ### System Requirements
 - Python 3.10+ (tested on Python 3.14)

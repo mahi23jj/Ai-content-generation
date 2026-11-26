@@ -1,4 +1,4 @@
-﻿"""Keyframe generation pipeline package."""
+"""Keyframe generation pipeline package."""
 
 from pipeline.keyframes_orchestrator import (
     KeyframeOrchestrator,

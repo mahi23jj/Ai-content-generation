@@ -19,6 +19,7 @@ This document tracks all iterative technical and creative experiments conducted 
 | **EXP-006** | Subtitles | 2 lines $\le 42$ chars/line cue layout resolves frame obscuration | Monolithic text vs `subtitles_en` cue lists | `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt` | All 16 cues strictly $\le 2$ lines & $\le 42$ chars. Re-test: Confirmed ("clear now, step-by-step") | Completed |
 | **EXP-007** | Pipeline | SHA-256 caching makes second run zero-cost; key rotation recovers from 429 | Cache manifest & key pool | `runs.jsonl` | 0 new model calls on cached run | Completed |
 | **EXP-008** | Narration | Inter-scene Amharic conjunctions improve narrative flow | Standalone sentences vs conjunction-linked flow | `storyboard.json`, Viewer 2 review | Fluid narrative transition across all 9 shots | Completed |
+| **EXP-013** | Character Style | Four candidate reference sheets for main father character | 4 specific visual interpretations (facial, age, gabi, posture) | `config/character_candidates.json` | Pending human review (`TODO(me)`) | In Progress |
 | **EXP-009** | Keyframe | Style block vs no style block for historical Ethiopian setting | Toggle style_block in prompt builder | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-010** | Keyframe | Character description vs no character description on consistency | Dynamic characters_visible injection | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-011** | Keyframe | Fixed seed vs varied seed on character stability | Fixed seeds in storyboard (42001..42009) | `pipeline/keyframes.py` | `TODO(me)` | Planned |
@@ -27,6 +28,28 @@ This document tracks all iterative technical and creative experiments conducted 
 ---
 
 ## Keyframe Experiment Templates (Phase 2 Readiness)
+
+### EXP-013: Main Character Reference Candidates (Father / Ato Wolde)
+- **Stage:** Character Style & Identity Reference
+- **Objective:** Establish a single, consistent, historically authentic visual identity for the father character that can be preserved across all 9 short-film shots.
+- **Candidate Comparison Approach:** Generate four distinct visual interpretations of the same father character using identical model (`@cf/black-forest-labs/flux-2-klein-4b`), identical resolution (`1024x576`), and identical inference settings (`num_steps=25`, `guidance=3.5`), varying only the facial features, grooming, age expression, and woven textile styling:
+  - **Candidate 01 (Seed 51001):** *Weathered Highland Farmer* (late-30s, sun-creased skin, textured hair, light stubble, coarsely woven rough off-white gabi).
+  - **Candidate 02 (Seed 51002):** *Dignified Village Elder* (early-40s, trimmed short beard, prominent cheekbones, clean handwoven double-layered white netela).
+  - **Candidate 03 (Seed 51003):** *Vulnerable Young Peasant Father* (early-30s, clean-shaven, emotionally expressive large eyes, raw unbleached cotton gabi).
+  - **Candidate 04 (Seed 51004):** *Sturdy Highland Laborer* (mid-30s, square jaw, thick mustache, broad shoulders, heavy bulluko gabi).
+- **Model:** `@cf/black-forest-labs/flux-2-klein-4b`
+- **Parameters:** `num_steps: 25`, `guidance: 3.5`, `width: 1024`, `height: 576`
+- **Expected Observations:**
+  - Turnaround consistency across front, 3/4, and profile views.
+  - Facial and hand rendering quality without artifacts or extra digits.
+  - Authentic Ethiopian cotton textile drape without modern synthetic gloss.
+  - Emotional suitability for high dramatic stakes (parental desperation, tragic irony).
+- **Final Selection & Human Review:**
+  - Selected Candidate: `TODO(me: choose candidate_01, candidate_02, candidate_03, or candidate_04)`
+  - Selection Reasoning: `TODO(me: document reasons for selection regarding facial clarity, emotional resonance, and consistency)`
+- **Affects:** `config/character_candidates.json`, `assets/references/character_style/golden_reference.png`, `storyboard.json`.
+
+---
 
 ### EXP-009: Style Block vs. No Style Block
 - **Stage:** Keyframe Generation
