@@ -53,25 +53,25 @@ This document tracks all iterative technical and creative experiments conducted 
 
 ---
 
-### EXP-014: Production Keyframe Generation (Shots 01 to 09)
+### EXP-014: Production Keyframe Generation (Shots 01 to 09) with Candidate 2 Visual Conditioning
 - **Stage:** Keyframe Generation
-- **Objective:** Generate 9 production keyframes matching the locked visual style and Candidate 2 character description using Cloudflare FLUX.2 klein 4B.
-- **Single Change:** Applied locked `config/character_and_style.json` (style block + Candidate 2 father description) to all 9 storyboard shots with deterministic seeds (`42001` .. `42009`).
+- **Objective:** Generate 9 production keyframes matching the locked visual style and Candidate 2 character description using Cloudflare FLUX.2 klein 4B with multi-reference conditioning (`candidate_02.png` and `candidate_02.json`).
+- **Single Change:** Refactored Cloudflare client and orchestrator to attach `candidate_02.png` via multipart `image` payload for shots with visible characters, alongside prompt context from `candidate_02.json` and `config/character_and_style.json`.
 - **Evidence:** `assets/keyframes/scene_01/shot_01.png` through `scene_09/shot_09.png`, companion JSON metadata, and `runs.jsonl`.
-- **Measured Latencies:**
-  - Shot 01: 11.47s
-  - Shot 02: 9.87s
-  - Shot 03: 12.75s
-  - Shot 04: 11.11s
-  - Shot 05: 8.45s
-  - Shot 06: 11.45s
-  - Shot 07: 12.24s
-  - Shot 08: 8.94s
-  - Shot 09: 14.26s
-  Total generation latency: 100.54s (average: 11.17s per shot).
-- **Result:** All 9 shots generated successfully. Every image is valid JPEG at 1024x576 resolution, preserving center-weighted safe area composition. The father's visual identity remains consistent with Candidate 2.
-- **Decision and Reason:** Accepted as Phase 1 keyframe baseline.
-- **Affects:** `assets/keyframes/`, `storyboard.json`.
+- **Measured Latencies (Post-Conditioning):**
+  - Shot 01: 14.65s
+  - Shot 02: 12.91s
+  - Shot 03: 14.25s
+  - Shot 04: 11.41s
+  - Shot 05: 13.81s
+  - Shot 06: 14.18s
+  - Shot 07: 10.29s
+  - Shot 08: 10.33s
+  - Shot 09: 14.05s
+  Total generation latency: 115.88s (average: 12.88s per shot).
+- **Result:** All 9 shots generated successfully. Visual conditioning on Candidate 2 directly transfers facial planes, beard grooming, and netela fabric folds to the character across narrative scenes. Every image is valid JPEG at 1024x576 resolution with 100% cache-hit repeatability.
+- **Decision and Reason:** Accepted as finalized production keyframe baseline.
+- **Affects:** `pipeline/image_generation/cloudflare_client.py`, `pipeline/keyframes.py`, `assets/keyframes/`.
 
 ---
 

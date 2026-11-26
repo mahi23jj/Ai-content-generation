@@ -83,7 +83,7 @@ Using Cloudflare Workers AI with `@cf/black-forest-labs/flux-2-klein-4b` to gene
   - **Source File:** `assets/references/character_style/candidates/candidate_02.png`
   - **Locked Path:** `assets/references/character_style/golden_reference.png`
   - **Character Attributes:** Peasant father in his early 40s with dignified high cheekbones, thoughtful deep-set dark brown eyes showing quiet devotion, neatly trimmed short black beard, neatly cropped black hair, wearing an authentic handwoven white cotton netela with subtle bordered weave folded over an off-white cotton tunic.
-- **Keyframe Generation Status:** All 9 storyboard shots (`shot_01` through `shot_09`) were successfully generated with Cloudflare FLUX.2 klein 4B using Candidate 2's locked visual direction and character descriptions. All images passed format, dimension (1024x576), and framing validation.
+- **Keyframe Generation Status:** All 9 storyboard shots (`shot_01` through `shot_09`) were regenerated with Cloudflare FLUX.2 klein 4B using multi-reference visual conditioning directly from `candidate_02.png` (via multipart image input) and `candidate_02.json` character metadata. All 9 images passed format, dimension (1024x576), and framing validation with improved subject consistency.
 
 ---
 

@@ -65,6 +65,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 
 DEFAULT_KEYFRAMES_DIR = PROJECT_ROOT / "assets" / "keyframes"
 DEFAULT_MANIFEST_PATH = DEFAULT_KEYFRAMES_DIR / ".cache_manifest.json"
+DEFAULT_GOLDEN_REFERENCE = PROJECT_ROOT / "assets" / "references" / "character_style" / "golden_reference.png"
+DEFAULT_CANDIDATE_02_JSON = PROJECT_ROOT / "assets" / "references" / "character_style" / "candidates" / "candidate_02.json"
 
 
 def compute_cache_key(
@@ -148,16 +150,29 @@ class KeyframeOrchestrator:
         keyframes_dir: Optional[Path] = None,
         model: str = DEFAULT_MODEL,
         client: Optional[CloudflareFluxClient] = None,
+        reference_image_path: Optional[Path] = None,
+        reference_config_path: Optional[Path] = None,
     ):
         self.storyboard_path = storyboard_path or PROJECT_ROOT / "storyboard.json"
         self.keyframes_dir = keyframes_dir or DEFAULT_KEYFRAMES_DIR
         self.manifest_path = self.keyframes_dir / ".cache_manifest.json"
         self.model = model
         self.client = client
+        self.reference_image_path = reference_image_path or DEFAULT_GOLDEN_REFERENCE
+        self.reference_config_path = reference_config_path or DEFAULT_CANDIDATE_02_JSON
         self.prompt_builder = PromptBuilder(self.storyboard_path)
 
         with open(self.storyboard_path, "r", encoding="utf-8") as f:
             self.storyboard = json.load(f)
+
+        # Load reference candidate metadata if available
+        self.reference_metadata = {}
+        if self.reference_config_path.exists():
+            try:
+                with open(self.reference_config_path, "r", encoding="utf-8") as f:
+                    self.reference_metadata = json.load(f)
+            except Exception:
+                pass
 
     def get_shot(self, shot_identifier: str) -> Dict[str, Any]:
         """Locate shot by id (e.g. 'scene_01') or shot_id (e.g. 'shot_01')."""
@@ -278,6 +293,15 @@ class KeyframeOrchestrator:
         logger.info("[GENERATING] %s (%s) with model %s (seed=%s)...", shot_id, scene_id, self.model, spec["seed"])
         client = self.client or CloudflareFluxClient(model=self.model)
 
+        # Read reference image bytes if available for visual conditioning
+        ref_bytes = None
+        has_character = bool(spec.get("prompt_info", {}).get("characters_visible"))
+        if has_character and self.reference_image_path.exists():
+            try:
+                ref_bytes = self.reference_image_path.read_bytes()
+            except Exception:
+                ref_bytes = None
+
         start_time = time.perf_counter()
         try:
             image_bytes, client_meta = client.generate_image(
@@ -287,6 +311,7 @@ class KeyframeOrchestrator:
                 guidance=spec["params"].get("guidance"),
                 width=spec["params"].get("width"),
                 height=spec["params"].get("height"),
+                image_bytes_ref=ref_bytes,
             )
             latency = time.perf_counter() - start_time
 

@@ -121,6 +121,7 @@ class CloudflareFluxClient:
         guidance: Optional[float] = None,
         width: Optional[int] = None,
         height: Optional[int] = None,
+        image_bytes_ref: Optional[bytes] = None,
         extra_params: Optional[Dict[str, Any]] = None,
     ) -> Tuple[bytes, Dict[str, Any]]:
         """Call Cloudflare Workers AI FLUX.2 klein 4B model to generate an image.
@@ -132,6 +133,7 @@ class CloudflareFluxClient:
             guidance: Optional guidance scale.
             width: Optional image width.
             height: Optional image height.
+            image_bytes_ref: Optional reference image bytes for visual conditioning.
             extra_params: Additional model-specific parameters.
 
         Returns:
@@ -164,6 +166,10 @@ class CloudflareFluxClient:
                 if v is not None:
                     form_data[k] = str(v)
 
+        files_data = None
+        if image_bytes_ref:
+            files_data = {"image": ("reference.png", image_bytes_ref, "image/png")}
+
         headers = {
             "Authorization": f"Bearer {api_token}",
             # Note: Do not set Content-Type header manually; requests sets multipart/form-data with proper boundary
@@ -175,6 +181,7 @@ class CloudflareFluxClient:
                 endpoint_url,
                 headers=headers,
                 data=form_data,
+                files=files_data,
                 timeout=self.timeout_seconds,
             )
         except requests.Timeout as e:
