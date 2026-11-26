@@ -212,3 +212,58 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
   3. **High-VRAM Accelerator (A100 / L4 / P100):** If available in the Kaggle tier or external cloud, an NVIDIA A100 (40GB/80GB) or L4 (24GB) runs the standard 24GB configuration natively with maximum quality and speed.
 - **Action Taken:** Prepared `notebooks/wan_video_generation.ipynb` with both standard single-GPU offloading and multi-GPU FSDP configurations. Preserved safety: halted before running generation, presenting compatibility findings for human review and approval.
 
+---
+
+### FAIL-012: Kaggle Interactive Queue Stalls & Session Timeouts
+
+- **Incident ID:** `FAIL-012`
+- **Stage:** Video Generation Setup
+- **Symptom:** Kaggle interactive sessions queued indefinitely or timed out without starting video generation when requesting GPU resources.
+- **Cause:** GPU cluster congestion and free-tier interactive GPU allocation delays during peak platform usage.
+- **Resolution:** Switched video generation execution to Google Colab with Tesla T4 GPU (CUDA 13.0, 15.36 GB VRAM), executing Stable Video Diffusion XT (SVD-XT) with automated per-shot caching and checkpoint recovery.
+- **Evidence:** `pipeline/video/colab_adapter.py`, `outputs/video/video_manifest.json`.
+
+---
+
+### FAIL-013: Diffusers AutoencoderKL Slicing NotImplementedError on SVD-XT
+
+- **Incident ID:** `FAIL-013`
+- **Stage:** Video Generation (Google Colab SVD-XT)
+- **Symptom:** Pipeline failed on initialization with `NotImplementedError` when executing `pipe.vae.enable_slicing()`.
+- **Cause:** Diffusers `AutoencoderKL` implementation in the loaded pipeline version did not support slicing in combination with `enable_model_cpu_offload()`.
+- **Resolution:** Removed `pipe.vae.enable_slicing()`. Verified that `pipe.enable_model_cpu_offload()` alone kept peak VRAM at 11,087.28 MB (11.08 GB), well within the Tesla T4 15,360 MiB ceiling without slicing.
+- **Evidence:** Google Colab hardware diagnostics and execution logs (9 shots rendered in 3,771.35 seconds).
+
+---
+
+### FAIL-014: Deprecated FFmpeg `-vsync` Argument in Gyan FFmpeg 9.1
+
+- **Incident ID:** `FAIL-014`
+- **Stage:** Post-Production Assembly (Contact Sheet Generation)
+- **Symptom:** Generating contact sheets failed with `Unrecognized option 'vsync'`.
+- **Cause:** Gyan FFmpeg 9.1 fully deprecated the legacy `-vsync` CLI flag in favor of `-fps_mode`.
+- **Resolution:** Updated `pipeline/assemble/contact_sheet.py` to use `-fps_mode vfr` instead of `-vsync vfr`.
+- **Evidence:** `pipeline/assemble/contact_sheet.py` line 125, passing contact sheet builds.
+
+---
+
+### FAIL-015: Intersample True-Peak Overshoot in AAC Audio Encoding
+
+- **Incident ID:** `FAIL-015`
+- **Stage:** Post-Production Assembly (Audio Loudness Normalization)
+- **Symptom:** Initial render measured a True Peak of `-0.75 dBTP`, exceeding the strict broadcast standard ceiling of $\le -1.0\text{ dBTP}$ despite `loudnorm` target set to `-1.0 dBTP`.
+- **Cause:** Two-pass `loudnorm` targeted uncompressed PCM WAV at `-1.0 dBTP`. When FFmpeg compressed the audio to 256 kbps AAC in the MP4 container, intersample filter ringing introduced $\approx +0.3\text{ dB}$ to $+0.5\text{ dB}$ of true peak overshoot.
+- **Resolution:** Adjusted the target true peak in `pipeline/assemble/config.py` and `audio_mixer.py` to `target_true_peak_dbtp = -1.5`. The resulting AAC-encoded MP4 measured $-1.44\text{ dBTP}$, cleanly satisfying the $\le -1.0\text{ dBTP}$ broadcast constraint.
+- **Evidence:** `outputs/review/assembly_report.json` showing True Peak $-1.44\text{ dBTP}$ for both 16:9 and 9:16 exports.
+
+---
+
+### FAIL-016: Subtitle Coordinate Scaling Misplacement in 9:16 Vertical Video
+
+- **Incident ID:** `FAIL-016`
+- **Stage:** Post-Production Assembly (Dual-Aspect Subtitle Burning)
+- **Symptom:** Subtitles on `the_two_medicines_vertical_9x16.mp4` rendered oversized across the top third of the frame, obscuring landscape imagery.
+- **Cause:** Raw `.srt` files passed to FFmpeg's `subtitles` filter with `force_style` defaulted to libass's internal script resolution ($384 \times 288$). In a $1080 \times 1920$ canvas, vertical margin directives scaled nonlinearly and inverted or pushed text towards the top edge, while font size scaled to $\approx 226\text{ px}$.
+- **Resolution:** Implemented `prepare_ass_subtitles()` in `pipeline/assemble/video_builder.py` which compiles the SRT into native ASS (Advanced SubStation Alpha) with explicit canvas headers (`PlayResX: 1080`, `PlayResY: 1920`), bottom-center alignment (`Alignment: 2`), restrained font sizing (`FontSize: 36`), and safe bottom padding (`MarginV: 240`).
+- **Evidence:** User-reported screenshot verified fixed; `scratch/vert_check_30.jpg` confirms subtitle positioned cleanly in the bottom safe area.
+

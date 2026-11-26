@@ -163,3 +163,43 @@ flowchart LR
 7. **Candidate Selector (`pipeline/music/select_candidate.py`):** Provides CLI comparison and locks human-curated choice to `assets/music/selected/soundtrack.wav` with selection audit trails.
 8. **Final Assembly Ducking:** Selected soundtrack is attenuated under speech via existing pure-Python/FFmpeg sidechain ducking filter (`-14.4 dB` during narration speech).
 
+---
+
+## 8. Final Video Assembly, Dual-Aspect Rendering & Subtitle Engine (`pipeline/assemble/`)
+
+```mermaid
+flowchart TD
+    A[storyboard.json] --> B[pipeline.assemble.timeline]
+    C[assets/video/ SVD-XT clips] --> D[pipeline.assemble.video_builder]
+    E[assets/audio/narration/*.mp3] --> F[pipeline.assemble.audio_mixer]
+    G[assets/music/selected/soundtrack.wav] --> F
+    H[subtitles/the_two_medicines_en.srt] --> I[prepare_ass_subtitles]
+    
+    F -->|Sidechain Duck -14.4dB + Two-Pass Loudnorm| J[final_audio_mix.wav: -15.14 LUFS, -1.44 dBTP]
+    B --> D
+    
+    D -->|Horizontal 16:9 1920x1080 Lanczos| K[raw_video_concat_horizontal.mp4]
+    D -->|Vertical 9:16 Smart Crop / Blurred Extension| L[raw_video_concat_vertical.mp4]
+    
+    I -->|ASS PlayRes 1920x1080, MarginV 60| M[subtitles_horizontal.ass]
+    I -->|ASS PlayRes 1080x1920, MarginV 240| N[subtitles_vertical.ass]
+    
+    K & J & M --> O[outputs/final/the_two_medicines_horizontal_16x9.mp4]
+    L & J & N --> P[outputs/final/the_two_medicines_vertical_9x16.mp4]
+    
+    O & P --> Q[pipeline.assemble.validator & contact_sheet]
+    Q --> R[outputs/review/assembly_report.json]
+    Q --> S[outputs/review/*_contact_sheet.jpg]
+```
+
+### Sub-Module Responsibilities:
+1. **Config Resolver (`config.py`):** Automatically locates Gyan FFmpeg 9.1 binaries via WinGet, establishes export standards (H.264 CRF 17, AAC 256k, 24 fps, -14 LUFS target).
+2. **Timeline Engine (`timeline.py`):** Authoritative storyboard-driven timeline mapping shots 01-09 + end card (88.88s duration), calculating per-shot dialogue and pause timings.
+3. **Audio Mixer (`audio_mixer.py`):** Concatenates speech with 400ms pauses, mixes music with 14.4 dB ducking during dialogue, applies two-pass EBU R128 `loudnorm` targeting -1.5 dBTP (resulting in measured -1.44 dBTP in AAC).
+4. **End Card Generator (`end_card.py`):** Programmatically creates a 3.0s closing title card in Amharic and English with adult literacy promotion context and transparent AI generation disclosures.
+5. **Video Builder & Subtitle Engine (`video_builder.py`):**
+   - Applies `tpad=stop_mode=clone` to preserve authentic motion speed while extending shot durations to match speech.
+   - Dual-aspect framing: smart-crops centered subjects for narrative clarity; applies blurred background extension for wide dual-subject shots (Shots 05 & 07).
+   - Generates canvas-aware ASS subtitles with bottom-safe positioning (`MarginV=240` in 9:16, `MarginV=60` in 16:9).
+6. **Validator & Review Contact Sheets (`validator.py`, `contact_sheet.py`):** Runs automated FFprobe stream analysis, EBU R128 audio measurements, and extracts 10-frame visual contact sheets for human review.
+

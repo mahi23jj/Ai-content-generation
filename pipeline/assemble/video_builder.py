@@ -6,6 +6,7 @@ Module: pipeline/assemble/video_builder.py
 from __future__ import annotations
 
 import logging
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -16,6 +17,61 @@ from pipeline.assemble.end_card import generate_end_card_video
 from pipeline.assemble.timeline import build_timeline_manifest
 
 logger = logging.getLogger("pipeline.assemble.video_builder")
+
+
+def srt_time_to_ass(time_str: str) -> str:
+    """Convert SRT time format (00:00:07,371) to ASS time format (0:00:07.37)."""
+    h, m, rest = time_str.strip().split(":")
+    s, ms = rest.split(",")
+    return f"{int(h)}:{m}:{s}.{ms[:2]}"
+
+
+def prepare_ass_subtitles(srt_path: Path, ass_path: Path, aspect: str) -> Path:
+    """Convert SRT to resolution-aware ASS subtitles with aspect-ratio-specific bottom safe areas."""
+    content = srt_path.read_text(encoding="utf-8")
+    entries = re.split(r"\n\s*\n", content.strip())
+
+    if aspect == "horizontal":
+        play_x, play_y = 1920, 1080
+        font_size = 32
+        margin_v = 60
+    else:
+        play_x, play_y = 1080, 1920
+        font_size = 36
+        margin_v = 240  # Placed in the lower third safe area (240px from bottom)
+
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {play_x}
+PlayResY: {play_y}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,50,50,{margin_v},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    dialogues: List[str] = []
+    for entry in entries:
+        lines = entry.strip().splitlines()
+        if len(lines) >= 3:
+            times = lines[1].split(" --> ")
+            start = srt_time_to_ass(times[0])
+            end = srt_time_to_ass(times[1])
+
+            # Parse start time in seconds to exclude dialogue over the end card
+            h_part, m_part, s_part = times[0].split(":")
+            sec_val = int(h_part) * 3600 + int(m_part) * 60 + float(s_part.replace(",", "."))
+            if sec_val < 85.9:
+                text = "\\N".join(lines[2:])
+                dialogues.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{text}")
+
+    ass_path.parent.mkdir(parents=True, exist_ok=True)
+    ass_path.write_text(header + "\n".join(dialogues) + "\n", encoding="utf-8")
+    return ass_path
+
 
 
 def prepare_shot_segment(
@@ -178,21 +234,16 @@ def render_full_film(
     if p_cat.returncode != 0:
         raise RuntimeError(f"Concat failed: {p_cat.stderr[-400:]}")
 
-    # 4. Final Mux: burn subtitles, add normalized audio, and faststart MP4
-    sub_path = cfg.subtitles_srt.resolve()
-    sub_esc = str(sub_path).replace("\\", "/").replace(":", "\\:")
-
-    if aspect == "horizontal":
-        sub_style = "FontSize=24,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Shadow=1,MarginV=45"
-    else:
-        # Vertical 9:16 safe area (placed comfortably above lower mobile HUDs)
-        sub_style = "FontSize=34,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Shadow=1,MarginV=260"
+    # 4. Final Mux: burn resolution-aware ASS subtitles, add normalized audio, and faststart MP4
+    ass_sub = temp_dir / f"subtitles_{aspect}.ass"
+    prepare_ass_subtitles(cfg.subtitles_srt, ass_sub, aspect=aspect)
+    ass_esc = str(ass_sub.resolve()).replace("\\", "/").replace(":", "\\:")
 
     mux_cmd = [
         cfg.ffmpeg_bin, "-y",
         "-i", str(raw_video_concat),
         "-i", str(final_audio_wav),
-        "-vf", f"subtitles='{sub_esc}':force_style='{sub_style}'",
+        "-vf", f"subtitles='{ass_esc}'",
         "-c:v", "libx264",
         "-preset", "slow",
         "-crf", "17",

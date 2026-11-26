@@ -301,3 +301,32 @@ Audio mixing and ducking run in **pure Python** (using `wave` and `struct`) with
 - **Windows:** `winget install Gyan.FFmpeg`
 - **macOS:** `brew install ffmpeg`
 - **Linux:** `sudo apt-get install ffmpeg`
+
+---
+
+## 7. Final Film Assembly & Export Pipeline
+
+The final production stage integrates all generated video clips, Amharic narration, selected soundtrack, burned English subtitles, and closing literacy & AI disclosure end cards into broadcast-ready MP4 deliverables in dual aspect ratios.
+
+```bash
+# 1. Inspect timeline manifest and shot allocations
+python -m pipeline.assemble timeline
+
+# 2. Render final mixed audio with dialogue ducking and two-pass EBU R128 loudnorm
+python -m pipeline.assemble audio
+
+# 3. Render both 16:9 horizontal and 9:16 vertical final films
+python -m pipeline.assemble render --aspect both
+
+# 4. Validate output specifications, containers, and audio loudness
+python -m pipeline.assemble validate-exports
+
+# 5. Generate visual contact sheets for human review
+python -m pipeline.assemble contact-sheet --aspect both
+```
+
+### Deliverable Paths:
+- **Horizontal (16:9):** `outputs/final/the_two_medicines_horizontal_16x9.mp4`
+- **Vertical (9:16):** `outputs/final/the_two_medicines_vertical_9x16.mp4`
+- **Quality Review Report:** `outputs/review/assembly_report.json`
+- **Contact Sheets:** `outputs/review/horizontal_contact_sheet.jpg` and `vertical_contact_sheet.jpg`
