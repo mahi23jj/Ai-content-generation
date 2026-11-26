@@ -16,6 +16,7 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 | **FAIL-003** | Assembly | Medium | FFmpeg binary missing on system PATH | WinGet installed binary not symlinked to PATH | Resolved | `runs.jsonl`, radio_cut logs |
 | **FAIL-004** | Narration (TTS) | Medium | `KeyboardInterrupt` while waiting in retry backoff | User interrupted retry sleep after earlier failure | Resolved | User-provided traceback |
 | **FAIL-005** | Subtitles / UI | Medium | Viewer 1 reported English subtitles were too long (3-4 lines covering frame) | Single monolithic text string per shot with no line-length constraint | Resolved | `DESIGN.md`, `schema/storyboard.schema.json`, commit `f9c3f93a8df25f63ed4e11f34064644d66b2254c` |
+| **FAIL-006** | Narration / Script | Low | Viewer 2 reported Amharic narration sounded discontinuous and cut between scenes | Separate standalone sentences without narrative conjunctions | Resolved | `storyboard.json`, `DESIGN.md` |
 
 ---
 

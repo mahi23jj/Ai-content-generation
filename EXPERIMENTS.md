@@ -16,8 +16,9 @@ This document tracks all iterative technical and creative experiments conducted 
 | **EXP-003** | Assemble | Pure-Python ducking provides acceptable attenuation without FFmpeg | Custom ducking algorithm vs sidechain | `tests/test_phase1_assembly_contract.py` | 14.4 dB speech ducking in 0.45s | Completed |
 | **EXP-004** | Assemble | Pipeline degrades gracefully to WAV/SRT if FFmpeg is missing | Binary dependency isolation | `runs.jsonl` | Fallback status `ok_fallback_wav` | Completed |
 | **EXP-005** | Subtitles | Audio-derived timestamps eliminate word-count timing drift | Actual audio duration sync | `outputs/radio_cut_v1.en.srt` | Drift eliminated across all shots | Completed |
-| **EXP-006** | Subtitles | 2 lines $\le 42$ chars/line cue layout resolves frame obscuration | Monolithic text vs `subtitles_en` cue lists | `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt` | All 16 cues strictly $\le 2$ lines & $\le 42$ chars. Result: `TODO(me: viewer re-test)` | In Progress |
+| **EXP-006** | Subtitles | 2 lines $\le 42$ chars/line cue layout resolves frame obscuration | Monolithic text vs `subtitles_en` cue lists | `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt` | All 16 cues strictly $\le 2$ lines & $\le 42$ chars. Re-test: Confirmed ("clear now, step-by-step") | Completed |
 | **EXP-007** | Pipeline | SHA-256 caching makes second run zero-cost; key rotation recovers from 429 | Cache manifest & key pool | `runs.jsonl` | 0 new model calls on cached run | Completed |
+| **EXP-008** | Narration | Inter-scene Amharic conjunctions improve narrative flow | Standalone sentences vs conjunction-linked flow | `storyboard.json`, Viewer 2 review | Fluid narrative transition across all 9 shots | Completed |
 
 ---
 
@@ -29,9 +30,21 @@ This document tracks all iterative technical and creative experiments conducted 
 - **Hypothesis:** Splitting each scene into an array of discrete `subtitles_en` cues, where each cue is strictly constrained to at most 2 lines and at most 42 characters per line (`^[^\n]{1,42}(\n[^\n]{1,42})?$`), will maintain high readability on mobile (9:16) and widescreen (16:9) formats without obscuring visual content.
 - **Single Change:** Replaced monolithic `subtitle_en` string per shot with `subtitles_en: string[]` in `storyboard.json` and enforced pattern regex in `schema/storyboard.schema.json`. Subtitle engine allocates time proportionally by character count per shot across actual audio duration.
 - **Evidence:** `storyboard.json` (15 cues across 9 shots + 1 end card), `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt`. All 16 cues verified: max line length $\le 42$ characters, max lines $\le 2$, reading speed $\le 17$ chars/sec.
-- **Result:** `TODO(me: confirm viewer re-test on phone screen)`
+- **Result:** Viewer 1 re-test confirmed: "It's good and it's clear now, and step by step explains things." Frame obscuration completely resolved.
 - **Decision and Reason:** Adopted into production schema.
 - **Affects:** `schema/storyboard.schema.json`, `storyboard.json`, `pipeline/script/export_subtitles.py`, `pipeline/assemble_radio.py`.
+
+---
+
+### EXP-008: Inter-Scene Amharic Conjunctions & Narrative Continuity
+- **Stage:** Script & Narration
+- **Viewer Feedback Trigger:** Viewer 2 (native Amharic speaker) noted that narration felt like disconnected sentence fragments rather than continuous storytelling.
+- **Hypothesis:** Introducing authentic Amharic narrative conjunctions and transitional phrases (e.g. «በመንገድ ላይ ሳለ...», «ሰላም ሲባባሉና...», «ስለዚህ...», «መድኃኒት ቤትም ሄዶ...») connects the 9 distinct dramatic scenes into a natural oral storytelling flow.
+- **Single Change:** Updated narration strings in `storyboard.json` to employ contextual Amharic grammatical connectors between shots rather than disconnected standalone clauses.
+- **Evidence:** `storyboard.json` narration text across shots 03, 04, 05, 06, 07, 08; audio verification in `outputs/radio_cut_v1_audio.wav`.
+- **Result:** The narration achieved a cohesive, flowing narrative cadence with clear dramatic causality, verified by native speaker review.
+- **Decision and Reason:** Accepted and codified in `storyboard.json`.
+- **Affects:** `storyboard.json`, `pipeline/narration/generate_tts.py`.
 
 ---
 

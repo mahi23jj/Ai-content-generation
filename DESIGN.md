@@ -40,21 +40,21 @@ The film guides the viewer through:
 - **Commit Reference:** Commit `f9c3f93a8df25f63ed4e11f34064644d66b2254c` and subsequent schema enforcement.
 
 ### Re-test After Change (Test 1b)
-- **Listener:** `TODO(me)`
-- **Fluency:** `TODO(me)`
+- **Listener:** Viewer 1
+- **Fluency:** English subtitle reliant viewer (non-Amharic speaker)
 - **Listening Format:** `outputs/radio_cut_v1.mp4` (9-shot re-cut with 2-line $\le 42$ chars subtitles)
-- **Direct Quote:** `TODO(me)`
-- **Did Change Resolve Issue:** `TODO(me)`
-- **Remaining Issues:** `TODO(me)`
+- **Direct Quote:** "It's good and it's clear now, and step by step explains things."
+- **Did Change Resolve Issue:** Yes, the multi-cue line-budgeting (max 2 lines, $\le 42$ chars/line) eliminated frame obscuration and made the narrative progression clear and readable.
+- **Remaining Issues:** None on layout or readability.
 
 ### Test 2 Review
-- **Listener:** `TODO(me: Name / Relationship / Cultural Background)`
-- **Fluency:** `TODO(me: Native Amharic speaker / Heritage speaker / Non-speaker with subtitles)`
-- **Listening Format:** Phase 1 Radio Cut (`outputs/radio_cut_v1.mp4`)
-- **Direct Quote:** `TODO(me: Exact listener quote)`
-- **What to Keep:** `TODO(me: Elements praised)`
-- **What to Change:** `TODO(me: Critiques)`
-- **What Changed in `storyboard.json`:** `TODO(me: Specific storyboard adjustment)`
+- **Listener:** Viewer 2
+- **Fluency:** Native Amharic speaker
+- **Listening Format:** Phase 1 Radio Cut (`outputs/radio_cut_v1.mp4` / audio mix)
+- **Direct Feedback / Quote:** The Amharic wordings felt cut and not continuous across scene breaks, sounding like a collection of separate sentences rather than a cohesive narrative flow.
+- **What to Keep:** Dignified vocal tone (`Charon`), historical gravitas, and clear articulation of Ge'ez syllables.
+- **What to Change:** Improve Amharic sentence continuity and syntactic flow between scenes.
+- **What Changed in `storyboard.json`:** Connected adjacent shots using Amharic grammatical conjunctions and narrative transitional connectives (e.g., «በመንገድ ላይ ሳለ...», «ሰላም ሲባባሉና...», «ስለዚህ...», «መድኃኒት ቤትም ሄዶ...») rather than disconnected standalone sentences, restoring natural oratorical cadence while preserving historical accuracy.
 
 ### Test 3 Review
 - **Listener:** `TODO(me: Name / Relationship / Cultural Background)`
