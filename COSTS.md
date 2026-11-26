@@ -18,7 +18,28 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 | **Audio Mixing** | Local Pure-Python Ducking | 12+ | 0.42s avg | $0.00 | $0.00 | Wave/struct standard library |
 | **Video Assembly** | Local Gyan.FFmpeg 9.1 | 6 | 18.5s avg | $0.00 | $0.00 | Local H.264 / AAC render |
 | **Keyframes (Shots 01-09)** | Cloudflare Workers AI FLUX.2 klein 4B | 9 generated | 100.54s total (11.17s avg) | **$0.00** (Free Tier / Trial) | `TODO(me)` | 9/9 valid 1024x576 keyframes generated |
+| **Video Clips (Shots 01-09)** | Wan 2.2 TI2V-5B (Kaggle GPU T4 x2) | 0 generated (Planned) | `TODO(me)` | **$0.00** (Kaggle 30h/wk quota) | `TODO(me)` | Phase 2 preparation ready; awaiting execution |
 | **Total** | | **59+ operations** | **~175.5s compute** | **$0.00** | `TODO(me)` | Keyframe generation complete |
+
+---
+
+## Kaggle GPU Compute Ledger (Wan 2.2 TI2V-5B — Phase 2 Preparation)
+
+| Shot ID | Generation Status | Accelerator | Measured Latency (s) | GPU Quota Consumed | Cloud Cost ($) | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `shot_01` (`scene_01`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Village establishing shot |
+| `shot_02` (`scene_02`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Interior: father, child & rats |
+| `shot_03` (`scene_03`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Rural pharmacy counter |
+| `shot_04` (`scene_04`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Illiteracy disclosure close-up |
+| `shot_05` (`scene_05`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Hands: left (rat) vs right (child) |
+| `shot_06` (`scene_06`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Road encounter with neighbors |
+| `shot_07` (`scene_07`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Handshake accidental switch |
+| `shot_08` (`scene_08`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Bedside medicine administration |
+| `shot_09` (`scene_09`) | Planned | Kaggle T4 x2 | `TODO(me)` | `TODO(me)` | $0.00 (Kaggle Quota) | Concluding silent grief on stool |
+
+> [!NOTE]
+> Kaggle provides 30 hours per week of free GPU accelerator time (T4 x2 or P100). No actual funds are charged ($0.00). Exact latency and GPU quota consumed per shot will be populated directly from verified Kaggle execution logs (`TODO(me)`). No numbers are fabricated prior to execution.
+
 
 ---
 

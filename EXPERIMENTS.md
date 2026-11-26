@@ -21,6 +21,7 @@ This document tracks all iterative technical and creative experiments conducted 
 | **EXP-008** | Narration | Inter-scene Amharic conjunctions improve narrative flow | Standalone sentences vs conjunction-linked flow | `storyboard.json`, Viewer 2 review | Fluid narrative transition across all 9 shots | Completed |
 | **EXP-013** | Character Style | Four candidate reference sheets for main father character | 4 specific visual interpretations (facial, age, gabi, posture) | `config/character_candidates.json` | Candidate 2 manually selected and locked | Completed |
 | **EXP-014** | Keyframes | Generate 9 production keyframes anchored to Candidate 2 | Reusable style & character descriptions | `assets/keyframes/` | 9/9 valid 1024x576 keyframes generated | Completed |
+| **EXP-015** | Video (I2V) | Wan 2.2 TI2V-5B generation on Kaggle GPU for test shot_01 | Camera motion prompt + memory offloading | `notebooks/wan_video_generation.ipynb` | `TODO(me)` | Planned |
 | **EXP-009** | Keyframe | Style block vs no style block for historical Ethiopian setting | Toggle style_block in prompt builder | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-010** | Keyframe | Character description vs no character description on consistency | Dynamic characters_visible injection | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-011** | Keyframe | Fixed seed vs varied seed on character stability | Fixed seeds in storyboard (42001..42009) | `pipeline/keyframes.py` | `TODO(me)` | Planned |
@@ -189,3 +190,30 @@ This document tracks all iterative technical and creative experiments conducted 
 - **Result:** Using real audio durations completely eliminated cumulative drift, preventing subtitles from desynchronizing or hanging over empty silence.
 - **Decision and Reason:** Mandatory adoption. Subtitle generation must always read actual narration audio.
 - **Affects:** `pipeline/script/export_subtitles.py`.
+
+---
+
+### EXP-015: First Image-to-Video Clip Generation with Wan 2.2 TI2V-5B on Kaggle
+- **Stage:** Video Generation (Phase 2 Image-to-Video)
+- **Status:** Planned (`TODO(me)`)
+- **Objective:** Evaluate feasibility, temporal coherence, camera motion adherence, and hardware requirements for generating video clips from locked keyframes using Wan 2.2 TI2V-5B on Kaggle GPU hardware.
+- **Target Shot:** `shot_01` (`scene_01` — Establishing wide shot of rural Ethiopian village).
+- **Hypothesis:** Restricting the motion prompt strictly to camera behavior (*"Slow cinematic camera movement across the village, gradually revealing the father's home"*) while preserving the keyframe as visual anchor produces realistic 16:9 motion without facial morphing, text intrusion, or hallucinated modern elements.
+- **Model:** `Wan-AI/Wan2.2-TI2V-5B`
+- **Execution Platform:** Kaggle Notebook (`notebooks/wan_video_generation.ipynb`)
+- **Hardware Configuration:** Kaggle GPU (T4 x2 or Single Accelerator)
+- **Planned Parameters:**
+  - `resolution`: `1280*704` (or `832*480` fallback if OOM occurs)
+  - `num_frames`: 81 frames
+  - `fps`: 16 fps (~5.06s duration)
+  - `seed`: 42001 (matching storyboard)
+  - `offload_model`: True
+  - `convert_model_dtype`: True
+  - `t5_cpu`: True
+- **Expected Observations:**
+  - Peak VRAM consumed on Kaggle GPU during DiT and VAE passes (`TODO(me)`).
+  - Generation latency in seconds (`TODO(me)`).
+  - Subject and architectural stability across all 81 frames.
+  - Video stream validation via `pipeline/video_import.py`.
+- **Measured Result:** `TODO(me)` (Awaiting human-initiated Kaggle execution).
+

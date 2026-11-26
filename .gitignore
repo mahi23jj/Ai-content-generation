@@ -44,6 +44,8 @@ htmlcov/
 # Pipeline cache and temporary files
 cache/*
 !cache/.gitkeep
+assets/kaggle_bundle/
+assets/video/_temp_extract/
 
 # Generated render outputs and intermediate media
 outputs/*

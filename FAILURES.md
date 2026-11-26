@@ -22,6 +22,7 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 | **FAIL-009** | Keyframes (Cloudflare) | Medium | `CLOUDFLARE_ACCOUNT_ID` reported missing despite being configured in `.env` | Cloudflare client did not load the project `.env` before reading process environment variables | Resolved | `pipeline/image_generation/cloudflare_client.py`, `tests/test_keyframes.py` |
 | **FAIL-010** | Keyframes | Medium | Character continuity did not follow selected Candidate 2 reference | Candidate metadata was not added to scene prompts and reference images were omitted from cache keys | Resolved | `pipeline/keyframes.py`, Candidate 2 keyframe metadata |
 | **FAIL-010** | Keyframes (Cloudflare) | High | HTTP 400 Bad input: Error: required properties at '/' are 'multipart' | Sending `application/json` payload to FLUX.2 klein 4B, which mandates `multipart/form-data` | Resolved | `pipeline/image_generation/cloudflare_client.py` form-data refactor |
+| **FAIL-011** | Video Infra (Wan 2.2) | High | Standard single-GPU Wan 2.2 TI2V-5B inference requires 24 GB VRAM; single Kaggle T4 has only 16 GB | Kaggle T4 x2 cards provide two separate 16 GB memory banks (not 32 GB shared memory); running standard single-GPU inference risks CUDA OOM | Documented / Mitigated | Official Wan 2.2 hardware documentation, `notebooks/wan_video_generation.ipynb` |
 
 ---
 
@@ -167,3 +168,18 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 - **Cause:** `get_cloudflare_credentials()` reads `os.environ`, but the Cloudflare client did not load `.env` before credential lookup.
 - **Resolution:** Load the repository-root `.env` from the shared Cloudflare client at import time, without replacing non-empty values already set in the process environment. Empty environment entries no longer prevent credentials in `.env` from loading. If `python-dotenv` is unavailable, process-environment configuration remains supported.
 - **Lessons:** Load project configuration consistently for API clients, and resolve `.env` relative to the project rather than the shell's working directory.
+
+---
+
+### FAIL-011: Wan 2.2 TI2V-5B Memory Footprint Exceeds Single Kaggle Tesla T4 VRAM (16 GB)
+
+- **Incident ID:** `FAIL-011`
+- **Stage:** Video Generation (Wan 2.2 TI2V-5B Preparation)
+- **Symptom / Blocker:** Standard single-GPU inference command (`generate.py --task ti2v-5B`) requires at least 24 GB VRAM with official memory-saving flags (`--offload_model True --convert_model_dtype --t5_cpu`), whereas each Kaggle Tesla T4 card has only 16 GB VRAM (~15.0 GB usable).
+- **Hardware Architecture Reality:** Kaggle's "GPU T4 x2" setting provides two independent 16 GB PCIe cards; it does **not** provide a unified 32 GB addressable memory space. Executing standard single-GPU scripts on T4 x2 leaves GPU 1 idle while GPU 0 triggers `CUDA Out of Memory (OOM)`.
+- **Investigated Mitigations & Trade-offs:**
+  1. **Dual-GPU Distributed FSDP (`torchrun --nproc_per_node=2 generate.py --dit_fsdp --t5_fsdp --ulysses_size 2`):** Shards the 5B parameter DiT and sequence activations across both T4 GPUs. Enables fitting the model within 2x16 GB, but introduces communication latency over PCIe without NVLink.
+  2. **Sequential Offloading / Diffusers Pipeline:** `pipe.enable_model_cpu_offload()` swaps transformer blocks between system RAM and GPU VRAM during denoising passes. Fits within ~12 GB VRAM on a single T4, but increases generation time per shot.
+  3. **High-VRAM Accelerator (A100 / L4 / P100):** If available in the Kaggle tier or external cloud, an NVIDIA A100 (40GB/80GB) or L4 (24GB) runs the standard 24GB configuration natively with maximum quality and speed.
+- **Action Taken:** Prepared `notebooks/wan_video_generation.ipynb` with both standard single-GPU offloading and multi-GPU FSDP configurations. Preserved safety: halted before running generation, presenting compatibility findings for human review and approval.
+

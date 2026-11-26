@@ -82,7 +82,47 @@ flowchart TD
 
 ---
 
-## 4. Central Logging & Auditability (`pipeline/common.py`)
+## 5. Video Generation Architecture (Kaggle Cloud vs. Local Integration)
+
+The image-to-video stage decouples resource-intensive GPU model execution from local repository orchestration.
+
+```mermaid
+flowchart LR
+    subgraph Local Repository
+        SB[storyboard.json] --> EXP[pipeline/export_kaggle_bundle.py]
+        KF[assets/keyframes/*.png] --> EXP
+        EXP --> ZIP[outputs/kaggle_keyframes_bundle.zip]
+    end
+
+    subgraph Kaggle Cloud GPU
+        ZIP -->|User Uploads as Dataset| KIN[/kaggle/input/keyframes/]
+        NB[notebooks/wan_video_generation.ipynb] --> KIN
+        NB --> WAN[Wan 2.2 TI2V-5B Model]
+        WAN --> KOUT[/kaggle/working/outputs/the_two_medicines_videos.zip]
+    end
+
+    subgraph Local Ingestion & Assembly
+        KOUT -->|User Downloads| IMP[pipeline/video_import.py]
+        IMP --> VDIR[assets/video/scene_XX/shot_XX.mp4]
+        IMP --> RLOG[runs.jsonl]
+        VDIR --> ASS[Stage 8: Final Film Assembly]
+    end
+```
+
+### Separation of Responsibilities
+
+| Dimension | Local Repository | Kaggle Notebook Cloud |
+| :--- | :--- | :--- |
+| **Compute Profile** | Lightweight CPU / Dev environment | Dual GPU (T4 x2) or High-VRAM Accelerator |
+| **Storage / Weights** | Zero heavy weights stored (Git stays lean) | Models downloaded to ephemeral `/kaggle/working/models/` |
+| **Source of Truth** | `storyboard.json` and `assets/keyframes/` | Read-only input dataset mounted under `/kaggle/input/` |
+| **Execution Control** | Automated validation, import, FFmpeg assembly | Manual interactive execution cell-by-cell |
+| **Auditability** | Central `runs.jsonl` tracks video imports | Ephemeral session logs and `video_manifest.json` |
+| **Caching Contract** | $\text{SHA256}(\text{keyframe\_hash} + \text{motion\_prompt} + \text{model} + \text{seed} + \text{params})$ | Skips existing outputs in `/kaggle/working/outputs/` unless forced |
+
+---
+
+## 6. Central Logging & Auditability (`pipeline/common.py`)
 
 All model invocations and pipeline stages route through `log_call(stage, model, params, seed, latency_s, cost_usd, status, error=None)`.
 - **Secret Protection:** `sanitize_params()` filters all keys matching `key`, `token`, `secret`, `auth`, `password`, or `credential`. No secret or API key is ever logged.

@@ -87,16 +87,50 @@ $$\text{final\_prompt} = \text{style\_block} + \text{character\_description} + \
 
 ---
 
-## 5. Character Reference Candidates (Father / Ato Wolde)
+## 6. Image-to-Video Generation Workflow (Kaggle Notebook & Wan 2.2 TI2V-5B)
 
-We have prepared exactly four candidate reference-sheet configurations exploring distinct visual interpretations of the father character in `config/character_candidates.json`.
+Phase 2 video generation uses **Wan 2.2 TI2V-5B** (`Wan-AI/Wan2.2-TI2V-5B`) running on Kaggle GPU hardware (T4 x2 or single accelerator).
 
-### Preview Candidates (Dry-Run — No API Calls)
-Inspect prompts, seeds, parameters, and cache keys without calling the Cloudflare API:
+### Step 1: Export Local Keyframes Bundle
+Export all 9 production keyframes and canonical `keyframes_manifest.json` into a clean ZIP archive:
 ```bash
-python pipeline/references.py --dry-run
+python pipeline/export_kaggle_bundle.py
 ```
-*(or via Makefile: `make references_dry`)*
+This generates `outputs/kaggle_keyframes_bundle.zip` (~4.2 MB) containing all 9 approved keyframes and motion prompts without exposing local repo files.
+
+### Step 2: Upload to Kaggle Dataset
+1. Go to [kaggle.com/datasets](https://www.kaggle.com/datasets) -> Click **New Dataset**.
+2. Title it: `the-two-medicines-keyframes`.
+3. Upload `outputs/kaggle_keyframes_bundle.zip` and click **Create**.
+
+### Step 3: Run Kaggle Notebook
+1. Go to [kaggle.com/code](https://www.kaggle.com/code) -> Click **New Notebook**.
+2. Click **File -> Import Notebook** and upload `notebooks/wan_video_generation.ipynb` from this repo.
+3. In notebook **Settings** (right sidebar):
+   - **Accelerator:** GPU T4 x2 (or GPU P100 / A100 if available)
+   - **Internet:** On
+4. Click **+ Add Data** -> Select your private dataset `the-two-medicines-keyframes`.
+5. Execute notebook cells in sequence:
+   - **Section A:** Environment and hardware check
+   - **Section B:** Verify mounted keyframes and manifest
+   - **Section C:** Clone Wan2.2 repo and install dependencies
+   - **Section D:** Download `Wan2.2-TI2V-5B` model weights
+   - **Section E & F:** Run generation (start with `RUN_MODE = 'single'` for `shot_01`, then switch to `'all'`)
+   - **Section G:** Package and export `the_two_medicines_videos.zip`
+
+### Step 4: Import Downloaded Videos to Local Project
+1. Download `the_two_medicines_videos.zip` from Kaggle's `/kaggle/working/outputs/` directory.
+2. Place it in `outputs/the_two_medicines_videos.zip`.
+3. Import and validate all clips locally:
+   ```bash
+   python pipeline/video_import.py outputs/the_two_medicines_videos.zip
+   ```
+   Or import a single shot replacement:
+   ```bash
+   python pipeline/video_import.py path/to/shot_01.mp4 --shot shot_01
+   ```
+4. Validated videos and companion metadata are automatically stored under `assets/video/<scene_id>/<shot_id>.mp4` with full audit logs in `runs.jsonl`.
+
 
 ### Generate Candidates (Manual Terminal Command)
 When Cloudflare credentials are configured in `.env`, run:
