@@ -66,7 +66,8 @@
       "narration": "ይህ ታሪክ በደርግ ዘመን ለመሠረተ ትምህርት ከተሠራ የግንዛቤ ማስጨበጫ ማስታወቂያ የተወሰደ ነው።",
       "subtitles_en": [
         "This story is inspired by a Derg-era\nadult literacy promotion in Ethiopia."
-      ]
+      ],
+      "seed": 42001
     },
     {
       "id": "scene_02",
@@ -79,7 +80,8 @@
       "subtitles_en": [
         "One day, rats began troubling\na father's home, and his child fell sick.",
         "Determined to solve both problems,\nhe went to the pharmacy."
-      ]
+      ],
+      "seed": 42002
     },
     {
       "id": "scene_03",
@@ -91,7 +93,8 @@
       "narration": "መድኃኒት ቤትም ሄዶ ለአይጦቹ አንድ፣ ለልጁም ሌላ መድኃኒት ገዛ።",
       "subtitles_en": [
         "At the pharmacy, he bought one medicine\nfor the rats and another for his child."
-      ]
+      ],
+      "seed": 42003
     },
     {
       "id": "scene_04",
@@ -104,7 +107,8 @@
       "subtitles_en": [
         "The pharmacist offered to label them\nso he wouldn't mix them up,",
         "but he could neither read nor write."
-      ]
+      ],
+      "seed": 42004
     },
     {
       "id": "scene_05",
@@ -118,7 +122,8 @@
         "So, the pharmacist placed the rat\nmedicine in his left hand",
         "and the child's medicine in his right.",
         "Confident he would remember,\nthe father began his journey home."
-      ]
+      ],
+      "seed": 42005
     },
     {
       "id": "scene_06",
@@ -130,7 +135,8 @@
       "narration": "በመንገድ ላይ ሳለ የሚያውቃቸውን የመንደር ሰዎች አገኘ።",
       "subtitles_en": [
         "Along the way, he met villagers he knew."
-      ]
+      ],
+      "seed": 42006
     },
     {
       "id": "scene_07",
@@ -143,7 +149,8 @@
       "subtitles_en": [
         "As they greeted each other and shook\nhands, the medicines switched hands.",
         "Suspecting nothing,\nhe continued his journey."
-      ]
+      ],
+      "seed": 42007
     },
     {
       "id": "scene_08",
@@ -156,7 +163,8 @@
       "subtitles_en": [
         "When he arrived home, he gave his child\nthe medicine he believed was theirs.",
         "But it was the rat medicine,\nand the child passed away."
-      ]
+      ],
+      "seed": 42008
     },
     {
       "id": "scene_09",
@@ -168,7 +176,8 @@
       "narration": "ይህ አሳዛኝ ታሪክ ማንበብና መጻፍ ለሕይወት ምን ያህል ወሳኝ እንደሆነ ያስታውሰናል።",
       "subtitles_en": [
         "This tragic story reminds us how vital\nreading and writing are in life."
-      ]
+      ],
+      "seed": 42009
     }
   ],
   "music": {

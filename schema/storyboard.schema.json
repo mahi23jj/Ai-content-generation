@@ -6,7 +6,6 @@
   "type": "object",
   "required": [
     "project",
-    "meta",
     "visual_style",
     "characters",
     "shots",
@@ -26,7 +25,7 @@
         "core_message",
         "language",
         "subtitle_language",
-        "target_duration_seconds",
+        "target_duration_s",
         "output_formats"
       ],
       "properties": {
@@ -66,7 +65,7 @@
           "type": "string",
           "description": "Target subtitle language code."
         },
-        "target_duration_seconds": {
+        "target_duration_s": {
           "type": "integer",
           "minimum": 30,
           "maximum": 300,
@@ -79,40 +78,6 @@
             "type": "string",
             "enum": ["16:9", "9:16", "1:1", "4:5", "21:9"]
           }
-        }
-      },
-      "additionalProperties": false
-    },
-    "meta": {
-      "type": "object",
-      "description": "Production metadata specifying narration voice, model, language, and core style anchors.",
-      "required": [
-        "language",
-        "style_block",
-        "character_description",
-        "tts_model",
-        "voice"
-      ],
-      "properties": {
-        "language": {
-          "type": "string",
-          "description": "Narration language code, e.g. am"
-        },
-        "style_block": {
-          "type": "string",
-          "description": "Global visual styling prompt block"
-        },
-        "character_description": {
-          "type": "string",
-          "description": "Consistent character prompt anchor for Ato Wolde"
-        },
-        "tts_model": {
-          "type": "string",
-          "description": "Text-to-speech model endpoint"
-        },
-        "voice": {
-          "type": "string",
-          "description": "TTS voice name"
         }
       },
       "additionalProperties": true
@@ -160,18 +125,19 @@
     "shots": {
       "type": "array",
       "description": "Sequential scene breakdown and production shot specifications.",
-      "minItems": 1,
+      "minItems": 8,
+      "maxItems": 12,
       "items": {
         "type": "object",
         "required": [
           "id",
           "reason",
           "duration_s",
-          "narration",
-          "subtitle_en",
+          "seed",
           "image_prompt",
           "motion_prompt",
-          "seed"
+          "narration",
+          "subtitles_en"
         ],
         "properties": {
           "id": {
@@ -184,17 +150,15 @@
             "type": "string",
             "description": "Stated narrative reason and dramatic purpose of the shot."
           },
-          "purpose": { "type": "string" },
           "duration_s": {
             "type": "integer",
             "minimum": 1,
             "maximum": 60,
             "description": "Planned shot duration in seconds."
           },
-          "duration_seconds": {
+          "seed": {
             "type": "integer",
-            "minimum": 1,
-            "maximum": 60
+            "description": "Deterministic random seed for generation reproducibility."
           },
           "image_prompt": { "type": "string" },
           "motion_prompt": { "type": "string" },
@@ -202,17 +166,14 @@
             "type": "string",
             "description": "Amharic narration text for this scene."
           },
-          "subtitle_en": {
-            "type": "string",
-            "description": "English subtitle translation for this scene."
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "Legacy subtitle field alias."
-          },
-          "seed": {
-            "type": "integer",
-            "description": "Deterministic random seed for generation reproducibility."
+          "subtitles_en": {
+            "type": "array",
+            "description": "Array of subtitle cues; max 2 lines and 42 characters per line.",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\n]{1,42}(\\n[^\\n]{1,42})?$"
+            }
           }
         },
         "additionalProperties": true
@@ -243,7 +204,7 @@
       "type": "object",
       "description": "Closing title card, educational message, and mandatory disclaimer.",
       "required": [
-        "duration_seconds",
+        "duration_s",
         "text_amharic",
         "text_english",
         "ai_disclosure",
@@ -251,19 +212,13 @@
       ],
       "properties": {
         "duration_s": { "type": "integer", "minimum": 1, "maximum": 30 },
-        "duration_seconds": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 30
-        },
         "text_amharic": { "type": "string" },
         "text_english": { "type": "string" },
-        "subtitle_en": { "type": "string" },
         "ai_disclosure": { "type": "string" },
         "visual_direction": { "type": "string" }
       },
       "additionalProperties": true
     }
   },
-  "additionalProperties": false
+  "additionalProperties": true
 }

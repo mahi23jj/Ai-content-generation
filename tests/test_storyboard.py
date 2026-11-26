@@ -45,12 +45,29 @@ def test_storyboard_target_duration_within_expected_window(raw_storyboard: dict)
     """Verify total duration is in the 60-90 second target window for Phase 1."""
     shots = raw_storyboard["shots"]
     end_card = raw_storyboard.get("end_card", {})
-    total_duration = sum(s["duration_seconds"] for s in shots) + end_card.get("duration_seconds", 0)
-    target_duration = raw_storyboard["project"]["target_duration_seconds"]
+    total_duration = sum(s["duration_s"] for s in shots) + end_card.get("duration_s", 0)
+    target_duration = raw_storyboard["project"]["target_duration_s"]
 
     assert 60 <= total_duration <= 90, f"Total duration {total_duration}s not in [60, 90]"
     assert 60 <= target_duration <= 90, f"Target duration {target_duration}s not in [60, 90]"
     assert total_duration == target_duration
+
+
+def test_storyboard_shot_count_between_8_and_12(raw_storyboard: dict):
+    """Verify shot count is between 8 and 12."""
+    shots = raw_storyboard["shots"]
+    assert 8 <= len(shots) <= 12, f"Expected between 8 and 12 shots, got {len(shots)}"
+
+
+def test_storyboard_cues_format(raw_storyboard: dict):
+    """Verify all shots have valid subtitles_en cues matching line and length constraints."""
+    import re
+    cue_pattern = re.compile(r"^[^\n]{1,42}(\n[^\n]{1,42})?$")
+    for s in raw_storyboard["shots"]:
+        cues = s.get("subtitles_en", [])
+        assert len(cues) >= 1
+        for cue in cues:
+            assert cue_pattern.match(cue), f"Cue violates format: {repr(cue)}"
 
 
 def test_missing_required_fields_fails_schema(raw_storyboard: dict, raw_schema: dict):
