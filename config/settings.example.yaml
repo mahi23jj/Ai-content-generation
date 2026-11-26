@@ -1,0 +1,35 @@
+project:
+  name: "The Two Medicines"
+  name_amharic: "ሁለቱ መድኃኒቶች"
+  target_duration_seconds: 75
+  aspect_ratios:
+    - "16:9"
+    - "9:16"
+
+paths:
+  storyboard: "storyboard.json"
+  schema: "schema/storyboard.schema.json"
+  runs_log: "runs.jsonl"
+  cache_dir: "cache"
+  outputs_dir: "outputs"
+  assets_dir: "assets"
+
+narration:
+  provider: "google"
+  model: "gemini-2.5-flash-preview-tts"
+  language_code: "am-ET"
+  voice_name: "Charon"
+  audio_encoding: "LINEAR16"
+  sample_rate_hertz: 24000
+
+music:
+  provider: "placeholder"
+  sample_rate_hertz: 44100
+  channels: 2
+
+assembly:
+  target_fps: 24
+  target_audio_lufs: -14.0
+  video_codec: "libx264"
+  audio_codec: "aac"
+  pix_fmt: "yuv420p"

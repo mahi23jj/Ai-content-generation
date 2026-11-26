@@ -1,0 +1,173 @@
+{
+  "project": {
+    "title": "ሁለቱ መድኃኒቶች",
+    "english_title": "The Two Medicines",
+    "description": "A historical dramatic short inspired by an adult literacy awareness promotion made during the Derg era in Ethiopia for Meserete Timihirt.",
+    "historical_context": {
+      "period": "Derg era, Ethiopia",
+      "inspiration": "An awareness promotion encouraging adults to learn basic reading and writing through Meserete Timihirt (መሠረተ ትምህርት).",
+      "disclaimer": "This film is a dramatized retelling inspired by the promotion, not a verified documentary account of an individual historical incident."
+    },
+    "target_audience": "Families, young people, and older generations",
+    "core_message": "Learning to read and write is essential in everyday life and can have life-changing consequences.",
+    "language": "am",
+    "subtitle_language": "en",
+    "target_duration_seconds": 81,
+    "output_formats": [
+      "9:16",
+      "16:9"
+    ]
+  },
+  "meta": {
+    "language": "am",
+    "style_block": "Cinematic historical realism, traditional Ethiopian homes, period-appropriate clothing, dusty roads, natural lighting, muted warm colors, realistic environments.",
+    "character_description": "Ato Wolde, an ordinary Ethiopian father living in a rural highland community during the Derg era, wearing simple traditional cotton gabi and trousers. He cannot read or write, is caring, responsible, and determined to protect his family.",
+    "tts_model": "gemini-2.5-flash-preview-tts",
+    "voice": "Charon"
+  },
+  "visual_style": {
+    "genre": "Historical drama",
+    "mood": [
+      "nostalgic",
+      "emotional",
+      "serious",
+      "reflective"
+    ],
+    "setting": "Rural Ethiopia during the Derg era",
+    "visual_direction": "Cinematic historical realism, traditional Ethiopian homes, period-appropriate clothing, dusty roads, natural lighting, muted warm colors, realistic environments.",
+    "consistency_rules": [
+      "Maintain the same father character throughout all scenes.",
+      "Maintain consistent clothing, facial features, and age.",
+      "Use the same two medicine containers throughout the film.",
+      "Preserve the left-hand and right-hand medicine arrangement until the accidental switch.",
+      "Avoid modern objects, clothing, buildings, and vehicles.",
+      "Avoid graphic depictions of the child's death."
+    ]
+  },
+  "characters": {
+    "father": {
+      "description": "An ordinary Ethiopian father living in a rural community, wearing simple traditional clothing. He is caring, responsible, and determined to protect his family.",
+      "role": "Main character"
+    },
+    "child": {
+      "description": "The father's young child, who becomes sick.",
+      "role": "The emotional motivation of the story"
+    },
+    "pharmacist": {
+      "description": "A local pharmacist who tries to help the father distinguish the two medicines.",
+      "role": "Explains the medicine arrangement"
+    },
+    "villagers": {
+      "description": "People from the father's community whom he encounters on his journey.",
+      "role": "Their greetings and handshakes cause the accidental medicine switch."
+    }
+  },
+  "shots": [
+    {
+      "id": "scene_01",
+      "title": "A Story from the Past",
+      "reason": "Establish the 1970s–1980s rural Ethiopian setting and frame the story as a historical literacy drama.",
+      "purpose": "Establish the 1970s–1980s rural Ethiopian setting and frame the story as a historical literacy drama.",
+      "duration_s": 8,
+      "duration_seconds": 8,
+      "seed": 42001,
+      "image_prompt": "Wide cinematic establishing shot of a quiet rural Ethiopian village during the Derg era in late afternoon golden light. Traditional mud-and-thatch gojo homes along a dusty unpaved road, distant villagers in simple traditional cotton gabi and trousers, muted warm film grain, nostalgic historical realism, 35mm lens.",
+      "motion_prompt": "Slow cinematic camera movement across the village, gradually revealing the father's home.",
+      "narration": "ይህ ታሪክ በደርግ ዘመን ለመሠረተ ትምህርት ከተሠራ የግንዛቤ ማስጨበጫ ማስታወቂያ የተወሰደ ነው።",
+      "subtitle_en": "This story is inspired by an adult literacy awareness promotion from the Derg era in Ethiopia.",
+      "subtitle": "This story is inspired by an adult literacy awareness promotion from the Derg era in Ethiopia."
+    },
+    {
+      "id": "scene_02",
+      "title": "Two Problems at Home",
+      "reason": "Introduce the father's dual urgency—rats infesting the home and his sick child—and motivate his trip to the pharmacy.",
+      "purpose": "Introduce the father's dual urgency—rats infesting the home and his sick child—and motivate his trip to the pharmacy.",
+      "duration_s": 11,
+      "duration_seconds": 11,
+      "seed": 42002,
+      "image_prompt": "Medium interior shot of a dim, modest traditional Ethiopian mud-walled home lit by soft natural window light. A worried middle-aged Ethiopian father in a worn off-white cotton gabi and simple shirt looks down anxiously at his young sick child resting under a blanket on a wooden bed, while two small rats scurry near grain sacks on the earthen floor in the foreground. Cinematic historical realism, muted warm tones.",
+      "motion_prompt": "Show the rats moving across the floor, then slowly shift the camera toward the sick child and the concerned father.",
+      "narration": "አንድ ቀን አንድ አባት ቤቱን አይጦች አስቸገሩት፤ ልጁም ታመመ። ለሁለቱም ችግሮች መፍትሔ ለመፈለግ ወስኖ ወደ መድኃኒት ቤት ሄደ።",
+      "subtitle_en": "One day, rats began troubling a father's home, and his child fell sick. Determined to solve both problems, he went to the pharmacy.",
+      "subtitle": "One day, rats began troubling a father's home, and his child fell sick. Determined to solve both problems, he went to the pharmacy."
+    },
+    {
+      "id": "scene_03",
+      "title": "At the Pharmacy",
+      "reason": "Show the purchase of the two medicines and reveal the father's inability to read or write when the pharmacist offers to label them.",
+      "purpose": "Show the purchase of the two medicines and reveal the father's inability to read or write when the pharmacist offers to label them.",
+      "duration_s": 14,
+      "duration_seconds": 14,
+      "seed": 42003,
+      "image_prompt": "Medium two-shot inside a small, modest rural Ethiopian pharmacy from the Derg era with wooden shelves holding glass jars. Behind a worn wooden counter, a local pharmacist in a simple collared shirt holds a pen over two similar unlabeled small medicine containers—one dark glass bottle and one small paper-wrapped packet. Across the counter, the same middle-aged Ethiopian father in his off-white gabi looks down with quiet embarrassment. Natural window light, historical realism.",
+      "motion_prompt": "The camera focuses on the two medicine containers as the pharmacist explains their different purposes. Then show the father looking uncomfortable when asked to identify them in writing.",
+      "narration": "መድኃኒት ቤትም ሄዶ ለአይጦቹ አንድ፣ ለልጁም ሌላ መድኃኒት ገዛ። ባለመድኃኒቱም እንዳይቀላቀሉበት «ስማቸውን ልጻፍልህ?» ብሎ ጠየቀው፤ እሱ ግን ማንበብና መጻፍ አይችልም ነበር።",
+      "subtitle_en": "At the pharmacy, he bought one medicine for the rats and another for his child. The pharmacist offered to label them so he wouldn't mix them up, but he could neither read nor write.",
+      "subtitle": "At the pharmacy, he bought one medicine for the rats and another for his child. The pharmacist offered to label them so he wouldn't mix them up, but he could neither read nor write."
+    },
+    {
+      "id": "scene_04",
+      "title": "The Two Hands",
+      "reason": "Clearly lock in the left-hand (rat poison) vs. right-hand (child's medicine) visual rule so the audience tracks the later mistake.",
+      "purpose": "Clearly lock in the left-hand (rat poison) vs. right-hand (child's medicine) visual rule so the audience tracks the later mistake.",
+      "duration_s": 12,
+      "duration_seconds": 12,
+      "seed": 42004,
+      "image_prompt": "Tight cinematic close-up of the father's two open hands held forward over the wooden pharmacy counter: the pharmacist's hand places the small rat-medicine container into the father's left hand, while the child's medicine bottle rests clearly in his right hand. Shallow depth of field with the father's focused, determined expression softly visible in the background. Warm natural light, realistic skin and fabric textures.",
+      "motion_prompt": "Show the pharmacist pointing to the left hand and then the right hand, explaining the difference. Hold a clear close-up of both hands so the audience remembers the arrangement.",
+      "narration": "ስለዚህ ባለመድኃኒቱ የአይጡን መድኃኒት በግራ እጁ፣ የልጁን ደግሞ በቀኝ እጁ አስያዘው። አባቱም ሳይረሳ እንደሚያስታውስ እርግጠኛ ሆኖ ወደ ቤቱ ጉዞ ጀመረ።",
+      "subtitle_en": "So, the pharmacist placed the rat medicine in his left hand and the child's medicine in his right. Confident he would remember, the father began his journey home.",
+      "subtitle": "So, the pharmacist placed the rat medicine in his left hand and the child's medicine in his right. Confident he would remember, the father began his journey home."
+    },
+    {
+      "id": "scene_05",
+      "title": "The Accidental Switch",
+      "reason": "Build dramatic irony as warm village greetings cause the father to unknowingly swap the two medicines between his hands.",
+      "purpose": "Build dramatic irony as warm village greetings cause the father to unknowingly swap the two medicines between his hands.",
+      "duration_s": 14,
+      "duration_seconds": 14,
+      "seed": 42005,
+      "image_prompt": "Medium candid shot on a dusty rural Ethiopian village path lined with acacia trees in late afternoon sun. The same middle-aged father in his off-white gabi greets two smiling villagers in traditional period clothing, awkwardly shifting the two small medicine containers between his hands to shake a neighbor's hand. Natural sunlight, dusty atmosphere, cinematic historical realism.",
+      "motion_prompt": "Follow the father walking with the containers. Show him meeting a villager and extending his hand for a handshake. During the greeting, he temporarily rearranges the containers to free his hand, accidentally placing each in the opposite hand. Show the exchange clearly to the audience, but keep the father unaware. He continues walking confidently.",
+      "narration": "በመንገድ ላይ ሳለ የሚያውቃቸውን የመንደር ሰዎች አገኘ። ሰላም ሲባባሉና እጅ ለእጅ ሲጨባበጡ፣ ሳይታወቀው መድኃኒቶቹ በእጆቹ ተቀያየሩ። እሱ ግን ምንም ሳይጠረጥር ጉዞውን ቀጠለ።",
+      "subtitle_en": "Along the way, he met villagers he knew. As they greeted each other and shook hands, the medicines accidentally switched hands. Suspecting nothing, he continued his journey.",
+      "subtitle": "Along the way, he met villagers he knew. As they greeted each other and shook hands, the medicines accidentally switched hands. Suspecting nothing, he continued his journey."
+    },
+    {
+      "id": "scene_06",
+      "title": "The Cost of Illiteracy",
+      "reason": "Deliver the devastating realization of the fatal mistake and land the core message on why literacy is vital to life.",
+      "purpose": "Deliver the devastating realization of the fatal mistake and land the core message on why literacy is vital to life.",
+      "duration_s": 18,
+      "duration_seconds": 18,
+      "seed": 42006,
+      "image_prompt": "Deeply emotional medium shot inside the dimly lit traditional Ethiopian home at dusk. The same middle-aged father in his off-white gabi sits motionless in silent grief beside the bed, his head bowed and hands trembling as he stares at the two small medicine containers resting on a low wooden stool in the foreground. Restrained, dignified sorrow, no graphic imagery, soft blue-hour window light, cinematic historical drama.",
+      "motion_prompt": "Show the father giving the medicine, then transition gently to the aftermath. Slowly move toward the father's devastated expression as he realizes the medicines were switched. End on a quiet, emotionally powerful shot.",
+      "narration": "ቤቱ ሲደርስ የልጁ ነው ብሎ ያሰበውን መድኃኒት ሰጠው። ነገር ግን የሰጠው የአይጡን መድኃኒት ነበር፤ ልጁም ሕይወቱ አለፈ። ይህ አሳዛኝ ታሪክ ማንበብና መጻፍ ለሕይወት ምን ያህል ወሳኝ እንደሆነ ያስታውሰናል።",
+      "subtitle_en": "When he arrived home, he gave his child the medicine he believed was theirs. But it was the rat medicine, and the child passed away. This tragic story reminds us how vital reading and writing are in life.",
+      "subtitle": "When he arrived home, he gave his child the medicine he believed was theirs. But it was the rat medicine, and the child passed away. This tragic story reminds us how vital reading and writing are in life."
+    }
+  ],
+  "music": {
+    "type": "Original instrumental score",
+    "prompt": "Create an original emotional cinematic instrumental score inspired by traditional Ethiopian musical atmosphere. Begin with gentle, nostalgic instrumentation, gradually build tension during the father's journey, and transition into a restrained sorrowful atmosphere at the ending. No vocals, no lyrics.",
+    "mood_progression": [
+      "nostalgia",
+      "concern",
+      "suspense",
+      "grief",
+      "reflection"
+    ],
+    "voice_ducking": true,
+    "mixing_instruction": "Keep music below the narration and automatically lower its volume while narration is playing."
+  },
+  "end_card": {
+    "duration_s": 4,
+    "duration_seconds": 4,
+    "text_amharic": "መሠረተ ትምህርት — ማንበብና መጻፍ ለሕይወት።",
+    "text_english": "Meserete Timihirt — Reading and writing for life.",
+    "subtitle_en": "Meserete Timihirt — Reading and writing for life.",
+    "ai_disclosure": "Made with AI",
+    "visual_direction": "Simple dark background, elegant readable typography, subtle fade-in and fade-out."
+  }
+}

@@ -1,0 +1,30 @@
+# Makefile for The Two Medicines (ሁለቱ መድኃኒቶች) Phase 1 AI Film Pipeline
+
+.PHONY: all validate narration subtitles radio_cut test clean
+
+# Default target executes the full Phase 1 pipeline sequentially
+all: validate narration subtitles radio_cut test
+
+# Validate storyboard against schema
+validate:
+	python pipeline/validate.py
+
+# Generate Amharic TTS narration files using Gemini API
+narration: validate
+	python pipeline/narration/generate_tts.py
+
+# Export synchronized English subtitles (SRT and WebVTT)
+subtitles: validate
+	python pipeline/script/export_subtitles.py
+
+# Assemble Phase 1 Radio Cut (pure Python audio mix + black-screen MP4 with subtitles)
+radio_cut: validate
+	python pipeline/assemble_radio.py
+
+# Run test suite
+test:
+	python -m pytest tests/
+
+# Remove temporary artifacts and cache
+clean:
+	python -c "import shutil, pathlib; [shutil.rmtree(p) for p in pathlib.Path('.').glob('**/__pycache__')]; [shutil.rmtree(p) for p in pathlib.Path('.').glob('**/.pytest_cache')]"
