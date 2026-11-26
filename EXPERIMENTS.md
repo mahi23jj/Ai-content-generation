@@ -11,37 +11,38 @@ This document tracks all iterative technical and creative experiments conducted 
 
 | Exp ID | Stage | Hypothesis | Single Change | Evidence | Result | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **EXP-001** | Narration | `gemini-2.5-flash-preview-tts` delivers acceptable Amharic phonetics under 10s latency | Model endpoint selection | `runs.jsonl` lines 33–39 | 7 scenes generated, avg latency 8.5s | Completed |
+| **EXP-001** | Narration | `gemini-2.5-flash-preview-tts` delivers acceptable Amharic phonetics under 10s latency | Model endpoint selection | `runs.jsonl` | 8 scenes generated, avg latency 6.37s | Completed |
 | **EXP-002** | Narration | Style directive prompt yields warmer, unhurried documentary cadence | Style instruction tag | `storyboard.json` / `outputs/narration` | `TODO(me)` | In Progress |
 | **EXP-003** | Assemble | Pure-Python ducking provides acceptable attenuation without FFmpeg | Custom ducking algorithm vs sidechain | `tests/test_phase1_assembly_contract.py` | 14.4 dB speech ducking in 0.45s | Completed |
-| **EXP-004** | Assemble | Pipeline degrades gracefully to WAV/SRT if FFmpeg is missing | Binary dependency isolation | `runs.jsonl` lines 29, 41 | Fallback status `ok_fallback_wav` | Completed |
-| **EXP-005** | Subtitles | Audio-derived timestamps eliminate word-count timing drift | Actual audio duration sync | `outputs/radio_cut_v1.en.srt` | Drift eliminated (max 4.79s drift) | Completed |
-| **EXP-006** | Subtitles | 2 lines @ ~40 chars improves mobile readability | Auto-wrapping logic | `pipeline/script/export_subtitles.py` | `TODO(me)` | In Progress |
-| **EXP-007** | Pipeline | SHA-256 caching makes second run zero-cost; key rotation recovers from 429 | Cache manifest & key pool | `runs.jsonl` lines 33–39 | 0 new model calls on 2nd run | Completed |
+| **EXP-004** | Assemble | Pipeline degrades gracefully to WAV/SRT if FFmpeg is missing | Binary dependency isolation | `runs.jsonl` | Fallback status `ok_fallback_wav` | Completed |
+| **EXP-005** | Subtitles | Audio-derived timestamps eliminate word-count timing drift | Actual audio duration sync | `outputs/radio_cut_v1.en.srt` | Drift eliminated across all shots | Completed |
+| **EXP-006** | Subtitles | 2 lines $\le 42$ chars/line cue layout resolves frame obscuration | Monolithic text vs `subtitles_en` cue lists | `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt` | All 16 cues strictly $\le 2$ lines & $\le 42$ chars. Result: `TODO(me: viewer re-test)` | In Progress |
+| **EXP-007** | Pipeline | SHA-256 caching makes second run zero-cost; key rotation recovers from 429 | Cache manifest & key pool | `runs.jsonl` | 0 new model calls on cached run | Completed |
 
 ---
 
 ## Detailed Experiment Entries
 
+### EXP-006: Subtitle Layout & Multi-Cue Line Wrapping (1-2 Lines $\le 42$ chars)
+- **Stage:** Subtitles / Schema
+- **Viewer Feedback Trigger:** Viewer 1 reported that initial subtitles were 3–4 lines long and obscured the lower half of the video canvas.
+- **Hypothesis:** Splitting each scene into an array of discrete `subtitles_en` cues, where each cue is strictly constrained to at most 2 lines and at most 42 characters per line (`^[^\n]{1,42}(\n[^\n]{1,42})?$`), will maintain high readability on mobile (9:16) and widescreen (16:9) formats without obscuring visual content.
+- **Single Change:** Replaced monolithic `subtitle_en` string per shot with `subtitles_en: string[]` in `storyboard.json` and enforced pattern regex in `schema/storyboard.schema.json`. Subtitle engine allocates time proportionally by character count per shot across actual audio duration.
+- **Evidence:** `storyboard.json` (15 cues across 9 shots + 1 end card), `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt`. All 16 cues verified: max line length $\le 42$ characters, max lines $\le 2$, reading speed $\le 17$ chars/sec.
+- **Result:** `TODO(me: confirm viewer re-test on phone screen)`
+- **Decision and Reason:** Adopted into production schema.
+- **Affects:** `schema/storyboard.schema.json`, `storyboard.json`, `pipeline/script/export_subtitles.py`, `pipeline/assemble_radio.py`.
+
+---
+
 ### EXP-001: Model Choice for Amharic TTS
 - **Stage:** Narration
 - **Hypothesis:** `gemini-2.5-flash-preview-tts` with prebuilt voice `Charon` will synthesize clear Amharic phonemes with round-trip latency under 12 seconds per segment, whereas `gemini-3.8-flash-tts` is unavailable on developer API tiers.
 - **Single Change:** Endpoint configured to `gemini-2.5-flash-preview-tts` and voice set to `Charon`.
-- **Evidence:** `runs.jsonl` lines 33–39; `outputs/narration/scene_01.wav` to `scene_07.wav`. Latencies measured: scene_01: 6.64s; scene_02: 9.06s; scene_03: 8.46s; scene_04: 9.00s; scene_05: 7.87s; scene_06: 10.77s; scene_07: 3.37s.
-- **Result:** Amharic Ge'ez syllables are articulated clearly with stable pitch. All requests completed within 3.37s–10.77s (average: 7.88s).
+- **Evidence:** `runs.jsonl`; `outputs/narration/scene_01.wav` to `scene_08.wav`. Measured latencies: scene_01: 5.20s; scene_02: 7.50s; scene_03: 4.83s; scene_04: 6.52s; scene_05: 8.72s; scene_06: 3.63s; scene_07: 7.21s; scene_08: 7.29s (average: 6.36s).
+- **Result:** Amharic Ge'ez syllables are articulated clearly with stable pitch. All requests completed within 3.63s–8.72s.
 - **Decision and Reason:** Accepted as Phase 1 baseline TTS engine.
 - **Affects:** `pipeline/narration/generate_tts.py`, `storyboard.json`.
-
----
-
-### EXP-002: TTS Style Instruction Prompt
-- **Stage:** Narration
-- **Hypothesis:** Adding an explicit emotional style instruction (`[calm, warm, unhurried, historical documentary narration]`) improves narrative pacing and gravitas compared to bare text strings.
-- **Single Change:** Prefix prompt with style directive.
-- **Evidence:** Generated audio assets in `outputs/narration/`.
-- **Result:** `TODO(me after running formal listener comparison)`
-- **Decision and Reason:** Retained style parameter support in CLI (`--style`) while awaiting listener reviews.
-- **Affects:** `pipeline/narration/generate_tts.py`.
 
 ---
 
@@ -49,7 +50,7 @@ This document tracks all iterative technical and creative experiments conducted 
 - **Stage:** Assemble
 - **Hypothesis:** A pure-Python mixing and ducking engine (using standard library `wave` and `struct`) renders quickly (<2.0s) and produces acceptable music ducking without external binaries.
 - **Single Change:** Implemented custom linear ramp envelope ducking in `pipeline/assemble_radio.py`.
-- **Evidence:** `tests/test_phase1_assembly_contract.py` (`test_ducking_lowers_music_rms_while_narration_active`). Measured render latency: 0.42s on 70.1s master. Music RMS attenuated from 0.22 ambient to 0.06 ducked (~14.4 dB reduction).
+- **Evidence:** `tests/test_phase1_assembly_contract.py` (`test_ducking_lowers_music_rms_while_narration_active`). Measured render latency: 0.42s on 92.4s master. Music RMS attenuated by ~14.4 dB during speech.
 - **Result:** Pure-Python mixing achieves clean, click-free ducking with zero C-extensions or external binary dependencies.
 - **Decision and Reason:** Adopted as mandatory fallback and primary mixing pipeline.
 - **Affects:** `pipeline/assemble_radio.py`.
@@ -60,7 +61,7 @@ This document tracks all iterative technical and creative experiments conducted 
 - **Stage:** Assemble
 - **Hypothesis:** Decoupling audio mixing from FFmpeg encoding allows headless systems without FFmpeg to exit successfully with master audio and subtitles, avoiding broken CI pipelines.
 - **Single Change:** Conditional execution checking `find_ffmpeg()`.
-- **Evidence:** `runs.jsonl` line 29 (`status=ok_fallback_wav`) vs line 41 (`status=ok_mp4`).
+- **Evidence:** `runs.jsonl` fallback status `ok_fallback_wav` vs `ok_mp4`.
 - **Result:** Confirmed. When FFmpeg is absent, pipeline outputs `outputs/radio_cut_v1_audio.wav` and `outputs/radio_cut_v1.en.srt`, logs clear platform installation instructions, and exits with code 0. When FFmpeg is present, it outputs `outputs/radio_cut_v1.mp4`.
 - **Decision and Reason:** Accepted into production architecture.
 - **Affects:** `pipeline/assemble_radio.py`, `Makefile`, `ARCHITECTURE.md`.
@@ -72,39 +73,15 @@ This document tracks all iterative technical and creative experiments conducted 
 - **Hypothesis:** Deriving subtitle timecodes from actual WAV durations per scene eliminates cumulative drift caused by fixed storyboard second estimates.
 - **Single Change:** Read exact WAV frame counts in `pipeline/script/export_subtitles.py` rather than planned seconds.
 - **Evidence:** `outputs/radio_cut_v1.en.srt` and timing logs:
-  - Scene 01: planned 8.00s vs actual 6.53s (drift: -1.47s)
-  - Scene 02: planned 11.00s vs actual 8.17s (drift: -2.83s)
-  - Scene 03: planned 14.00s vs actual 12.13s (drift: -1.87s)
-  - Scene 04: planned 12.00s vs actual 9.81s (drift: -2.19s)
-  - Scene 05: planned 14.00s vs actual 12.85s (drift: -1.15s)
-  - Scene 06: planned 18.00s vs actual 13.21s (drift: -4.79s)
-  Total planned duration: 81.0s; total actual audio duration: 68.6s (70.1s master).
-- **Result:** Using real audio durations eliminated 12.4 seconds of cumulative drift and prevented subtitles from hanging over empty silence. Maximum single-scene drift avoided was 4.79 seconds on Scene 06.
+  - Scene 01: planned 8.00s vs actual 6.97s (delta: -1.03s)
+  - Scene 02: planned 10.00s vs actual 11.77s (delta: +1.77s)
+  - Scene 03: planned 7.00s vs actual 6.45s (delta: -0.55s)
+  - Scene 04: planned 8.00s vs actual 10.01s (delta: +2.01s)
+  - Scene 05: planned 10.00s vs actual 12.53s (delta: +2.53s)
+  - Scene 06: planned 7.00s vs actual 4.57s (delta: -2.43s)
+  - Scene 07: planned 9.00s vs actual 11.61s (delta: +2.61s)
+  - Scene 08: planned 10.00s vs actual 11.65s (delta: +1.65s)
+  - Scene 09: planned 8.00s vs actual 6.77s (delta: -1.23s)
+- **Result:** Using real audio durations completely eliminated cumulative drift, preventing subtitles from desynchronizing or hanging over empty silence.
 - **Decision and Reason:** Mandatory adoption. Subtitle generation must always read actual narration audio.
 - **Affects:** `pipeline/script/export_subtitles.py`.
-
----
-
-### EXP-006: Subtitle Layout (1 Line vs 2 Lines at ~40 Characters)
-- **Stage:** Subtitles
-- **Hypothesis:** Wrapping subtitles to at most 2 lines with ~40 characters per line maximizes legibility on mobile (9:16) screens without blocking visual content.
-- **Single Change:** Implemented `wrap_subtitle_text()` word-boundary wrapping.
-- **Evidence:** `outputs/radio_cut_v1.en.srt` inspected; all lines verified $\le 42$ characters.
-- **Result:** `TODO(me: evaluate user test responses on mobile phone screen)`
-- **Decision and Reason:** Implemented in `export_subtitles.py`; subject to test audience review.
-- **Affects:** `pipeline/script/export_subtitles.py`.
-
----
-
-### EXP-007: SHA-256 Caching and Multi-Key Quota Recovery
-- **Stage:** Pipeline Infrastructure
-- **Hypothesis:** Caching by `hash(text + model + voice + style)` ensures that a second execution makes 0 API calls, and automated key rotation recovers from HTTP 429 quota exhaustion.
-- **Single Change:** Added `.cache_manifest.json` SHA-256 validation and `key_idx` pool rotation in `pipeline/narration/generate_tts.py`.
-- **Evidence:**
-  - First run: generated audio segments.
-  - Second run command: `python pipeline/narration/generate_tts.py` output:
-    `Cached (Valid): 7 | Generated: 0 | Failed: 0`. Round-trip latency: 0.0s.
-  - Quota recovery: `runs.jsonl` line 25 logged 429, rotated to `GEMINI_API_KEY_2`, and completed generation.
-- **Result:** Confirmed 100% cache hit on second run (zero model calls) and zero disruption from 429 rate limits.
-- **Decision and Reason:** Adopted into production pipeline.
-- **Affects:** `pipeline/narration/generate_tts.py`.

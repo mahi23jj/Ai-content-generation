@@ -31,13 +31,21 @@ The film guides the viewer through:
 > All feedback entries below represent real external human listeners. Placeholders are strictly marked `TODO(me)` and must not be fabricated by AI.
 
 ### Test 1 Review
-- **Listener:** `TODO(me: Name / Relationship / Cultural Background)`
-- **Fluency:** `TODO(me: Native Amharic speaker / Heritage speaker / Non-speaker with subtitles)`
-- **Listening Format:** Phase 1 Radio Cut (`outputs/radio_cut_v1.mp4` / `outputs/radio_cut_v1_audio.wav`)
-- **Direct Quote:** `TODO(me: Exact listener quote)`
-- **What to Keep:** `TODO(me: Elements the listener praised)`
-- **What to Change:** `TODO(me: Elements that caused confusion or felt unnatural)`
-- **What Changed in `storyboard.json`:** `TODO(me: Specific prompt, timing, or audio tweak applied in response)`
+- **Listener:** Viewer 1
+- **Fluency:** English subtitle reliant viewer (non-Amharic speaker)
+- **Listening Format:** Phase 1 Radio Cut v1 MP4
+- **Direct Feedback / Quote:** English subtitles were too long, 3-4 lines covering the frame.
+- **Cause:** Raw English translations in the original storyboard were long single blocks of text per scene without line-length constraints. When rendered with FFmpeg subtitles filter, long lines wrapped into 3-4 rows spanning the lower half of the video canvas.
+- **Change Implemented:** Split scenes in `storyboard.json` into 9 focused shots + 1 end card, and replaced monolithic subtitle strings with `subtitles_en` arrays constrained to at most 2 lines and at most 42 characters per line (`^[^\n]{1,42}(\n[^\n]{1,42})?$`). Timing is proportionally distributed by character count against real audio duration.
+- **Commit Reference:** Commit `f9c3f93a8df25f63ed4e11f34064644d66b2254c` and subsequent schema enforcement.
+
+### Re-test After Change (Test 1b)
+- **Listener:** `TODO(me)`
+- **Fluency:** `TODO(me)`
+- **Listening Format:** `outputs/radio_cut_v1.mp4` (9-shot re-cut with 2-line $\le 42$ chars subtitles)
+- **Direct Quote:** `TODO(me)`
+- **Did Change Resolve Issue:** `TODO(me)`
+- **Remaining Issues:** `TODO(me)`
 
 ### Test 2 Review
 - **Listener:** `TODO(me: Name / Relationship / Cultural Background)`
@@ -58,11 +66,30 @@ The film guides the viewer through:
 - **What Changed in `storyboard.json`:** `TODO(me: Specific storyboard adjustment)`
 
 ### Subtitle Translation Verification Note
-English subtitles (`subtitle_en`) in `storyboard.json` and `outputs/radio_cut_v1.en.srt` are currently **machine-assisted drafts**. They are explicitly flagged as provisional until verified by a bilingual native speaker (`TODO(me: native-speaker verification of subtitle phrasing)`).
+English subtitles (`subtitles_en`) in `storyboard.json` and `outputs/radio_cut_v1.en.srt` are currently **machine-assisted translations** (Amharic $\rightarrow$ English). They are explicitly flagged as provisional until verified by a bilingual native speaker (`TODO(me: native-speaker verification of subtitle phrasing)`).
 
 ---
 
-## 3. Historical Inspiration vs. Verified History
+## 3. Shot List & Narrative Breakdown
+
+The production is structured into 9 dramatic narrative shots plus 1 concluding campaign card:
+
+| Shot ID | Duration (Planned / Actual) | Narrative Beat & Dramatic Reason |
+| :--- | :--- | :--- |
+| `scene_01` | 8.0s / 6.97s | Historical setting & context: Establishes Derg-era literacy initiative context and sets solemn historical documentary tone. |
+| `scene_02` | 10.0s / 11.77s | Inciting incident: Establishes the father's dual crises (sick child burning with fever, home infested by destructive rats). |
+| `scene_03` | 7.0s / 6.45s | Pharmacy arrival: Father arrives at rural pharmacy seeking two distinct remedies. |
+| `scene_04` | 8.0s / 10.01s | Pharmacist's attempt to label: Pharmacist offers to write names, but father discloses he cannot read or write. |
+| `scene_05` | 10.0s / 12.53s | Left hand vs. Right hand instruction: Critical left/right separation instructions given physically to prevent mixup. |
+| `scene_06` | 7.0s / 4.57s | Journey home: Father rushes along rural path keeping hands rigidly apart. |
+| `scene_07` | 9.0s / 11.61s | The fatal greeting: Father encounters village elders and engages in warm two-handed greeting, inadvertently swapping bottles. |
+| `scene_08` | 10.0s / 11.65s | Tragic climax: Father arrives home and unknowingly administers rat poison to his sick infant. |
+| `scene_09` | 8.0s / 6.77s | Tragic lesson & realization: The child's tragic death demonstrates that basic literacy is a matter of life and death. |
+| `end_card` | 4.0s / 4.00s | Historical campaign card: Concluding slogan "መሠረተ ትምህርት — ማንበብና መጻፍ ለሕይወት" and AI disclosure. |
+
+---
+
+## 4. Historical Inspiration vs. Verified History
 
 > [!IMPORTANT]
 > **Ethical & Historical Delineation:**

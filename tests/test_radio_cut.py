@@ -51,9 +51,9 @@ def mock_narration_dir(tmp_path: Path) -> Path:
 def sample_storyboard(tmp_path: Path) -> Path:
     sb_data = {
         "shots": [
-            {"id": f"scene_{i:02d}", "duration_seconds": 2} for i in range(1, 7)
+            {"id": f"scene_{i:02d}", "duration_s": 2} for i in range(1, 7)
         ],
-        "end_card": {"duration_seconds": 2},
+        "end_card": {"duration_s": 2},
     }
     sb_file = tmp_path / "storyboard.json"
     sb_file.write_text(json.dumps(sb_data), encoding="utf-8")

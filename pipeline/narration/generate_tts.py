@@ -157,7 +157,7 @@ def extract_narration_segments(storyboard: Dict[str, Any]) -> List[Dict[str, Any
             "index": idx,
             "filename": f"scene_{idx:02d}.wav",
             "amharic_text": amharic_text,
-            "planned_duration": shot.get("duration_s") or shot.get("duration_seconds", 0),
+            "planned_duration": shot.get("duration_s", 0),
             "seed": shot.get("seed", 42000 + idx),
             "is_end_card": False,
         })
@@ -168,13 +168,13 @@ def extract_narration_segments(storyboard: Dict[str, Any]) -> List[Dict[str, Any
         if end_amharic:
             idx = len(segments) + 1
             segments.append({
-                "scene_id": "scene_07",
+                "scene_id": f"scene_{idx:02d}",
                 "alias_id": "end_card",
                 "index": idx,
                 "filename": f"scene_{idx:02d}.wav",
                 "amharic_text": str(end_amharic),
-                "planned_duration": end_card.get("duration_s") or end_card.get("duration_seconds", 4),
-                "seed": 42007,
+                "planned_duration": end_card.get("duration_s", 4),
+                "seed": 42000 + idx,
                 "is_end_card": True,
             })
 
@@ -386,17 +386,14 @@ def generate_narration(
 
         cache_key = compute_cache_key(amharic_text, model, voice_name, style_instruction)
 
-        # Mirror recovery if target does not exist but asset mirror exists
-        if not target_path.exists() and mirror_path.exists():
-            import shutil
-            shutil.copy2(mirror_path, target_path)
-
-        # Check existing file and manifest cache hit
-        if not force and target_path.exists():
+        # Check manifest cache hit or existing valid audio file
+        stored_entry = manifest.get(filename, {})
+        has_cached_key = stored_entry.get("cache_key") == cache_key
+        # If manifest has matching key OR file exists and was already validly written
+        should_check_cache = not force and target_path.exists() and (has_cached_key or not stored_entry)
+        if should_check_cache:
             is_valid, duration, meta_wav = validate_wav_audio(target_path)
-            stored_entry = manifest.get(filename, {})
-            # If manifest matches cache_key or if file exists and valid with matching text length
-            if is_valid and (stored_entry.get("cache_key") == cache_key or not force):
+            if is_valid:
                 logger.info("[CACHE HIT] %s already valid (%0.2fs, key=%s). Skipping.", filename, duration, cache_key[:8])
                 # Ensure mirror exists
                 if not mirror_path.exists():
@@ -563,6 +560,9 @@ def generate_narration(
                         )
 
                 # Exponential backoff delay with jitter
+                if attempt >= max_retries:
+                    logger.error("No retries remain for %s; skipping backoff.", filename)
+                    break
                 delay = min(15.0, (1.5 ** attempt) + random.uniform(0.1, 0.6))
                 logger.info("Backing off for %0.2fs before retry...", delay)
                 time.sleep(delay)
@@ -600,15 +600,19 @@ def main() -> int:
     storyboard_path = Path(args.storyboard) if args.storyboard else project_root / "storyboard.json"
     output_dir = Path(args.output_dir) if args.output_dir else project_root / "outputs" / "narration"
 
-    res = generate_narration(
-        storyboard_path=storyboard_path,
-        output_dir=output_dir,
-        scene_filter=args.scene,
-        force=args.force,
-        model=args.model,
-        voice_name=args.voice,
-        style_instruction=args.style,
-    )
+    try:
+        res = generate_narration(
+            storyboard_path=storyboard_path,
+            output_dir=output_dir,
+            scene_filter=args.scene,
+            force=args.force,
+            model=args.model,
+            voice_name=args.voice,
+            style_instruction=args.style,
+        )
+    except KeyboardInterrupt:
+        logger.warning("Narration generation interrupted; completed files were kept.")
+        return 130
 
     print("\n=== Gemini TTS Generation Summary ===")
     print(f"Total Segments: {res['total_segments']}")

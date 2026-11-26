@@ -1,8 +1,8 @@
 """Subtitle Generation Module for 'The Two Medicines'.
 
-Extracts English subtitles from storyboard.json and exports synchronized
-SRT and WebVTT subtitle files using actual audio durations.
-Wraps cues to max 2 lines at approximately 40 characters per line.
+Extracts English subtitle cues from storyboard.json (`subtitles_en`) and exports
+synchronized SRT and WebVTT subtitle files using actual audio durations per shot,
+split proportionally by character count when a shot has multiple cues.
 """
 
 from __future__ import annotations
@@ -38,44 +38,6 @@ class SubtitleCue:
     end_seconds: float
     text: str
     duration_source: str  # "actual_audio" or "planned_storyboard"
-
-
-def wrap_subtitle_text(text: str, max_chars_per_line: int = 40, max_lines: int = 2) -> str:
-    """Wrap subtitle text into at most max_lines lines, each roughly max_chars_per_line chars."""
-    words = text.strip().split()
-    if not words:
-        return ""
-
-    # If already under max chars, keep as single line
-    if len(text.strip()) <= max_chars_per_line:
-        return text.strip()
-
-    # Split into lines
-    lines: List[str] = []
-    current_line: List[str] = []
-    current_len = 0
-
-    for w in words:
-        space = 1 if current_line else 0
-        if current_line and (current_len + space + len(w) > max_chars_per_line):
-            lines.append(" ".join(current_line))
-            current_line = [w]
-            current_len = len(w)
-        else:
-            current_line.append(w)
-            current_len += len(w) + space
-
-    if current_line:
-        lines.append(" ".join(current_line))
-
-    # If more than max_lines, split words evenly into max_lines
-    if len(lines) > max_lines:
-        mid = len(words) // 2
-        line1 = " ".join(words[:mid])
-        line2 = " ".join(words[mid:])
-        return f"{line1}\n{line2}"
-
-    return "\n".join(lines)
 
 
 def get_audio_duration_seconds(audio_path: Path) -> Optional[float]:
@@ -122,12 +84,16 @@ def calculate_subtitle_timings(
 ) -> Tuple[List[SubtitleCue], List[str]]:
     """Calculate non-overlapping cumulative timings for storyboard scenes.
 
+    When a shot contains multiple cues in `subtitles_en`, the shot's duration
+    is distributed proportionally based on character count.
+
     Returns:
         Tuple of (cues_list, timing_notes_list).
     """
     cues: List[SubtitleCue] = []
     timing_notes: List[str] = []
     current_time = 0.0
+    cue_idx = 1
 
     shots = storyboard.get("shots", [])
     if not isinstance(shots, list) or len(shots) == 0:
@@ -135,12 +101,22 @@ def calculate_subtitle_timings(
 
     for idx, shot in enumerate(shots, start=1):
         scene_id = shot.get("id", f"scene_{idx:02d}")
-        planned_duration = float(shot.get("duration_s") or shot.get("duration_seconds", 0.0))
+        planned_duration = float(shot.get("duration_s", 0.0))
 
-        # Prefer subtitle_en, fall back to subtitle
-        raw_text = (shot.get("subtitle_en") or shot.get("subtitle") or "").strip()
-        wrapped_text = wrap_subtitle_text(raw_text, max_chars_per_line=40, max_lines=2)
+        # Extract cue list from subtitles_en
+        raw_cues = shot.get("subtitles_en", [])
+        if isinstance(raw_cues, str):
+            cues_for_shot = [raw_cues]
+        elif isinstance(raw_cues, list):
+            cues_for_shot = [str(c).strip() for c in raw_cues if str(c).strip()]
+        else:
+            cues_for_shot = []
 
+        if not cues_for_shot:
+            logger.warning("Shot %s has empty 'subtitles_en' list.", scene_id)
+            cues_for_shot = [""]
+
+        # Determine actual audio duration
         actual_duration: Optional[float] = None
         duration_source = "planned_storyboard"
 
@@ -162,63 +138,106 @@ def calculate_subtitle_timings(
             delta = actual_duration - planned_duration
             note = (
                 f"Scene {scene_id}: planned={planned_duration:.2f}s, "
-                f"actual={actual_duration:.2f}s (delta={delta:+.2f}s)"
+                f"actual={actual_duration:.2f}s (delta={delta:+.2f}s, cues={len(cues_for_shot)})"
             )
             timing_notes.append(note)
             logger.info("[TIMING] %s", note)
         else:
             timing_notes.append(f"Scene {scene_id}: using planned={planned_duration:.2f}s (no audio)")
 
-        start_time = current_time
-        end_time = current_time + duration_used
-        if duration_source == "actual_audio":
-            current_time = end_time + pause_between_seconds
-        else:
-            current_time = end_time
+        # Distribute duration_used proportionally across cues by non-whitespace character length
+        char_counts = [max(1, len(re_sub(c))) for c in cues_for_shot]
+        total_chars = sum(char_counts)
 
-        cues.append(
-            SubtitleCue(
-                index=idx,
-                scene_id=scene_id,
-                start_seconds=start_time,
-                end_seconds=end_time,
-                text=wrapped_text,
-                duration_source=duration_source,
+        shot_start = current_time
+        shot_accum = 0.0
+
+        for i, cue_text in enumerate(cues_for_shot):
+            prop = char_counts[i] / float(total_chars)
+            cue_dur = round(duration_used * prop, 3)
+            # Ensure last cue cleanly absorbs any rounding discrepancy
+            if i == len(cues_for_shot) - 1:
+                cue_dur = round(duration_used - shot_accum, 3)
+
+            start_t = round(shot_start + shot_accum, 3)
+            end_t = round(start_t + cue_dur, 3)
+            shot_accum += cue_dur
+
+            cues.append(
+                SubtitleCue(
+                    index=cue_idx,
+                    scene_id=scene_id,
+                    start_seconds=start_t,
+                    end_seconds=end_t,
+                    text=cue_text,
+                    duration_source=duration_source,
+                )
             )
-        )
+            cue_idx += 1
 
+        if duration_source == "actual_audio":
+            current_time = shot_start + duration_used + pause_between_seconds
+        else:
+            current_time = shot_start + duration_used
+
+    # Handle end_card if present
     end_card = storyboard.get("end_card")
     if include_end_card and isinstance(end_card, dict):
-        raw_end = (end_card.get("subtitle_en") or end_card.get("text_english") or "").strip()
-        wrapped_end = wrap_subtitle_text(raw_end, max_chars_per_line=40, max_lines=2)
-        if wrapped_end:
-            end_duration = float(end_card.get("duration_s") or end_card.get("duration_seconds", 4.0))
+        raw_end_cues = end_card.get("subtitles_en")
+        if not raw_end_cues:
+            end_text = (end_card.get("text_english") or "").strip()
+            raw_end_cues = [end_text] if end_text else []
+
+        if raw_end_cues:
+            end_duration = float(end_card.get("duration_s", 4.0))
             end_audio: Optional[float] = None
             if not use_planned_only and audio_dir:
+                end_scene_num = len(shots) + 1
                 for cand in [
                     audio_dir / "end_card.wav",
-                    audio_dir / f"scene_{len(shots) + 1:02d}.wav",
+                    audio_dir / f"scene_{end_scene_num:02d}.wav",
                 ]:
                     dur = get_audio_duration_seconds(cand)
                     if dur is not None and dur > 0:
                         end_audio = dur
                         break
             dur_used = end_audio if end_audio is not None else end_duration
-            start_time = current_time
-            end_time = current_time + dur_used
-            cues.append(
-                SubtitleCue(
-                    index=len(cues) + 1,
-                    scene_id="end_card",
-                    start_seconds=start_time,
-                    end_seconds=end_time,
-                    text=wrapped_end,
-                    duration_source="actual_audio" if end_audio else "planned_storyboard",
+
+            char_counts = [max(1, len(re_sub(c))) for c in raw_end_cues]
+            total_chars = sum(char_counts)
+            shot_start = current_time
+            shot_accum = 0.0
+
+            for i, cue_text in enumerate(raw_end_cues):
+                prop = char_counts[i] / float(total_chars)
+                cue_dur = round(dur_used * prop, 3)
+                if i == len(raw_end_cues) - 1:
+                    cue_dur = round(dur_used - shot_accum, 3)
+
+                start_t = round(shot_start + shot_accum, 3)
+                end_t = round(start_t + cue_dur, 3)
+                shot_accum += cue_dur
+
+                cues.append(
+                    SubtitleCue(
+                        index=cue_idx,
+                        scene_id="end_card",
+                        start_seconds=start_t,
+                        end_seconds=end_t,
+                        text=cue_text,
+                        duration_source="actual_audio" if end_audio else "planned_storyboard",
+                    )
                 )
-            )
+                cue_idx += 1
+
             timing_notes.append(f"End card: duration={dur_used:.2f}s")
 
     return cues, timing_notes
+
+
+def re_sub(text: str) -> str:
+    """Return text stripped of newlines and extra whitespace for character counting."""
+    return "".join(text.split())
 
 
 def export_srt(cues: List[SubtitleCue]) -> str:
@@ -270,11 +289,12 @@ def export_subtitles(
     use_planned_only: bool = False,
     runs_log_path: Optional[Path | str] = None,
     log_to_runs: bool = True,
+    validate: bool = True,
 ) -> Dict[str, Any]:
     """Execute complete subtitle export pipeline and return paths and metadata."""
     t0 = datetime.now(timezone.utc)
     storyboard_file = Path(storyboard_path)
-    if storyboard_file.resolve() == (PROJECT_ROOT / "storyboard.json").resolve():
+    if validate and storyboard_file.resolve() == (PROJECT_ROOT / "storyboard.json").resolve():
         validate_or_exit(storyboard_file)
 
     project_root = storyboard_file.parent
@@ -363,6 +383,7 @@ def generate_subtitles(
         audio_dir=audio_dir,
         use_planned_only=use_planned_only,
         runs_log_path=runs_log_path,
+        validate=False,
     )
     return res["srt_path"], res["vtt_path"]
 

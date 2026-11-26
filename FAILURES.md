@@ -11,15 +11,35 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 
 | Failure ID | Stage | Severity | Symptom | Root Cause | Status | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **FAIL-001 (Entry A)** | Narration (TTS) | High | Wrong model name `gemini-2.5-flash-tts` returned HTTP 404/400 | Model endpoint does not exist on API | Resolved | `runs.jsonl` lines 12–18 |
-| **FAIL-002 (Entry B)** | Narration (TTS) | High | HTTP 429 Quota Exhausted on ~408 input tokens | Free-tier requests-per-minute quota hit | Resolved | `runs.jsonl` line 25 |
-| **FAIL-003 (Entry C)** | Assembly | Medium | FFmpeg binary missing on system PATH | WinGet installed binary not symlinked to PATH | Resolved | `runs.jsonl` line 29 / radio_cut logs |
+| **FAIL-001** | Narration (TTS) | High | Wrong model name `gemini-2.5-flash-tts` returned HTTP 404/400 | Model endpoint does not exist on API | Resolved | `runs.jsonl` lines 12–18 |
+| **FAIL-002** | Narration (TTS) | High | HTTP 429 Quota Exhausted on daily free-tier limit | Free-tier requests-per-day quota (limit: 10) hit | Mitigated | `runs.jsonl`, `FAILURES.md` |
+| **FAIL-003** | Assembly | Medium | FFmpeg binary missing on system PATH | WinGet installed binary not symlinked to PATH | Resolved | `runs.jsonl`, radio_cut logs |
+| **FAIL-004** | Narration (TTS) | Medium | `KeyboardInterrupt` while waiting in retry backoff | User interrupted retry sleep after earlier failure | Resolved | User-provided traceback |
+| **FAIL-005** | Subtitles / UI | Medium | Viewer 1 reported English subtitles were too long (3-4 lines covering frame) | Single monolithic text string per shot with no line-length constraint | Resolved | `DESIGN.md`, `schema/storyboard.schema.json`, commit `f9c3f93a8df25f63ed4e11f34064644d66b2254c` |
 
 ---
 
 ## Detailed Failure Incidents
 
-### FAIL-001 (Entry A): Wrong TTS Model Name Identifier
+### FAIL-005: Subtitles Unreadable & Obscuring Frame (3–4 Lines Covering Video Canvas)
+
+- **Symptom:** During initial review of `outputs/radio_cut_v1.mp4`, Viewer 1 reported that the burned-in English subtitles occupied 3–4 lines of text across the bottom half of the screen, obscuring visual space and creating overwhelming reading cognitive load.
+- **Exact Viewer Feedback:**
+  > *"English subtitles were too long, 3-4 lines covering the frame."*
+- **Cause:** In the original storyboard specification, each scene contained a single unconstrained `subtitle_en` string. For complex narrative shots (such as scene 05 and scene 06), these strings were 120–150 characters long. When rendered by FFmpeg's subtitle filter, standard automatic wrapping stacked the text into 3 to 4 dense rows.
+- **What I Tried:** Considered decreasing font size in FFmpeg ASS styling; however, shrinking the font severely impaired legibility on vertical mobile screens (9:16).
+- **Resolution:**
+  1. Refined the storyboard structure by splitting overloaded scenes into 9 distinct shots with focused narrative actions.
+  2. Changed the storyboard contract from a single `subtitle_en` string to a list of discrete subtitle cues (`subtitles_en: string[]`).
+  3. Added strict schema validation requiring every cue to match `^[^\n]{1,42}(\n[^\n]{1,42})?$`, guaranteeing at most 2 lines per cue and at most 42 characters per line.
+  4. Updated `pipeline/script/export_subtitles.py` to proportionally distribute each cue's display time by character length against actual audio duration, guaranteeing no overlaps, minimum 1.0s duration per cue, and reading speeds under 17 characters per second.
+  5. Positioned burned-in subtitles with a ~18% bottom margin (`MarginV=190`) and solid translucent box to preserve mobile vertical safe areas.
+- **Evidence:** `DESIGN.md` Section 2, `schema/storyboard.schema.json` regex rule, `outputs/radio_cut_v1.en.srt` (all 16 cues verified $\le 42$ chars/line, $\le 2$ lines).
+- **Lessons:** Never allow raw sentence strings to flow directly into video subtitle renderers without schema-level line length, line count, and character-per-second constraints.
+
+---
+
+### FAIL-001: Wrong TTS Model Name Identifier
 
 - **Symptom:** Running `pipeline/narration/generate_tts.py` failed across all scene generation requests with immediate HTTP errors.
 - **Exact Error Text:**
@@ -40,49 +60,53 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 
 ---
 
-### FAIL-002 (Entry B): Free-Tier TTS Rate Limit & Quota Exhaustion (429)
+### FAIL-002: Free-Tier TTS Rate Limit & Quota Exhaustion (429)
 
-- **Symptom:** During narration generation for scene segments, the Gemini API blocked subsequent requests with a 429 error, halting pipeline generation even though total prompt length was only ~408 input tokens across all 7 scenes.
+- **Symptom:** During narration generation, the Gemini API blocked requests with a 429 RESOURCE_EXHAUSTED error when reaching 10 requests per day on the free tier.
 - **Exact Error Text:**
   ```text
-  Gemini TTS API returned status 429: {
+  RESOURCE_EXHAUSTED (status 429): {
     "error": {
       "code": 429,
-      "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_requests",
-      "status": "RESOURCE_EXHAUSTED"
+      "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-2.5-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 6h55m10.959961276s.",
+      "status": "RESOURCE_EXHAUSTED",
+      "details": [
+        {
+          "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+          "violations": [
+            {
+              "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+              "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+              "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+              "quotaDimensions": {
+                "model": "gemini-2.5-flash-tts",
+                "location": "global"
+              },
+              "quotaValue": "10"
+            }
+          ]
+        }
+      ]
     }
   }
   ```
-- **Cause (Known or Suspected):** The free-tier developer tier enforces a strict Requests-Per-Minute (RPM) and requests-per-day quota for `generateContent` with audio synthesis (`generativelanguage.googleapis.com/generate_content_requests`), regardless of small token volume (~408 tokens). Rapid sequential requests triggered the rate limiter.
-- **What I Tried:** Implemented exponential backoff retry with jitter; however, single-key free tier remained rate-limited until quota window reset.
-- **Resolution:** Utilized a second API key from a separate project (`GEMINI_API_KEY_2`) and added automated multi-key rotation and SHA-256 caching to `pipeline/narration/generate_tts.py`.
-- **Honest Trade-off Analysis:** 
-  1. Using separate developer projects creates distinct quota buckets, enabling pipeline completion without paid billing upgrades.
-  2. *However*, this is an engineering workaround. Google free-tier data terms (which may include human review of prompts) still apply across free projects.
-  3. API keys must never be committed to git (strictly enforced in `.gitignore`).
-  4. Provider terms regarding project proliferation should be reviewed prior to production scaling.
-- **Mitigations Implemented:**
-  - Deterministic caching by content hash: `hash(text + model + voice + style_instruction)` stored in `.cache_manifest.json`.
-  - Granular single-shot generation: only failed or modified shots make API calls.
-  - Multi-key rotation pool (`GEMINI_API_KEY`, `GEMINI_API_KEY_2`, ...) triggered immediately on HTTP 429.
-  - Exponential backoff with random jitter (1.5s–15s).
-- **Evidence:** `runs.jsonl` line 25 (`status=failed`, code 429, metric `generate_content_requests`).
-- **Lessons:** Generative media pipelines on free-tier APIs must decouple generation into shot-by-shot cached units with key rotation and exponential backoff rather than running un-cached batch jobs.
+- **Cause:** Free-tier Google AI Studio projects enforce a strict cap of 10 `generate_content_free_tier_requests` per day per model.
+- **Resolution:**
+  1. Added automated multi-key rotation supporting `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, etc.
+  2. Implemented strict SHA-256 caching manifest so that generated audio files are never refetched once on disk.
+  3. Pre-generated audio files are preserved in `assets/audio/narration/` and mirrored to `outputs/narration/` on clean clones, ensuring clean builds succeed even when the daily free-tier quota is active.
+- **Evidence:** `runs.jsonl`, `assets/audio/narration/` audio archive.
+- **Lessons:** Generative media pipelines on free-tier APIs must decouple generation into shot-by-shot cached units with key rotation and fallback asset recovery rather than running un-cached batch jobs.
 
 ---
 
-### FAIL-003 (Entry C): Missing FFmpeg on System PATH & Graceful Fallback
+### FAIL-003: Missing FFmpeg on System PATH & Graceful Fallback
 
 - **Symptom:** Running the radio cut assembly failed to encode the final MP4 container when FFmpeg was not on the standard system `PATH`.
 - **Exact Error Text:**
   ```text
   [WARNING] [FFMPEG NOT FOUND] FFmpeg is not detected on PATH or system. Master mixed audio is available at: C:\project\trp2\week0-1\AI-Content Generation\outputs\radio_cut_v1_audio.wav. To complete video render to C:\project\trp2\week0-1\AI-Content Generation\outputs\radio_cut_v1.mp4, please install FFmpeg and rerun.
   ```
-- **Cause (Known or Suspected):** The Gyan.FFmpeg package installed via Windows WinGet placed the executable inside `LOCALAPPDATA/Microsoft/WinGet/Packages/...` without appending the `bin` directory to the user's active PowerShell session `PATH`.
-- **What I Tried:** Attempted direct execution of `ffmpeg`, resulting in `CommandNotFoundException`.
-- **Resolution:**
-  1. Architected `pipeline/assemble_radio.py` with a pure-Python audio mixing and ducking engine (using Python standard library `wave` and `struct`) with zero binary dependencies.
-  2. The pipeline guarantees master mixed audio `outputs/radio_cut_v1_audio.wav` and subtitles `outputs/radio_cut_v1.en.srt` are always written, logging status `ok_fallback_wav`.
-  3. Added smart path discovery in `find_ffmpeg()` to locate WinGet packages and user-defined `FFMPEG_PATH`. When detected, the pipeline automatically completes full H.264/AAC video encoding with status `ok_mp4`.
-- **Evidence:** `runs.jsonl` line 29 / assembly logs recording `radio_cut_v1_audio.wav` generation prior to FFmpeg PATH resolution.
-- **Lessons:** Media pipelines must never make binary tools a hard blocker for core audio/text assets; graceful degradation allows headless CI/CD and minimal test environments to validate audio and subtitles without installing heavy binaries.
+- **Cause:** WinGet package installer placed FFmpeg binaries in a local package directory without updating active shell sessions.
+- **Resolution:** Pure-Python fallback in `pipeline/assemble_radio.py` ensures master WAV audio and SRT subtitles are always output without errors, while auto-detecting WinGet package paths.
+- **Evidence:** `runs.jsonl` status `ok_fallback_wav` and `ok_mp4`.

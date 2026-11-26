@@ -35,21 +35,22 @@ def sample_storyboard(tmp_path: Path) -> Path:
         "shots": [
             {
                 "id": "scene_01",
-                "duration_seconds": 8,
+                "duration_s": 8,
                 "narration": "ይህ የአማርኛ ንባብ ነው።",
-                "subtitle": "This is the first English subtitle.",
+                "subtitles_en": ["This is the first English subtitle."],
             },
             {
                 "id": "scene_02",
-                "duration_seconds": 10,
+                "duration_s": 10,
                 "narration": "ሁለተኛው የአማርኛ ንባብ።",
-                "subtitle": "This is the second English subtitle.",
+                "subtitles_en": ["This is the second English subtitle."],
             },
         ],
         "end_card": {
-            "duration_seconds": 4,
+            "duration_s": 4,
             "text_amharic": "መሠረተ ትምህርት — ማንበብና መጻፍ ለሕይወት።",
             "text_english": "Meserete Timihirt — Reading and writing for life.",
+            "subtitles_en": ["Meserete Timihirt — Reading and writing\nfor life."],
         },
     }
     sb_path = tmp_path / "storyboard.json"
@@ -139,8 +140,8 @@ def test_handles_missing_subtitle_or_invalid_duration(tmp_path: Path):
     """Verify handling when subtitle text is blank or duration is 0."""
     sb_data = {
         "shots": [
-            {"id": "scene_01", "duration_seconds": 0, "narration": "...", "subtitle": ""},
-            {"id": "scene_02", "duration_seconds": 5, "narration": "...", "subtitle": "Valid."},
+            {"id": "scene_01", "duration_s": 0, "narration": "...", "subtitles_en": [""]},
+            {"id": "scene_02", "duration_s": 5, "narration": "...", "subtitles_en": ["Valid."]},
         ]
     }
     cues, _ = calculate_subtitle_timings(sb_data, use_planned_only=True)

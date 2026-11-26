@@ -1,34 +1,75 @@
 1
-00:00:00,000 --> 00:00:06,531
-This story is inspired by an adult literacy
-awareness promotion from the Derg era in Ethiopia.
+00:00:00,000 --> 00:00:06,971
+This story is inspired by a Derg-era
+adult literacy promotion in Ethiopia.
 
 2
-00:00:06,931 --> 00:00:15,102
-One day, rats began troubling a father's home, and his child
-fell sick. Determined to solve both problems, he went to the pharmacy.
+00:00:07,371 --> 00:00:13,742
+One day, rats began troubling
+a father's home, and his child fell sick.
 
 3
-00:00:15,502 --> 00:00:27,633
-At the pharmacy, he bought one medicine for the rats and another for his child. The pharmacist
-offered to label them so he wouldn't mix them up, but he could neither read nor write.
+00:00:13,742 --> 00:00:19,142
+Determined to solve both problems,
+he went to the pharmacy.
 
 4
-00:00:28,033 --> 00:00:37,844
-So, the pharmacist placed the rat medicine in his left hand and the child's
-medicine in his right. Confident he would remember, the father began his journey home.
+00:00:19,542 --> 00:00:25,993
+At the pharmacy, he bought one medicine
+for the rats and another for his child.
 
 5
-00:00:38,244 --> 00:00:51,095
-Along the way, he met villagers he knew. As they greeted each other
-and shook hands, the medicines accidentally switched hands. Suspecting nothing, he continued his journey.
+00:00:26,393 --> 00:00:32,786
+The pharmacist offered to label them
+so he wouldn't mix them up,
 
 6
-00:00:51,495 --> 00:01:04,706
-When he arrived home, he gave his child the medicine he believed was theirs. But it was the rat
-medicine, and the child passed away. This tragic story reminds us how vital reading and writing are in life.
+00:00:32,786 --> 00:00:36,404
+but he could neither read nor write.
 
 7
-00:01:05,106 --> 00:01:08,597
-Meserete Timihirt — Reading and writing
-for life.
+00:00:36,804 --> 00:00:41,352
+So, the pharmacist placed the rat
+medicine in his left hand
+
+8
+00:00:41,352 --> 00:00:44,322
+and the child's medicine in his right.
+
+9
+00:00:44,322 --> 00:00:49,335
+Confident he would remember,
+the father began his journey home.
+
+10
+00:00:49,735 --> 00:00:54,306
+Along the way, he met villagers he knew.
+
+11
+00:00:54,706 --> 00:01:01,764
+As they greeted each other and shook
+hands, the medicines switched hands.
+
+12
+00:01:01,764 --> 00:01:06,317
+Suspecting nothing,
+he continued his journey.
+
+13
+00:01:06,717 --> 00:01:13,513
+When he arrived home, he gave his child
+the medicine he believed was theirs.
+
+14
+00:01:13,513 --> 00:01:18,368
+But it was the rat medicine,
+and the child passed away.
+
+15
+00:01:18,768 --> 00:01:25,539
+This tragic story reminds us how vital
+reading and writing are in life.
+
+16
+00:01:25,939 --> 00:01:30,870
+Meserete Timihirt — Reading and writing for life.

@@ -20,6 +20,7 @@ from pipeline.narration.generate_tts import (
     extract_narration_segments,
     generate_narration,
     get_api_key,
+    main,
     validate_wav_audio,
 )
 
@@ -41,15 +42,15 @@ def create_dummy_wav_bytes(duration_seconds: float = 1.0, sample_rate: int = 240
 def sample_storyboard(tmp_path: Path) -> Path:
     sb_data = {
         "shots": [
-            {"id": "scene_01", "narration": "ይህ ታሪክ የመጀመሪያው ነው።", "duration_seconds": 5},
-            {"id": "scene_02", "narration": "ይህ ሁለተኛው ትዕይንት ነው።", "duration_seconds": 6},
-            {"id": "scene_03", "narration": "ሦስተኛው ትዕይንት ነው።", "duration_seconds": 7},
-            {"id": "scene_04", "narration": "አራተኛው ክፍል ነው።", "duration_seconds": 8},
-            {"id": "scene_05", "narration": "አምስተኛው ክፍል ነው።", "duration_seconds": 9},
-            {"id": "scene_06", "narration": "ስድስተኛው ክፍል ነው።", "duration_seconds": 10},
+            {"id": "scene_01", "narration": "ይህ ታሪክ የመጀመሪያው ነው።", "duration_s": 5},
+            {"id": "scene_02", "narration": "ይህ ሁለተኛው ትዕይንት ነው።", "duration_s": 6},
+            {"id": "scene_03", "narration": "ሦስተኛው ትዕይንት ነው።", "duration_s": 7},
+            {"id": "scene_04", "narration": "አራተኛው ክፍል ነው።", "duration_s": 8},
+            {"id": "scene_05", "narration": "አምስተኛው ክፍል ነው።", "duration_s": 9},
+            {"id": "scene_06", "narration": "ስድስተኛው ክፍል ነው።", "duration_s": 10},
         ],
         "end_card": {
-            "duration_seconds": 4,
+            "duration_s": 4,
             "text_amharic": "መሠረተ ትምህርት ለሁሉም።",
         },
     }
@@ -192,6 +193,36 @@ def test_api_failure_and_timeout_handling(tmp_path: Path, sample_storyboard: Pat
         content = runs_log.read_text(encoding="utf-8")
         assert "failed" in content
         assert "mocked_secret_key" not in content
+
+
+def test_does_not_back_off_after_final_attempt(
+    tmp_path: Path, sample_storyboard: Path
+):
+    with patch(
+        "pipeline.narration.generate_tts.call_gemini_tts_api",
+        side_effect=TimeoutError("Request timed out after 30s"),
+    ), patch("pipeline.narration.generate_tts.time.sleep") as mock_sleep:
+        results = generate_narration(
+            storyboard_path=sample_storyboard,
+            output_dir=tmp_path / "narration",
+            scene_filter="scene_01",
+            api_key="mocked_fake_key",
+            max_retries=1,
+        )
+
+    assert len(results["failed"]) == 1
+    mock_sleep.assert_not_called()
+
+
+def test_main_handles_user_interrupt(monkeypatch, caplog):
+    monkeypatch.setattr("sys.argv", ["generate_tts.py"])
+    with patch(
+        "pipeline.narration.generate_tts.generate_narration",
+        side_effect=KeyboardInterrupt,
+    ):
+        assert main() == 130
+
+    assert "interrupted" in caplog.text.lower()
 
 
 def test_audio_validation_on_corrupt_file(tmp_path: Path):
