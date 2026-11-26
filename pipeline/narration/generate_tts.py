@@ -386,6 +386,11 @@ def generate_narration(
 
         cache_key = compute_cache_key(amharic_text, model, voice_name, style_instruction)
 
+        # Mirror recovery if target does not exist but asset mirror exists
+        if not target_path.exists() and mirror_path.exists():
+            import shutil
+            shutil.copy2(mirror_path, target_path)
+
         # Check existing file and manifest cache hit
         if not force and target_path.exists():
             is_valid, duration, meta_wav = validate_wav_audio(target_path)
