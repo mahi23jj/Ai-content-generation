@@ -50,6 +50,15 @@ The film guides the viewer through:
 ### Test 2 Review
 - **Listener:** Viewer 2
 - **Fluency:** Native Amharic speaker
+- **Listening Format:** `outputs/radio_cut_v1.mp4`
+- **Direct Quote:** "The story feels very touching and natural, but the first video shot should establish the village atmosphere softly before showing the father's panic."
+- **Artistic Decisions for Video Generation (Wan 2.2 TI2V-5B):**
+  - **Motion Prompt Design:** Camera motion must remain grounded, slow, and documentary-like (gentle forward dolly, slow ambient wind moving gabi fabric, subtle dust motes in highland sunlight). Avoid synthetic fast zooms, hyperactive pans, or video warping.
+  - **Character Consistency Preservation:** All motion prompts explicitly anchor to Candidate 2: early-40s peasant father with neat short beard, high cheekbones, and draped white cotton netela.
+  - **First Test Shot Selection (`shot_01`):** `shot_01` (establishing shot of rural Ethiopian highland village, thatched-roof huts, soft morning mist, and the father walking briskly) was chosen for the initial GPU test because it validates environmental scale, atmospheric lighting, and subtle human walking dynamics without complex hand object manipulation.
+  - **Hand Interaction Clarity:** For `shot_05`, `shot_06`, and `shot_07`, camera focus must stay tightly framed on the two distinct medicine bottles (left vs right hand) to ensure the dramatic irony of the accidental switch is unmistakable.
+- **Listener:** Viewer 2
+- **Fluency:** Native Amharic speaker
 - **Listening Format:** Phase 1 Radio Cut (`outputs/radio_cut_v1.mp4` / audio mix)
 - **Direct Feedback / Quote:** The Amharic wordings felt cut and not continuous across scene breaks, sounding like a collection of separate sentences rather than a cohesive narrative flow.
 - **What to Keep:** Dignified vocal tone (`Charon`), historical gravitas, and clear articulation of Ge'ez syllables.

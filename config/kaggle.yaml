@@ -1,0 +1,20 @@
+# Kaggle API & Workflow Configuration for Phase 2 Wan 2.2 Video Generation
+
+kaggle:
+  username: "mahletsolomon67"
+  dataset_slug: "the-two-medicines-keyframes"
+  dataset_title: "The Two Medicines Keyframes"
+  kernel_slug: "testing"
+  kernel_title: "The Two Medicines - Wan 2.2 Video Generation"
+  accelerator: "nvidia-tesla-t4-2"
+  enable_gpu: true
+  enable_internet: true
+  timeout_seconds: 7200
+
+paths:
+  bundle_dir: "outputs/kaggle_bundle"
+  bundle_zip: "outputs/kaggle_keyframes_bundle.zip"
+  download_dir: "outputs/kaggle_video_outputs"
+  local_video_dir: "assets/video"
+  notebook_path: "notebooks/wan_video_generation.ipynb"
+  kernel_metadata_path: "notebooks/kernel-metadata.json"

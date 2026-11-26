@@ -5,6 +5,8 @@
 *.pem
 *.key
 *.token
+kaggle.json
+.kaggle/
 
 # Python & bytecode
 __pycache__/

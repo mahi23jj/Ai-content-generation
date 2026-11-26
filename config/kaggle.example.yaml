@@ -1,0 +1,31 @@
+# Kaggle API & Workflow Configuration for Phase 2 Wan 2.2 Video Generation
+# Copy this file to config/kaggle.yaml to customize your Kaggle username and settings.
+
+kaggle:
+  # Your Kaggle username (found on your Kaggle profile URL: kaggle.com/<username>)
+  username: "your_kaggle_username"
+
+  # Dataset settings for uploading storyboard keyframes and manifest
+  dataset_slug: "the-two-medicines-keyframes"
+  dataset_title: "The Two Medicines Keyframes"
+
+  # Notebook / Kernel settings for Wan 2.2 image-to-video generation
+  kernel_slug: "the-two-medicines-wan22"
+  kernel_title: "The Two Medicines - Wan 2.2 Video Generation"
+
+  # Accelerator configuration on Kaggle:
+  # - nvidia-tesla-t4-2: Dual T4 GPUs (default recommended)
+  # - nvidia-tesla-p100: Single P100 GPU (16 GB)
+  accelerator: "nvidia-tesla-t4-2"
+  enable_gpu: true
+  enable_internet: true
+  timeout_seconds: 7200
+
+# Path conventions
+paths:
+  bundle_dir: "outputs/kaggle_bundle"
+  bundle_zip: "outputs/kaggle_keyframes_bundle.zip"
+  download_dir: "outputs/kaggle_video_outputs"
+  local_video_dir: "assets/video"
+  notebook_path: "notebooks/wan_video_generation.ipynb"
+  kernel_metadata_path: "notebooks/kernel-metadata.json"

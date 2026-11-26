@@ -118,18 +118,46 @@ This generates `outputs/kaggle_keyframes_bundle.zip` (~4.2 MB) containing all 9 
    - **Section E & F:** Run generation (start with `RUN_MODE = 'single'` for `shot_01`, then switch to `'all'`)
    - **Section G:** Package and export `the_two_medicines_videos.zip`
 
-### Step 4: Import Downloaded Videos to Local Project
-1. Download `the_two_medicines_videos.zip` from Kaggle's `/kaggle/working/outputs/` directory.
-2. Place it in `outputs/the_two_medicines_videos.zip`.
-3. Import and validate all clips locally:
+### Step 4: End-to-End Kaggle Video Generation Workflow
+The repository provides a complete orchestrator CLI (`pipeline.video.kaggle_workflow`) to manage Kaggle dataset packaging, notebook submission, GPU monitoring, and local ingestion:
+
+1. **Validate setup & credentials (zero quota consumed)**:
    ```bash
-   python pipeline/video_import.py outputs/the_two_medicines_videos.zip
+   python -m pipeline.video.kaggle_workflow validate
    ```
-   Or import a single shot replacement:
+2. **Prepare keyframe bundle & shot manifest**:
    ```bash
-   python pipeline/video_import.py path/to/shot_01.mp4 --shot shot_01
+   python -m pipeline.video.kaggle_workflow prepare
    ```
-4. Validated videos and companion metadata are automatically stored under `assets/video/<scene_id>/<shot_id>.mp4` with full audit logs in `runs.jsonl`.
+3. **Upload private dataset to Kaggle**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow upload --new
+   ```
+4. **Push notebook code to Kaggle**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow push-notebook
+   ```
+5. **Submit GPU generation run (Explicit GPU execution)**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow run --shot-id shot_01 --mode single
+   ```
+6. **Check execution status**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow status
+   ```
+7. **Download generated videos, metadata, and telemetry**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow download
+   ```
+8. **Import and validate videos locally**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow import-outputs
+   ```
+9. **View generation & GPU telemetry report**:
+   ```bash
+   python -m pipeline.video.kaggle_workflow report
+   ```
+For comprehensive setup instructions and GPU telemetry details, see [KAGGLE_SETUP.md](file:///c:/project/trp2/week0-1/AI-Content%20Generation/KAGGLE_SETUP.md) and [GPU_USAGE.md](file:///c:/project/trp2/week0-1/AI-Content%20Generation/GPU_USAGE.md).
 
 
 ### Generate Candidates (Manual Terminal Command)
