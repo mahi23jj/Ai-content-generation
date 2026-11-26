@@ -1,6 +1,6 @@
 # Makefile for The Two Medicines (ሁለቱ መድኃኒቶች) Phase 1 AI Film Pipeline
 
-.PHONY: all validate narration subtitles radio_cut test clean
+.PHONY: all validate narration subtitles radio_cut keyframes_dry test clean
 
 # Default target executes the full Phase 1 pipeline sequentially
 all: validate narration subtitles radio_cut test
@@ -8,6 +8,10 @@ all: validate narration subtitles radio_cut test
 # Validate storyboard against schema
 validate:
 	python pipeline/validate.py
+
+# Keyframe dry-run (builds prompts & cache keys without calling Cloudflare API)
+keyframes_dry: validate
+	python pipeline/keyframes.py --dry-run
 
 # Generate Amharic TTS narration files using Gemini API
 narration: validate

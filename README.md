@@ -49,7 +49,45 @@ make test        # Runs automated pytest verification suite
 
 ---
 
-## 3. Prerequisites and FFmpeg Fallback
+## 4. Keyframe Generation Infrastructure (Phase 1 Infrastructure)
+
+The keyframe generation infrastructure interfaces with Cloudflare Workers AI using **FLUX.2 klein 4B** (`@cf/black-forest-labs/flux-2-klein-4b`).
+
+### Required Cloudflare Environment Variables
+Add your Cloudflare credentials to your `.env` file:
+```bash
+CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
+CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
+```
+
+### Prompt Construction Contract
+Prompts are built deterministically in strict order:
+$$\text{final\_prompt} = \text{style\_block} + \text{character\_description} + \text{image\_prompt}$$
+- Characters visible in each shot are dynamically resolved from `storyboard.json` without redundancy.
+- Automatic negative constraint (`No text, no watermarks, no subtitles, no captions, no logos...`) is appended to prevent in-image text.
+- Center-weighted vertical safe area instructions ensure compatibility with both 16:9 widescreen and 9:16 mobile cropping.
+
+### Keyframe CLI Commands
+- **Run Dry-Run (inspect prompts and SHA-256 cache keys without API calls):**
+  ```bash
+  python pipeline/keyframes.py --dry-run
+  ```
+- **Generate Single Shot (requires configured credentials):**
+  ```bash
+  python pipeline/keyframes.py --shot scene_01
+  ```
+- **Force Regenerate Single Shot (bypasses cache):**
+  ```bash
+  python pipeline/keyframes.py --shot scene_01 --force
+  ```
+- **Run Automated Keyframe Tests:**
+  ```bash
+  python -m pytest tests/test_keyframes.py
+  ```
+
+---
+
+## 5. Prerequisites and FFmpeg Fallback
 
 ### System Requirements
 - Python 3.10+ (tested on Python 3.14)

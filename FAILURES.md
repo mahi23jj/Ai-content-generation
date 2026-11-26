@@ -17,6 +17,23 @@ This log records bugs, generation failures, rate limits, schema errors, and envi
 | **FAIL-004** | Narration (TTS) | Medium | `KeyboardInterrupt` while waiting in retry backoff | User interrupted retry sleep after earlier failure | Resolved | User-provided traceback |
 | **FAIL-005** | Subtitles / UI | Medium | Viewer 1 reported English subtitles were too long (3-4 lines covering frame) | Single monolithic text string per shot with no line-length constraint | Resolved | `DESIGN.md`, `schema/storyboard.schema.json`, commit `f9c3f93a8df25f63ed4e11f34064644d66b2254c` |
 | **FAIL-006** | Narration / Script | Low | Viewer 2 reported Amharic narration sounded discontinuous and cut between scenes | Separate standalone sentences without narrative conjunctions | Resolved | `storyboard.json`, `DESIGN.md` |
+| **FAIL-007** | Keyframe Infra | High | `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` missing in test environment | Unconfigured environment variables in test/CI | Mitigated | `pipeline/image_generation/cloudflare_client.py`, `tests/test_keyframes.py` |
+| **FAIL-008** | Keyframe Infra | Medium | Cloudflare Workers AI HTTP 429 quota exhaustion or rate limit | Free/trial tier limits on Workers AI inference | Mitigated | `pipeline/image_generation/cloudflare_client.py` CloudflareQuotaError |
+
+---
+
+## Keyframe Infrastructure Incident Documentation Structure
+
+### Template for Real Generation Incidents
+- **Incident ID:** `FAIL-XXX`
+- **Stage:** Keyframe Generation (FLUX.2 klein 4B)
+- **Symptom:** Exact error behavior or visual glitch observed.
+- **Exact Error Text:** Raw traceback or HTTP status response.
+- **Root Cause:** Explanation of underlying failure mechanism.
+- **What Was Tried:** Document attempted solutions.
+- **Resolution:** Permanent mitigation applied.
+- **Evidence:** `runs.jsonl` record reference.
+- **Lessons:** Production rule derived from incident.
 
 ---
 

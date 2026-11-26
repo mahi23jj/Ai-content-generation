@@ -17,7 +17,27 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 | **Subtitle Sync** | Local Python Subtitle Engine | 15+ | 0.004s avg | $0.00 | $0.00 | Zero external API calls |
 | **Audio Mixing** | Local Pure-Python Ducking | 12+ | 0.42s avg | $0.00 | $0.00 | Wave/struct standard library |
 | **Video Assembly** | Local Gyan.FFmpeg 9.1 | 6 | 18.5s avg | $0.00 | $0.00 | Local H.264 / AAC render |
+| **Keyframe Infra** | Cloudflare Workers AI FLUX.2 klein 4B | 0 actual (infrastructure only) | N/A | **$0.00** | `TODO(me)` | Phase 1 Infrastructure only; no real calls made. |
 | **Total** | | **50+ operations** | **~75.0s compute** | **$0.00** | `TODO(me)` | Phase 1 Complete |
+
+---
+
+## Cloudflare Workers AI FLUX.2 klein 4B Cost Tracking Ledger
+
+| Shot ID | Generation Status | Actual Charged ($) | Free Trial Allocation | List-Price Equivalent ($) | Output Dimensions | Latency (s) | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `shot_01` (`scene_01`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_02` (`scene_02`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_03` (`scene_03`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_04` (`scene_04`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_05` (`scene_05`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_06` (`scene_06`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_07` (`scene_07`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_08` (`scene_08`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_09` (`scene_09`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+
+> [!NOTE]
+> Per project guidelines, no costs are fabricated. Cloudflare Workers AI pricing and neuron/token consumption will be logged strictly from real runs once credentials are configured and generation is executed.
 
 ---
 

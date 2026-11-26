@@ -67,7 +67,17 @@
       "subtitles_en": [
         "This story is inspired by a Derg-era\nadult literacy promotion in Ethiopia."
       ],
-      "seed": 42001
+      "seed": 42001,
+      "shot_id": "shot_01",
+      "parent_scene_id": "scene_01",
+      "shot_purpose": "Establishing wide shot of rural Ethiopian village in Derg era setting mood and context.",
+      "characters_visible": [],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "wide",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_02",
@@ -81,7 +91,20 @@
         "One day, rats began troubling\na father's home, and his child fell sick.",
         "Determined to solve both problems,\nhe went to the pharmacy."
       ],
-      "seed": 42002
+      "seed": 42002,
+      "shot_id": "shot_02",
+      "parent_scene_id": "scene_02",
+      "shot_purpose": "Medium interior introducing father, sick child in bed, and scurrying rats.",
+      "characters_visible": [
+        "father",
+        "child"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "medium",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_03",
@@ -94,7 +117,20 @@
       "subtitles_en": [
         "At the pharmacy, he bought one medicine\nfor the rats and another for his child."
       ],
-      "seed": 42003
+      "seed": 42003,
+      "shot_id": "shot_03",
+      "parent_scene_id": "scene_03",
+      "shot_purpose": "Medium shot of father purchasing two distinct medicines at rural pharmacy counter.",
+      "characters_visible": [
+        "father",
+        "pharmacist"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "medium",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_04",
@@ -108,7 +144,20 @@
         "The pharmacist offered to label them\nso he wouldn't mix them up,",
         "but he could neither read nor write."
       ],
-      "seed": 42004
+      "seed": 42004,
+      "shot_id": "shot_04",
+      "parent_scene_id": "scene_04",
+      "shot_purpose": "Close-up two-shot of pharmacist with pen and father embarrassed about illiteracy.",
+      "characters_visible": [
+        "father",
+        "pharmacist"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "close-up two-shot",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_05",
@@ -123,7 +172,19 @@
         "and the child's medicine in his right.",
         "Confident he would remember,\nthe father began his journey home."
       ],
-      "seed": 42005
+      "seed": 42005,
+      "shot_id": "shot_05",
+      "parent_scene_id": "scene_05",
+      "shot_purpose": "Tight close-up of father two hands receiving rat poison in left hand and child medicine in right.",
+      "characters_visible": [
+        "father"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "extreme close-up hands",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_06",
@@ -136,7 +197,20 @@
       "subtitles_en": [
         "Along the way, he met villagers he knew."
       ],
-      "seed": 42006
+      "seed": 42006,
+      "shot_id": "shot_06",
+      "parent_scene_id": "scene_06",
+      "shot_purpose": "Medium wide shot of father walking on dusty road as neighbors approach to greet him.",
+      "characters_visible": [
+        "father",
+        "villagers"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "medium wide",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_07",
@@ -150,7 +224,20 @@
         "As they greeted each other and shook\nhands, the medicines switched hands.",
         "Suspecting nothing,\nhe continued his journey."
       ],
-      "seed": 42007
+      "seed": 42007,
+      "shot_id": "shot_07",
+      "parent_scene_id": "scene_07",
+      "shot_purpose": "Medium close-up of handshake causing medicines to swap hands.",
+      "characters_visible": [
+        "father",
+        "villagers"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "medium close-up",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_08",
@@ -164,7 +251,20 @@
         "When he arrived home, he gave his child\nthe medicine he believed was theirs.",
         "But it was the rat medicine,\nand the child passed away."
       ],
-      "seed": 42008
+      "seed": 42008,
+      "shot_id": "shot_08",
+      "parent_scene_id": "scene_08",
+      "shot_purpose": "Emotional medium shot of father gently administering medicine to sick child at bedside.",
+      "characters_visible": [
+        "father",
+        "child"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "medium shot",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     },
     {
       "id": "scene_09",
@@ -177,7 +277,19 @@
       "subtitles_en": [
         "This tragic story reminds us how vital\nreading and writing are in life."
       ],
-      "seed": 42009
+      "seed": 42009,
+      "shot_id": "shot_09",
+      "parent_scene_id": "scene_09",
+      "shot_purpose": "Deeply emotional concluding shot of father in silent grief with two bottles on stool.",
+      "characters_visible": [
+        "father"
+      ],
+      "composition": {
+        "aspect_ratio": "16:9",
+        "shot_type": "medium shot",
+        "safe_area": "center-weighted 9:16 vertical safe"
+      },
+      "generation_status": "pending"
     }
   ],
   "music": {

@@ -41,10 +41,33 @@ flowchart TD
 | **Stage 3** | **Narration Generation** | **Implemented** | `storyboard.json` (Amharic `narration` field) | `outputs/narration/*.wav`, `.cache_manifest.json` | Amharic voice synthesis via Gemini TTS API with SHA-256 caching and multi-key rotation on 429 quota. |
 | **Stage 4** | **Music Placeholder** | **Implemented** | Custom input or synthetic drone generator | `outputs/temp_synthetic_music.wav` | Ethiopian acoustic pentatonic background bed with automated ducking. |
 | **Stage 5** | **Radio Cut Assembly** | **Implemented** | `outputs/narration/*`, `outputs/radio_cut_v1.en.srt` | `outputs/radio_cut_v1_audio.wav`, `outputs/radio_cut_v1.mp4` | Master audio mix and black-screen video rendering with timed subtitles. Degrades to `ok_fallback_wav` if FFmpeg missing. |
+| **Stage 6** | **Keyframe Infrastructure** | **Implemented (Phase 1 Ready)** | `storyboard.json` (visual prompts, characters, style) | `assets/keyframes/<scene_id>/shot_XX.png`, `.cache_manifest.json` | Cloudflare Workers AI FLUX.2 klein 4B keyframe generation with SHA-256 caching and companion metadata. |
 
 ---
 
-## 3. Subtitle Data Flow & Fallback Behavior
+## 3. Keyframe Generation Architecture (Cloudflare Workers AI FLUX.2 klein 4B)
+
+### Responsibilities
+1. **Cloudflare Client (`pipeline/image_generation/cloudflare_client.py`):**
+   - Connects to Cloudflare Workers AI endpoint: `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`.
+   - Reads `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` securely from environment variables.
+   - Handles network timeouts, HTTP 401/403 authorization failures, and HTTP 429 quota exhaustion.
+   - Validates response image bytes for integrity and dimensions.
+
+2. **Prompt Builder (`pipeline/image_generation/prompt_builder.py`):**
+   - Implements strict ordering: $\text{final\_prompt} = \text{style\_block} + \text{character\_description} + \text{image\_prompt}$.
+   - Dynamically selects only characters listed in `characters_visible` for the current shot, preventing repeated descriptions.
+   - Appends center-weighted composition guidelines ensuring compatibility with 16:9 widescreen and 9:16 vertical crops.
+   - Enforces no text/typography in generated visuals.
+
+3. **Orchestrator & Deterministic Cache (`pipeline/keyframes.py`):**
+   - Computes canonical SHA-256 hash: $\text{SHA256}(\text{canonical\_json}(\{\text{model}, \text{params}, \text{prompt}, \text{seed}\}))$.
+   - Verifies existing valid images in `assets/keyframes/<scene_id>/shot_XX.png` and skips unnecessary API invocations.
+   - Logs generation metadata to `runs.jsonl` via `log_call()`.
+
+---
+
+## 4. Subtitle Data Flow & Fallback Behavior
 
 ### Subtitle Data Flow
 1. **Source:** English subtitle cues are read from the per-shot `subtitles_en` array in `storyboard.json`.

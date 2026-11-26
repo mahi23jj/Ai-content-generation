@@ -19,6 +19,50 @@ This document tracks all iterative technical and creative experiments conducted 
 | **EXP-006** | Subtitles | 2 lines $\le 42$ chars/line cue layout resolves frame obscuration | Monolithic text vs `subtitles_en` cue lists | `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt` | All 16 cues strictly $\le 2$ lines & $\le 42$ chars. Re-test: Confirmed ("clear now, step-by-step") | Completed |
 | **EXP-007** | Pipeline | SHA-256 caching makes second run zero-cost; key rotation recovers from 429 | Cache manifest & key pool | `runs.jsonl` | 0 new model calls on cached run | Completed |
 | **EXP-008** | Narration | Inter-scene Amharic conjunctions improve narrative flow | Standalone sentences vs conjunction-linked flow | `storyboard.json`, Viewer 2 review | Fluid narrative transition across all 9 shots | Completed |
+| **EXP-009** | Keyframe | Style block vs no style block for historical Ethiopian setting | Toggle style_block in prompt builder | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
+| **EXP-010** | Keyframe | Character description vs no character description on consistency | Dynamic characters_visible injection | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
+| **EXP-011** | Keyframe | Fixed seed vs varied seed on character stability | Fixed seeds in storyboard (42001..42009) | `pipeline/keyframes.py` | `TODO(me)` | Planned |
+| **EXP-012** | Keyframe | FLUX.2 klein 4B generation settings (steps, guidance) | num_steps (20 vs 30) & guidance (3.0 vs 4.5) | `pipeline/keyframes.py` | `TODO(me)` | Planned |
+
+---
+
+## Keyframe Experiment Templates (Phase 2 Readiness)
+
+### EXP-009: Style Block vs. No Style Block
+- **Stage:** Keyframe Generation
+- **Hypothesis:** Prefixing visual prompts with the structured `style_block` ("Cinematic historical realism, traditional Ethiopian homes, period-appropriate clothing, dusty roads...") enforces period-appropriate Derg-era aesthetic and prevents anachronistic modern elements compared to bare shot prompts.
+- **Single Change:** Generate test shot with `include_style=True` vs `include_style=False` via `PromptBuilder`.
+- **Evidence:** `TODO(me)`
+- **Result:** `TODO(me)`
+- **Decision and Reason:** `TODO(me)`
+- **Affects:** `pipeline/image_generation/prompt_builder.py`.
+
+### EXP-010: Character Description Inclusion vs. Omission
+- **Stage:** Keyframe Generation
+- **Hypothesis:** Injecting explicit character descriptors for visible characters (`father: middle-aged farmer in worn off-white gabi`) ensures wardrobe and subject continuity across scene cuts compared to prompts lacking subject tags.
+- **Single Change:** Generate test shot with `include_characters=True` vs `include_characters=False`.
+- **Evidence:** `TODO(me)`
+- **Result:** `TODO(me)`
+- **Decision and Reason:** `TODO(me)`
+- **Affects:** `pipeline/image_generation/prompt_builder.py`.
+
+### EXP-011: Fixed Seed vs. Varied Seed on Character Consistency
+- **Stage:** Keyframe Generation
+- **Hypothesis:** Maintaining fixed deterministic seeds (e.g. `42001` .. `42009`) yields reproducible subject framing and lighting across pipeline runs.
+- **Single Change:** Fixed seed generation vs randomized seeds across 3 test runs.
+- **Evidence:** `TODO(me)`
+- **Result:** `TODO(me)`
+- **Decision and Reason:** `TODO(me)`
+- **Affects:** `storyboard.json`, `pipeline/keyframes.py`.
+
+### EXP-012: FLUX.2 klein 4B Step Count and Guidance Parameter Optimization
+- **Stage:** Keyframe Generation
+- **Hypothesis:** Testing inference step counts (e.g., 20 vs 25 vs 30 steps) and guidance scale (3.0 vs 3.5 vs 4.5) on FLUX.2 klein 4B identifies the optimal visual fidelity versus latency trade-off.
+- **Single Change:** Vary `num_steps` and `guidance` parameters in `KeyframeOrchestrator`.
+- **Evidence:** `TODO(me)`
+- **Result:** `TODO(me)`
+- **Decision and Reason:** `TODO(me)`
+- **Affects:** `pipeline/keyframes.py`.
 
 ---
 
