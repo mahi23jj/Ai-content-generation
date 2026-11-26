@@ -77,7 +77,7 @@
         "shot_type": "wide",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_02",
@@ -104,7 +104,7 @@
         "shot_type": "medium",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_03",
@@ -130,7 +130,7 @@
         "shot_type": "medium",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_04",
@@ -157,7 +157,7 @@
         "shot_type": "close-up two-shot",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_05",
@@ -184,7 +184,7 @@
         "shot_type": "extreme close-up hands",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_06",
@@ -210,7 +210,7 @@
         "shot_type": "medium wide",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_07",
@@ -237,7 +237,7 @@
         "shot_type": "medium close-up",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_08",
@@ -264,7 +264,7 @@
         "shot_type": "medium shot",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     },
     {
       "id": "scene_09",
@@ -289,7 +289,7 @@
         "shot_type": "medium shot",
         "safe_area": "center-weighted 9:16 vertical safe"
       },
-      "generation_status": "pending"
+      "generation_status": "generated"
     }
   ],
   "music": {

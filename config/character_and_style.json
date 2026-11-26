@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Locked Visual Style and Character Reference Specifications",
+  "description": "Production character and style definitions locked from Golden Reference Candidate 2 for The Two Medicines.",
+  "golden_reference": {
+    "source_candidate": "candidate_02",
+    "name": "Dignified Village Elder (Neat Beard & Traditional Netela)",
+    "file_path": "assets/references/character_style/golden_reference.png",
+    "dimensions": [1024, 576],
+    "format": "JPEG",
+    "seed": 51002,
+    "model": "@cf/black-forest-labs/flux-2-klein-4b"
+  },
+  "visual_style": {
+    "style_name": "Derg-Era Highland Cinematic Realism",
+    "aesthetic": "Cinematic historical realism animation",
+    "period_setting": "Rural Ethiopian highlands during the Derg era (early 1980s)",
+    "color_palette": "Earthy, muted warm tones, dusty ochres, faded clay red, deep acacia green, soft natural parchment whites",
+    "lighting": "Natural highland sunlight, soft warm late-afternoon golden hour, gentle dim interior window light, somber dusk blue-hour shadows",
+    "texture": "Authentic handspun woven cotton fibers, rough mud and wood plaster, weathered skin textures, fine film grain, natural dust atmosphere",
+    "proportions": "Grounded realistic human proportions, restrained natural gestures, expressive eyes without cartoon exaggeration",
+    "composition_rules": [
+      "Center-weighted framing ensuring primary subjects fall inside central vertical safe area (crop-safe for 16:9 and 9:16).",
+      "No modern objects, vehicles, paved roads, modern plastic containers, or electric fixtures.",
+      "Strictly no in-image text, typography, captions, subtitles, logos, or watermarks.",
+      "Restrained and dignified depiction of grief; strictly no graphic gore or depictions of physical death."
+    ],
+    "style_block": "Cinematic historical realism animation, rural Ethiopian highlands during the Derg era (early 1980s). Earthy muted warm color palette, dusty ochre and weathered mud textures, soft natural highland lighting, authentic handspun cotton textiles, gentle atmospheric film grain, center-weighted composition safe for 16:9 widescreen and 9:16 vertical crop. No modern objects, no text, no watermarks, no subtitles, no captions, no logos."
+  },
+  "characters": {
+    "father": {
+      "id": "father",
+      "name": "Ato Wolde (The Father)",
+      "role": "Main character, peasant father",
+      "appearance_source": "assets/references/character_style/golden_reference.png (Candidate 2)",
+      "approximate_age": "Early 40s (around 40-42 years old)",
+      "facial_features": "Prominent dignified high cheekbones, thoughtful deep-set dark brown eyes showing quiet parental devotion and solemn dignity, natural sun-creased brow lines, closely trimmed full neat black beard framing a strong jawline, neatly cropped afro-textured black hair.",
+      "body_proportions": "Medium lean build, upright yet hardworking peasant posture, weathered hands with realistic strong fingers.",
+      "clothing": "Traditional clean white handwoven cotton netela with subtle geometric bordered hem folded neatly over broad shoulders, layered over a cream-colored collarless cotton peasant tunic and loose traditional cotton trousers.",
+      "prompt_description": "the same Ethiopian father from golden reference: early 40s peasant father with prominent dignified high cheekbones, deep-set dark brown eyes, neatly trimmed short black beard, neatly cropped black hair, wearing a clean white handwoven cotton netela with bordered hem draped over a cream-colored cotton peasant tunic. Dignified, gentle, caring demeanor"
+    },
+    "child": {
+      "id": "child",
+      "name": "The Sick Child",
+      "role": "Daughter / son, emotional core of the film",
+      "approximate_age": "Young child (around 3-4 years old)",
+      "facial_features": "Delicate rounded childlike face, soft dark eyes with tired feverish expression, gentle resting brow, soft textured curls.",
+      "body_proportions": "Small fragile child build, resting frail posture under bed linens.",
+      "clothing": "Wrapped in a simple soft natural off-white cotton blanket and a modest plain child's tunic.",
+      "prompt_description": "the father's sick young child (3-4 years old) with delicate feverish features, resting quietly wrapped in a soft natural off-white cotton blanket"
+    },
+    "pharmacist": {
+      "id": "pharmacist",
+      "name": "The Rural Pharmacist",
+      "role": "Rural dispensary assistant / apothecary",
+      "approximate_age": "Late 40s to early 50s",
+      "facial_features": "Kind, educated, practical rural apothecary with reading spectacles perched on nose, sparse graying temples, observant warm eyes.",
+      "body_proportions": "Average build, standing behind a worn rustic wooden pharmacy counter.",
+      "clothing": "Simple period-appropriate light khaki-gray collared button-up shirt with rolled sleeves, clean and professional for a 1980s rural clinic.",
+      "prompt_description": "a local rural Ethiopian pharmacist in his late 40s with reading spectacles, practical helpful demeanor, wearing a simple light khaki collared shirt with rolled sleeves"
+    },
+    "villagers": {
+      "id": "villagers",
+      "name": "The Highland Neighbors",
+      "role": "Familiar community members on the trail",
+      "approximate_age": "Middle-aged to elder rural peasants",
+      "facial_features": "Warm weathered highland faces, smiling genuine expressions of traditional hospitality and respect.",
+      "body_proportions": "Typical highland pastoralists, walking with walking sticks along the trail.",
+      "clothing": "Traditional heavy wool and cotton gabi shawls, neutral earthy tones, handspun woolen vests, simple peasant hats.",
+      "prompt_description": "friendly rural Ethiopian village neighbors in their 40s and 50s wearing traditional off-white cotton gabi shawls and earthy peasant clothing, smiling warmly with two-handed greeting gestures"
+    }
+  }
+}

@@ -19,7 +19,8 @@ This document tracks all iterative technical and creative experiments conducted 
 | **EXP-006** | Subtitles | 2 lines $\le 42$ chars/line cue layout resolves frame obscuration | Monolithic text vs `subtitles_en` cue lists | `schema/storyboard.schema.json`, `outputs/radio_cut_v1.en.srt` | All 16 cues strictly $\le 2$ lines & $\le 42$ chars. Re-test: Confirmed ("clear now, step-by-step") | Completed |
 | **EXP-007** | Pipeline | SHA-256 caching makes second run zero-cost; key rotation recovers from 429 | Cache manifest & key pool | `runs.jsonl` | 0 new model calls on cached run | Completed |
 | **EXP-008** | Narration | Inter-scene Amharic conjunctions improve narrative flow | Standalone sentences vs conjunction-linked flow | `storyboard.json`, Viewer 2 review | Fluid narrative transition across all 9 shots | Completed |
-| **EXP-013** | Character Style | Four candidate reference sheets for main father character | 4 specific visual interpretations (facial, age, gabi, posture) | `config/character_candidates.json` | Pending human review (`TODO(me)`) | In Progress |
+| **EXP-013** | Character Style | Four candidate reference sheets for main father character | 4 specific visual interpretations (facial, age, gabi, posture) | `config/character_candidates.json` | Candidate 2 manually selected and locked | Completed |
+| **EXP-014** | Keyframes | Generate 9 production keyframes anchored to Candidate 2 | Reusable style & character descriptions | `assets/keyframes/` | 9/9 valid 1024x576 keyframes generated | Completed |
 | **EXP-009** | Keyframe | Style block vs no style block for historical Ethiopian setting | Toggle style_block in prompt builder | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-010** | Keyframe | Character description vs no character description on consistency | Dynamic characters_visible injection | `pipeline/image_generation/prompt_builder.py` | `TODO(me)` | Planned |
 | **EXP-011** | Keyframe | Fixed seed vs varied seed on character stability | Fixed seeds in storyboard (42001..42009) | `pipeline/keyframes.py` | `TODO(me)` | Planned |
@@ -45,9 +46,32 @@ This document tracks all iterative technical and creative experiments conducted 
   - Authentic Ethiopian cotton textile drape without modern synthetic gloss.
   - Emotional suitability for high dramatic stakes (parental desperation, tragic irony).
 - **Final Selection & Human Review:**
-  - Selected Candidate: `TODO(me: choose candidate_01, candidate_02, candidate_03, or candidate_04)`
-  - Selection Reasoning: `TODO(me: document reasons for selection regarding facial clarity, emotional resonance, and consistency)`
-- **Affects:** `config/character_candidates.json`, `assets/references/character_style/golden_reference.png`, `storyboard.json`.
+  - Selected Candidate: `candidate_02` (Dignified Village Elder with trimmed beard, prominent cheekbones, and traditional netela).
+  - Selection Reasoning: Candidate 2 presents the most mature, authentic patriarchal presence with clear facial planes, realistic hand anatomy, and authentic handspun cotton netela drape appropriate for an ordinary Ethiopian father in the early 1980s.
+  - Golden Reference Path: `assets/references/character_style/golden_reference.png`.
+- **Affects:** `config/character_and_style.json`, `assets/references/character_style/golden_reference.png`, `storyboard.json`.
+
+---
+
+### EXP-014: Production Keyframe Generation (Shots 01 to 09)
+- **Stage:** Keyframe Generation
+- **Objective:** Generate 9 production keyframes matching the locked visual style and Candidate 2 character description using Cloudflare FLUX.2 klein 4B.
+- **Single Change:** Applied locked `config/character_and_style.json` (style block + Candidate 2 father description) to all 9 storyboard shots with deterministic seeds (`42001` .. `42009`).
+- **Evidence:** `assets/keyframes/scene_01/shot_01.png` through `scene_09/shot_09.png`, companion JSON metadata, and `runs.jsonl`.
+- **Measured Latencies:**
+  - Shot 01: 11.47s
+  - Shot 02: 9.87s
+  - Shot 03: 12.75s
+  - Shot 04: 11.11s
+  - Shot 05: 8.45s
+  - Shot 06: 11.45s
+  - Shot 07: 12.24s
+  - Shot 08: 8.94s
+  - Shot 09: 14.26s
+  Total generation latency: 100.54s (average: 11.17s per shot).
+- **Result:** All 9 shots generated successfully. Every image is valid JPEG at 1024x576 resolution, preserving center-weighted safe area composition. The father's visual identity remains consistent with Candidate 2.
+- **Decision and Reason:** Accepted as Phase 1 keyframe baseline.
+- **Affects:** `assets/keyframes/`, `storyboard.json`.
 
 ---
 

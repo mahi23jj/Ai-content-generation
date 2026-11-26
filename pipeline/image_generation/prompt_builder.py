@@ -33,7 +33,11 @@ NO_TEXT_INSTRUCTION = "No text, no watermarks, no subtitles, no captions, no log
 class PromptBuilder:
     """Builds structured keyframe prompts from storyboard visual style, characters, and shot prompts."""
 
-    def __init__(self, storyboard_or_path: Optional[Union[Dict[str, Any], Path, str]] = None):
+    def __init__(
+        self,
+        storyboard_or_path: Optional[Union[Dict[str, Any], Path, str]] = None,
+        style_config_path: Optional[Union[Path, str]] = None,
+    ):
         if storyboard_or_path is None:
             storyboard_path = PROJECT_ROOT / "storyboard.json"
             with open(storyboard_path, "r", encoding="utf-8") as f:
@@ -44,8 +48,27 @@ class PromptBuilder:
         else:
             self.storyboard = storyboard_or_path
 
-        self.visual_style = self.storyboard.get("visual_style", {})
-        self.characters = self.storyboard.get("characters", {})
+        # Load locked character and style configuration if available and storyboard not explicitly overridden
+        self.locked_config = {}
+        if storyboard_or_path is None:
+            cfg_file = Path(style_config_path) if style_config_path else PROJECT_ROOT / "config" / "character_and_style.json"
+            if cfg_file.exists():
+                try:
+                    with open(cfg_file, "r", encoding="utf-8") as f:
+                        self.locked_config = json.load(f)
+                except Exception:
+                    pass
+        elif style_config_path:
+            cfg_file = Path(style_config_path)
+            if cfg_file.exists():
+                try:
+                    with open(cfg_file, "r", encoding="utf-8") as f:
+                        self.locked_config = json.load(f)
+                except Exception:
+                    pass
+
+        self.visual_style = self.locked_config.get("visual_style") or self.storyboard.get("visual_style", {})
+        self.characters = self.locked_config.get("characters") or self.storyboard.get("characters", {})
 
     def build_style_block(self) -> str:
         """Construct the reusable visual style block from storyboard visual_style."""
@@ -92,7 +115,8 @@ class PromptBuilder:
             if not char_data:
                 continue
 
-            desc = char_data.get("description", "").strip()
+            # Prefer prompt_description from locked config if present, otherwise description
+            desc = (char_data.get("prompt_description") or char_data.get("description", "")).strip()
             if desc and desc not in seen_descriptions:
                 seen_descriptions.add(desc)
                 char_parts.append(f"Character ({char_id}): {desc}")

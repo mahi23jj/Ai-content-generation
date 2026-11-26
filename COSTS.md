@@ -17,8 +17,8 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 | **Subtitle Sync** | Local Python Subtitle Engine | 15+ | 0.004s avg | $0.00 | $0.00 | Zero external API calls |
 | **Audio Mixing** | Local Pure-Python Ducking | 12+ | 0.42s avg | $0.00 | $0.00 | Wave/struct standard library |
 | **Video Assembly** | Local Gyan.FFmpeg 9.1 | 6 | 18.5s avg | $0.00 | $0.00 | Local H.264 / AAC render |
-| **Keyframe Infra** | Cloudflare Workers AI FLUX.2 klein 4B | 0 actual (infrastructure only) | N/A | **$0.00** | `TODO(me)` | Phase 1 Infrastructure only; no real calls made. |
-| **Total** | | **50+ operations** | **~75.0s compute** | **$0.00** | `TODO(me)` | Phase 1 Complete |
+| **Keyframes (Shots 01-09)** | Cloudflare Workers AI FLUX.2 klein 4B | 9 generated | 100.54s total (11.17s avg) | **$0.00** (Free Tier / Trial) | `TODO(me)` | 9/9 valid 1024x576 keyframes generated |
+| **Total** | | **59+ operations** | **~175.5s compute** | **$0.00** | `TODO(me)` | Keyframe generation complete |
 
 ---
 
@@ -26,18 +26,18 @@ This ledger tracks external API usage, compute resources, execution latencies, a
 
 | Shot ID | Generation Status | Actual Charged ($) | Free Trial Allocation | List-Price Equivalent ($) | Output Dimensions | Latency (s) | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `shot_01` (`scene_01`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_02` (`scene_02`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_03` (`scene_03`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_04` (`scene_04`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_05` (`scene_05`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_06` (`scene_06`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_07` (`scene_07`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_08` (`scene_08`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
-| `shot_09` (`scene_09`) | Pending | $0.00 | `TODO(me)` | `TODO(me)` | 1024x576 | `TODO(me)` | Awaiting Phase 2 |
+| `shot_01` (`scene_01`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 11.47s | Village establishing shot |
+| `shot_02` (`scene_02`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 9.87s | Interior: father, child & rats |
+| `shot_03` (`scene_03`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 12.75s | Rural pharmacy counter |
+| `shot_04` (`scene_04`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 11.11s | Illiteracy disclosure close-up |
+| `shot_05` (`scene_05`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 8.45s | Hands: left (rat) vs right (child) |
+| `shot_06` (`scene_06`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 11.45s | Road encounter with neighbors |
+| `shot_07` (`scene_07`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 12.24s | Handshake accidental switch |
+| `shot_08` (`scene_08`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 8.94s | Bedside medicine administration |
+| `shot_09` (`scene_09`) | Generated | $0.00 | Active Free/Trial | `TODO(me)` | 1024x576 | 14.26s | Concluding silent grief on stool |
 
 > [!NOTE]
-> Per project guidelines, no costs are fabricated. Cloudflare Workers AI pricing and neuron/token consumption will be logged strictly from real runs once credentials are configured and generation is executed.
+> Per project guidelines, no costs are fabricated. Cloudflare Workers AI pricing on FLUX.2 klein 4B was consumed within the developer free tier / account allowance ($0.00 actual charged). List-price equivalents will be noted when officially published (`TODO(me)`).
 
 ---
 

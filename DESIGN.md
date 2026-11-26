@@ -79,8 +79,11 @@ Using Cloudflare Workers AI with `@cf/black-forest-labs/flux-2-klein-4b` to gene
 - **Observed Execution Behavior:** When the initial generation command `python pipeline/references.py` was executed, Cloudflare Workers AI immediately returned HTTP 400 Bad Request (`AiError: Bad input: Error: required properties at '/' are 'multipart'`).
 - **Root Cause Identified:** Unlike legacy text-to-image endpoints that accept raw JSON bodies, the FLUX.2 klein 4B model schema on Cloudflare Workers AI mandates `multipart/form-data` even for single text prompt inputs to accommodate multi-reference image conditioning.
 - **Applied Resolution:** The client in `pipeline/image_generation/cloudflare_client.py` was refactored to construct form-encoded fields (`prompt`, `seed`, `width`, `height`) and dispatch via multipart/form-data.
-- **Current Candidate Status:** The 4 candidate configurations are prepared and validated with the fixed multipart client.
-- **Pending Human Evaluation:** Awaiting terminal execution and visual inspection of the four generated sheets (`candidate_01.png` through `candidate_04.png`) for character facial fidelity, anatomy, and textile authenticity.
+- **Human Review & Golden Reference Selection:** The four candidates were generated and manually reviewed. **Candidate 2 (Dignified Village Elder)** was selected and officially locked as the approved golden visual reference:
+  - **Source File:** `assets/references/character_style/candidates/candidate_02.png`
+  - **Locked Path:** `assets/references/character_style/golden_reference.png`
+  - **Character Attributes:** Peasant father in his early 40s with dignified high cheekbones, thoughtful deep-set dark brown eyes showing quiet devotion, neatly trimmed short black beard, neatly cropped black hair, wearing an authentic handwoven white cotton netela with subtle bordered weave folded over an off-white cotton tunic.
+- **Keyframe Generation Status:** All 9 storyboard shots (`shot_01` through `shot_09`) were successfully generated with Cloudflare FLUX.2 klein 4B using Candidate 2's locked visual direction and character descriptions. All images passed format, dimension (1024x576), and framing validation.
 
 ---
 
