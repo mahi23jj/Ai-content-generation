@@ -1,0 +1,144 @@
+{
+  "report_date": "2026-11-26",
+  "currency": "USD",
+  "known_actual_cash_spend_usd": 0.0,
+  "stages": [
+    {
+      "stage": "character_references",
+      "platform": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "item_count": 4,
+      "measured_wall_seconds": 45.292,
+      "gpu_count_active": null,
+      "gpu_minutes": null,
+      "peak_vram_mib": null,
+      "status": "measured API latency; provider GPU runtime unavailable"
+    },
+    {
+      "stage": "keyframes",
+      "platform": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "item_count": 9,
+      "measured_wall_seconds": 140.077,
+      "gpu_count_active": null,
+      "gpu_minutes": null,
+      "peak_vram_mib": null,
+      "status": "measured companion-metadata latency; provider GPU runtime unavailable"
+    },
+    {
+      "stage": "narration_tts",
+      "platform": "Gemini API",
+      "model": "gemini-2.5-flash-preview-tts",
+      "item_count": 8,
+      "measured_wall_seconds": 50.902,
+      "gpu_count_active": null,
+      "gpu_minutes": null,
+      "peak_vram_mib": null,
+      "status": "measured successful request latency"
+    },
+    {
+      "stage": "wan_video_clips",
+      "platform": "Kaggle",
+      "model": "Wan-AI/Wan2.2-TI2V-5B",
+      "item_count": 9,
+      "output_duration_seconds": 5.0,
+      "measured_wall_seconds": null,
+      "gpu_count_active": null,
+      "gpu_minutes": null,
+      "peak_vram_mib": null,
+      "status": "completed output metadata present; generation telemetry unavailable"
+    },
+    {
+      "stage": "svd_xt",
+      "platform": "Google Colab",
+      "model": "stabilityai/stable-video-diffusion-img2vid-xt",
+      "item_count": null,
+      "measured_wall_seconds": null,
+      "gpu_count_active": null,
+      "gpu_minutes": null,
+      "initial_vram_mib": 547,
+      "initial_gpu_utilization_percent": 0,
+      "status": "baseline only; no historical inference telemetry"
+    },
+    {
+      "stage": "music_candidates",
+      "platform": "Kaggle",
+      "model": "ACE-Step-1.5",
+      "item_count": 3,
+      "output_duration_seconds": 81.0,
+      "measured_wall_seconds": null,
+      "gpu_count_active": null,
+      "gpu_minutes": null,
+      "peak_vram_mib": null,
+      "status": "valid imported candidates; sub-second metadata is local workflow time, not GPU inference"
+    },
+    {
+      "stage": "subtitles",
+      "platform": "Local CPU",
+      "model": "Python subtitle engine",
+      "item_count": 16,
+      "measured_wall_seconds": 0.140,
+      "gpu_count_active": 0,
+      "gpu_minutes": 0,
+      "peak_vram_mib": 0,
+      "status": "measured across 10 logged subtitle runs"
+    },
+    {
+      "stage": "mp4_assembly",
+      "platform": "Local Python + FFmpeg",
+      "model": "H264/AAC",
+      "item_count": 4,
+      "measured_wall_seconds": 79.095,
+      "gpu_count_active": 0,
+      "gpu_minutes": 0,
+      "peak_vram_mib": 0,
+      "status": "measured four successful MP4 assembly runs"
+    }
+  ],
+  "baseline_readings": {
+    "colab": {
+      "gpu": "Tesla T4",
+      "gpu_count": 1,
+      "total_vram_mib": 15360,
+      "initial_vram_mib": 547,
+      "initial_utilization_percent": 0,
+      "driver": "580.82.07",
+      "cuda": "13.0"
+    },
+    "kaggle": {
+      "gpu": "Tesla T4",
+      "gpu_count": 2,
+      "total_vram_mib_per_gpu": 15360,
+      "initial_vram_mib_per_gpu": 3,
+      "initial_utilization_percent_per_gpu": 0,
+      "driver": "580.178.04",
+      "cuda": "13.0"
+    }
+  },
+  "list_price_assumptions": {
+    "colab_t4_usd_per_hour": 0.42,
+    "gemini_tts_text_usd_per_million_tokens": 0.5,
+    "gemini_tts_audio_usd_per_million_tokens": 10.0,
+    "narration_text_characters": 686,
+    "narration_approx_text_tokens": 171,
+    "narration_input_equivalent_usd": 0.0000855,
+    "veo3_usd_per_output_second": 0.4,
+    "veo3_fast_usd_per_output_second": 0.15,
+    "equivalent_45_output_seconds": {
+      "veo3_usd": 18.0,
+      "veo3_fast_usd": 6.75
+    }
+  },
+  "missing": [
+    "Wan GPU wall-clock runtime",
+    "Wan per-GPU peak VRAM",
+    "Wan GPU utilization",
+    "SVD-XT generation telemetry",
+    "ACE-Step Kaggle GPU runtime",
+    "ACE-Step Kaggle peak VRAM",
+    "Cloudflare provider GPU runtime",
+    "Cloudflare FLUX.2 exact neuron consumption",
+    "Gemini TTS audio output token count",
+    "Provider billing exports"
+  ]
+}

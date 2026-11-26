@@ -48,3 +48,23 @@ To ensure transparent disclosure across all delivery channels:
 
 3. **Provenance & Metadata:**
    The production run log `runs.jsonl` preserves the complete deterministic chain of custody, tracking model names, prompts, audio durations, and timestamps for all generated assets.
+
+## 5. Audience-Research Consent
+
+- Verbal audience feedback is not presented as a testimonial unless the participant gives explicit permission.
+- The repository stores participant IDs, audience segment, viewing format, what worked, what should change, and whether quoting is permitted in `audience_reviews.json`.
+- `audience_reviews.template.json` is a consent-safe blank template, not evidence that any participant was interviewed.
+- Identity, contact details, demographic sensitive data, and credentials must not be added to Git.
+
+## 6. Third-Party Asset and Model Licences
+
+| Asset/model | Licence review status | Project use |
+|---|---|---|
+| `gemini-2.5-flash-preview-tts` | Google API terms | Synthetic Amharic narration |
+| Cloudflare FLUX.2 klein 4B | Cloudflare model documentation/terms | Synthetic keyframes and visual references |
+| Wan 2.2 TI2V-5B | Wan repository licence and upstream terms | Open-model video generation |
+| Stable Video Diffusion XT | Stability AI model licence/card | Optional Colab image-to-video test |
+| ACE-Step 1.5 | Open-model licence reviewed before redistribution | Instrumental soundtrack candidates |
+| FFmpeg/Gyan build | GPL/LGPL build terms vary by binary | Optional local encoding |
+
+The project does not assert that all AI-provider output is independently cleared for commercial use. Before publication, confirm the active terms for the exact model, account tier, and destination.

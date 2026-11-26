@@ -31,6 +31,24 @@ Upon returning to his home, he lovingly gives his child the medicine from his ri
 
 ## 2. Quickstart & One-Command Run
 
+### Clean-clone setup
+
+```bash
+git clone <repository-url>
+cd AI-Content-Generation
+python -m pip install -r requirements.txt
+cp .env.example .env
+# Windows PowerShell: Copy-Item .env.example .env
+```
+
+Populate `.env` only with your own API credentials:
+
+```text
+GEMINI_API_KEY=
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+```
+
 Run the complete Phase 1 pipeline with a single command:
 
 ```bash
@@ -46,6 +64,20 @@ make subtitles   # Generates synchronized English SRT subtitles
 make radio_cut   # Builds master audio mix and black-screen video MP4
 make test        # Runs automated pytest verification suite
 ```
+
+The command is deterministic for assets already present: cached TTS and keyframes are validated and skipped. Missing assets are generated, secrets are never written to `runs.jsonl`, and FFmpeg absence produces the documented WAV/SRT fallback.
+
+### Near-final audience review (Test 3)
+
+Before a public or final-cut review, run:
+
+```bash
+python pipeline/audience_review.py --init
+# Replace empty values in audience_reviews.json with consented notes from exactly three viewers
+python pipeline/audience_review.py --validate
+```
+
+The validator requires three participant records, a participation segment, consent-to-quote, both viewing formats, what worked, what should change, and the storyboard change made. A blank or unvalidated record is not presented as a completed audience test.
 
 ---
 

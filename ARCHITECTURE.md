@@ -45,6 +45,7 @@ flowchart TD
 | **Stage 6** | **Keyframe Infrastructure** | **Implemented (Phase 1 Ready)** | `storyboard.json` (visual prompts, characters, style) | `assets/keyframes/<scene_id>/shot_XX.png`, `.cache_manifest.json` | Cloudflare Workers AI FLUX.2 klein 4B keyframe generation with SHA-256 caching and companion metadata. |
 | **Stage 7** | **Kaggle Wan 2.2 Video Generation** | **Implemented (Ready for Run)** | `assets/keyframes/*`, `storyboard.json` | `outputs/kaggle_video_outputs/*`, `assets/video/*` | Automated Kaggle API orchestration for Wan 2.2 TI2V-5B inference on Kaggle GPU instances with `GPUSampler` background telemetry, memory tracking, and local ingestion. |
 | **Stage 7b** | **Model-Agnostic Colab Video Generation (SVD-XT)** | **Implemented (Ready for Run)** | `outputs/colab_input.zip`, approved keyframes | `outputs/colab_output.zip`, `assets/video/*` | Model-agnostic video generation architecture executing on Google Colab Free (Tesla T4) using Stable Video Diffusion XT with CPU offload and chunked VAE decoding. |
+| **Audience Validation** | Near-Final Review (Test 3) | **Tool Implemented / Participation Pending** | Near-final cut and consent-safe review template | `audience_reviews.json`, `DESIGN.md`, `REFLECTION.md` | Requires exactly three target-audience participants and validates quote consent, formats, reactions, and storyboard changes. |
 
 ---
 
@@ -65,6 +66,7 @@ flowchart TD
 
 3. **Orchestrator & Deterministic Cache (`pipeline/keyframes.py`):**
    - Computes canonical SHA-256 hash: $\text{SHA256}(\text{canonical\_json}(\{\text{model}, \text{params}, \text{prompt}, \text{seed}\}))$.
+   - For father-visible shots, the cache payload also includes the selected reference image SHA-256. Changing `candidate_02.png` invalidates stale renders rather than reusing an old image.
    - Verifies existing valid images in `assets/keyframes/<scene_id>/shot_XX.png` and skips unnecessary API invocations.
    - Logs generation metadata to `runs.jsonl` via `log_call()`.
 

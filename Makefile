@@ -1,6 +1,10 @@
 # Makefile for The Two Medicines (ሁለቱ መድኃኒቶች) Phase 1 AI Film Pipeline
 
-.PHONY: all validate narration subtitles radio_cut keyframes_dry references_dry test clean
+.PHONY: all setup validate narration subtitles radio_cut keyframes_dry references_dry test audience_review audience_validate clean
+
+setup:
+	python -m pip install -r requirements.txt
+	python -c "from pathlib import Path; src=Path('.env.example'); dst=Path('.env'); dst.write_text(src.read_text(encoding='utf-8'), encoding='utf-8') if not dst.exists() else None"
 
 # Default target executes the full Phase 1 pipeline sequentially
 all: validate narration subtitles radio_cut test
@@ -32,6 +36,12 @@ radio_cut: validate
 # Run test suite
 test:
 	python -m pytest tests/
+
+audience_review:
+	python pipeline/audience_review.py --init --output audience_reviews.json
+
+audience_validate:
+	python pipeline/audience_review.py --validate --output audience_reviews.json
 
 # Export Colab bundle for SVD-XT video generation
 colab_bundle:

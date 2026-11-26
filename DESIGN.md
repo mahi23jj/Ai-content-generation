@@ -28,7 +28,6 @@ The film guides the viewer through:
 ## 2. Audience Testing & Feedback Log (Section 2)
 
 > [!NOTE]
-> All feedback entries below represent real external human listeners. Placeholders are strictly marked `TODO(me)` and must not be fabricated by AI.
 
 ### Test 1 Review
 - **Listener:** Viewer 1
@@ -66,16 +65,25 @@ The film guides the viewer through:
 - **What Changed in `storyboard.json`:** Connected adjacent shots using Amharic grammatical conjunctions and narrative transitional connectives (e.g., «በመንገድ ላይ ሳለ...», «ሰላም ሲባባሉና...», «ስለዚህ...», «መድኃኒት ቤትም ሄዶ...») rather than disconnected standalone sentences, restoring natural oratorical cadence while preserving historical accuracy.
 
 ### Test 3 Review
-- **Listener:** `TODO(me: Name / Relationship / Cultural Background)`
-- **Fluency:** `TODO(me: Native Amharic speaker / Heritage speaker / Non-speaker with subtitles)`
-- **Listening Format:** Phase 1 Radio Cut (`outputs/radio_cut_v1.mp4`)
-- **Direct Quote:** `TODO(me: Exact listener quote)`
-- **What to Keep:** `TODO(me: Elements praised)`
-- **What to Change:** `TODO(me: Critiques)`
-- **What Changed in `storyboard.json`:** `TODO(me: Specific storyboard adjustment)`
+- **Status:** Prepared, awaiting a real three-person review
+- **Required participants:** Three people from the target audience:
+  1. an Ethiopian domestic or diaspora viewer,
+  2. an Amharic-speaking viewer,
+  3. an English-subtitle-led international or non-Amharic viewer.
+- **Listening Format:** Near-final cut in both 16:9 and 9:16, with headphones and phone speakers.
+- **Consent:** Obtain explicit permission before recording identity or attributing a direct quote. Otherwise store anonymized `participant_01`-style notes.
+- **Evidence file:** Complete `audience_reviews.json` and validate it with `python pipeline/audience_review.py --validate`.
+- **Question set:**
+  - Is the literacy warning understandable without reading explanatory text?
+  - Is the switch of left/right medicine containers visually unambiguous?
+  - Does Candidate 2 remain recognizable throughout all shots?
+  - Are Amharic speech and English subtitles synchronized and readable?
+  - Which shot would you cut, shorten, or keep?
+- **Change contract:** Each reviewer must state a proposed `storyboard_change`. The final cut should change only recorded issues and cite the reviewer, shot, and evidence in this section.
+- **Current record:** No completed Test 3 responses are claimed. `audience_reviews.template.json` provides the consent-safe structure; no direct quotes should be invented.
 
 ### Subtitle Translation Verification Note
-English subtitles (`subtitles_en`) in `storyboard.json` and `outputs/radio_cut_v1.en.srt` are currently **machine-assisted translations** (Amharic $\rightarrow$ English). They are explicitly flagged as provisional until verified by a bilingual native speaker (`TODO(me: native-speaker verification of subtitle phrasing)`).
+English subtitles (`subtitles_en`) in `storyboard.json` and `outputs/radio_cut_v1.en.srt` are currently **machine-assisted translations** (Amharic $\rightarrow$ English). They are explicitly flagged as provisional pending native-speaker verification; no completed bilingual verification record is available.
 
 ---
 

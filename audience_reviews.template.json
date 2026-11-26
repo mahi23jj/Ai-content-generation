@@ -1,0 +1,35 @@
+{
+  "test": "Test 3 - Near-Final Radio/Video Cut",
+  "participants": [
+    {
+      "participant_id": "participant_01",
+      "audience_segment": "Ethiopian domestic or diaspora viewer",
+      "consent_to_quote": false,
+      "formats_seen": ["16:9", "9:16"],
+      "what_worked": "",
+      "what_to_change": "",
+      "storyboard_change": "",
+      "quote": ""
+    },
+    {
+      "participant_id": "participant_02",
+      "audience_segment": "Amharic-speaking viewer",
+      "consent_to_quote": false,
+      "formats_seen": ["16:9", "9:16"],
+      "what_worked": "",
+      "what_to_change": "",
+      "storyboard_change": "",
+      "quote": ""
+    },
+    {
+      "participant_id": "participant_03",
+      "audience_segment": "English-subtitle or international viewer",
+      "consent_to_quote": false,
+      "formats_seen": ["16:9", "9:16"],
+      "what_worked": "",
+      "what_to_change": "",
+      "storyboard_change": "",
+      "quote": ""
+    }
+  ]
+}
