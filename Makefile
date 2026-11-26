@@ -33,6 +33,14 @@ radio_cut: validate
 test:
 	python -m pytest tests/
 
+# Export Colab bundle for SVD-XT video generation
+colab_bundle:
+	python -c "from pipeline.video.colab_bundle import export_colab_bundle; export_colab_bundle()"
+
+# Import Colab output archive
+colab_import:
+	python -c "from pipeline.video.colab_bundle import import_colab_outputs; import pathlib; import_colab_outputs(pathlib.Path('outputs/colab_output.zip'))"
+
 # Remove temporary artifacts and cache
 clean:
 	python -c "import shutil, pathlib; [shutil.rmtree(p) for p in pathlib.Path('.').glob('**/__pycache__')]; [shutil.rmtree(p) for p in pathlib.Path('.').glob('**/.pytest_cache')]"

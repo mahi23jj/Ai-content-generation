@@ -43,6 +43,7 @@ flowchart TD
 | **Stage 5** | **Radio Cut Assembly** | **Implemented** | `outputs/narration/*`, `outputs/radio_cut_v1.en.srt` | `outputs/radio_cut_v1_audio.wav`, `outputs/radio_cut_v1.mp4` | Master audio mix and black-screen video rendering with timed subtitles. Degrades to `ok_fallback_wav` if FFmpeg missing. |
 | **Stage 6** | **Keyframe Infrastructure** | **Implemented (Phase 1 Ready)** | `storyboard.json` (visual prompts, characters, style) | `assets/keyframes/<scene_id>/shot_XX.png`, `.cache_manifest.json` | Cloudflare Workers AI FLUX.2 klein 4B keyframe generation with SHA-256 caching and companion metadata. |
 | **Stage 7** | **Kaggle Wan 2.2 Video Generation** | **Implemented (Ready for Run)** | `assets/keyframes/*`, `storyboard.json` | `outputs/kaggle_video_outputs/*`, `assets/video/*` | Automated Kaggle API orchestration for Wan 2.2 TI2V-5B inference on Kaggle GPU instances with `GPUSampler` background telemetry, memory tracking, and local ingestion. |
+| **Stage 7b** | **Model-Agnostic Colab Video Generation (SVD-XT)** | **Implemented (Ready for Run)** | `outputs/colab_input.zip`, approved keyframes | `outputs/colab_output.zip`, `assets/video/*` | Model-agnostic video generation architecture executing on Google Colab Free (Tesla T4) using Stable Video Diffusion XT with CPU offload and chunked VAE decoding. |
 
 ---
 

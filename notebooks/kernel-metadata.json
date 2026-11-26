@@ -1,5 +1,5 @@
 {
-  "id": "mahletsolomon67/testing",
+  "id": "testuser/wan-video-generation",
   "title": "The Two Medicines - Wan 2.2 Video Generation",
   "code_file": "wan_video_generation.ipynb",
   "language": "python",
@@ -9,7 +9,7 @@
   "enable_tpu": "false",
   "enable_internet": "true",
   "dataset_sources": [
-    "mahletsolomon67/the-two-medicines-keyframes"
+    "testuser/two-medicines-bundle"
   ],
   "competition_sources": [],
   "kernel_sources": [],

@@ -159,6 +159,31 @@ The repository provides a complete orchestrator CLI (`pipeline.video.kaggle_work
    ```
 For comprehensive setup instructions and GPU telemetry details, see [KAGGLE_SETUP.md](file:///c:/project/trp2/week0-1/AI-Content%20Generation/KAGGLE_SETUP.md) and [GPU_USAGE.md](file:///c:/project/trp2/week0-1/AI-Content%20Generation/GPU_USAGE.md).
 
+---
+
+### Step 5: Model-Agnostic Video Generation via Google Colab (Free T4 GPU)
+For zero-cost execution on Google Colab Free (NVIDIA Tesla T4 ~14.56 GB VRAM) using **Stable Video Diffusion XT (`stabilityai/stable-video-diffusion-img2vid-xt`)**:
+
+1. **Package inputs locally into ZIP**:
+   ```bash
+   make colab_bundle
+   # Generates outputs/colab_input.zip with manifest, keyframes, and motion prompts
+   ```
+2. **Open & run the Colab Notebook**:
+   - Open [notebooks/video_generation_colab.ipynb](file:///c:/project/trp2/week0-1/AI-Content%20Generation/notebooks/video_generation_colab.ipynb) in Google Colab with a free T4 GPU runtime.
+   - Run **Cell Group A** to verify GPU, VRAM, and RAM.
+   - Run **Cell Group B** and upload `outputs/colab_input.zip`.
+   - Run **Cell Group C & D** to load SVD-XT with `enable_model_cpu_offload()` and `enable_vae_slicing()`.
+   - Run **Cell Group E & F** to generate test `shot_01` with deep GPU telemetry.
+   - (Optional) Run **Cell Group G** for batch generation.
+   - Run **Cell Group H** to download `colab_output.zip`.
+3. **Import and validate videos locally**:
+   ```bash
+   # Place downloaded archive in outputs/colab_output.zip
+   make colab_import
+   ```
+   All validated videos are stored under `assets/video/<scene_id>/<shot_id>.mp4` for immediate assembly into the final cut.
+
 
 ### Generate Candidates (Manual Terminal Command)
 When Cloudflare credentials are configured in `.env`, run:

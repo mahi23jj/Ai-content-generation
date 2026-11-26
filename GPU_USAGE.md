@@ -1,6 +1,6 @@
 # GPU Telemetry & Resource Monitoring Guide
 
-This document defines the metrics, collection methodology, mathematical formulas, and analysis procedures for GPU usage during **Wan 2.2 TI2V-5B** video generation on Kaggle.
+This document defines the metrics, collection methodology, mathematical formulas, and analysis procedures for GPU usage during **Wan 2.2 TI2V-5B** (Kaggle) and **Stable Video Diffusion XT** (Google Colab) video generation.
 
 ---
 
